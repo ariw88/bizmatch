@@ -1,0 +1,26 @@
+<svg id="Group_260" data-name="Group 260" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="844" viewBox="0 0 390 844">
+  <defs>
+    <linearGradient id="linear-gradient" x1="1.886" y1="1.847" x2="0.042" y2="0.039" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#5697b2"/>
+      <stop offset="0.318" stop-color="#4e8ca7"/>
+      <stop offset="0.505" stop-color="#4a94a1"/>
+      <stop offset="0.692" stop-color="#396e89"/>
+      <stop offset="1" stop-color="#163c56"/>
+    </linearGradient>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_340" data-name="Rectangle 340" width="213" height="221" fill="#fff" stroke="#707070" stroke-width="1"/>
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <rect id="Rectangle_341" data-name="Rectangle 341" width="190" height="264" transform="translate(200 580)" fill="#fff" stroke="#707070" stroke-width="1"/>
+    </clipPath>
+  </defs>
+  <rect id="Rectangle_1" data-name="Rectangle 1" width="390" height="844" fill="url(#linear-gradient)"/>
+  <g id="Mask_Group_5" data-name="Mask Group 5" clip-path="url(#clip-path)">
+    <circle id="Ellipse_1" data-name="Ellipse 1" cx="136.5" cy="136.5" r="136.5" transform="translate(-60 -105)" fill="#fff" opacity="0.05"/>
+    <circle id="Ellipse_3" data-name="Ellipse 3" cx="76" cy="76" r="76" transform="translate(-48 69)" fill="#fff" opacity="0.05"/>
+  </g>
+  <g id="Mask_Group_6" data-name="Mask Group 6" clip-path="url(#clip-path-2)">
+    <circle id="Ellipse_2" data-name="Ellipse 2" cx="136.5" cy="136.5" r="136.5" transform="translate(200 580)" fill="#fff" opacity="0.05"/>
+    <circle id="Ellipse_4" data-name="Ellipse 4" cx="76" cy="76" r="76" transform="translate(212 754)" fill="#fff" opacity="0.05"/>
+  </g>
+</svg>

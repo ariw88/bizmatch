@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="235.001" height="125" viewBox="0 0 235.001 125">
+  <defs>
+    <filter id="Subtraction_1" x="0" y="0" width="235.001" height="125" filterUnits="userSpaceOnUse">
+      <feOffset dy="-6" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feFlood flood-opacity="0.082"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#Subtraction_1)">
+    <path id="Subtraction_1-2" data-name="Subtraction 1" d="M268,110H48a110.807,110.807,0,0,1,2.235-22.169A109.4,109.4,0,0,1,66.786,48.5a110.321,110.321,0,0,1,48.4-39.854,109.444,109.444,0,0,1,20.648-6.41,111.071,111.071,0,0,1,44.338,0A109.4,109.4,0,0,1,219.5,18.786a110.321,110.321,0,0,1,39.854,48.4,109.442,109.442,0,0,1,6.41,20.648A110.812,110.812,0,0,1,268,110Z" transform="translate(-40.5 13.5)" fill="#9fd8d6"/>
+  </g>
+</svg>

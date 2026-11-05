@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="34.287" height="14.917" viewBox="0 0 34.287 14.917">
+  <defs>
+    <filter id="Rectangle_3" x="0" y="0" width="34.287" height="14.917" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="0.5" result="blur"/>
+      <feFlood flood-opacity="0.243"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <filter id="Rectangle_3-2" x="0" y="0" width="34.287" height="14.917" filterUnits="userSpaceOnUse">
+      <feOffset dy="-1" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="0.5" result="blur-2"/>
+      <feFlood flood-color="#318c98" flood-opacity="0.725" result="color"/>
+      <feComposite operator="out" in="SourceGraphic" in2="blur-2"/>
+      <feComposite operator="in" in="color"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_61" data-name="Group 61" transform="translate(-275.213 -459.448)">
+    <g data-type="innerShadowGroup">
+      <g transform="matrix(1, 0, 0, 1, 275.21, 459.45)" filter="url(#Rectangle_3)">
+        <rect id="Rectangle_3-3" data-name="Rectangle 3" width="31.287" height="11.917" rx="5.959" transform="translate(1.5 1.5)" fill="#4fbace"/>
+      </g>
+      <g transform="matrix(1, 0, 0, 1, 275.21, 459.45)" filter="url(#Rectangle_3-2)">
+        <rect id="Rectangle_3-4" data-name="Rectangle 3" width="31.287" height="11.917" rx="5.959" transform="translate(1.5 1.5)" fill="#fff"/>
+      </g>
+    </g>
+    <text id="JOIN" transform="translate(285 469)" fill="#fafcff" font-size="6" font-family="HelveticaNeue, Helvetica Neue" letter-spacing="0.025em"><tspan x="0" y="0">JOIN</tspan></text>
+  </g>
+</svg>

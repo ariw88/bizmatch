@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="101.191" height="101.191" viewBox="0 0 101.191 101.191">
+  <defs>
+    <filter id="Ellipse_1" x="0" y="0" width="101.191" height="101.191" filterUnits="userSpaceOnUse">
+      <feOffset dy="1" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="1" result="blur"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_22" data-name="Rectangle 22" width="37.024" height="42.714" fill="#386c87"/>
+    </clipPath>
+  </defs>
+  <g id="Group_166" data-name="Group 166" transform="translate(-157.5 -61.5)">
+    <g transform="matrix(1, 0, 0, 1, 157.5, 61.5)" filter="url(#Ellipse_1)">
+      <ellipse id="Ellipse_1-2" data-name="Ellipse 1" cx="46.096" cy="46.096" rx="46.096" ry="46.096" transform="translate(4.5 3.5)" fill="#f1f1f1" stroke="#49919f" stroke-width="3"/>
+    </g>
+    <g id="Group_20" data-name="Group 20" transform="translate(190 89.739)">
+      <g id="Group_6" data-name="Group 6" transform="translate(0 0)" clip-path="url(#clip-path)">
+        <path id="Path_14" data-name="Path 14" d="M18.487,147.695H1.672A1.462,1.462,0,0,1,0,146.043q0-3.381,0-6.761a11.444,11.444,0,0,1,9.823-11.406,11.163,11.163,0,0,1,1.639-.108q7.051-.012,14.1,0A11.387,11.387,0,0,1,37.018,139.2c.011,2.283.005,4.567,0,6.85a1.455,1.455,0,0,1-1.631,1.647h-16.9" transform="translate(0 -104.981)" fill="#386c87"/>
+        <path id="Path_15" data-name="Path 15" d="M47.926,9.949a9.967,9.967,0,1,1,9.918,9.982,9.966,9.966,0,0,1-9.918-9.982" transform="translate(-39.381 0.001)" fill="#386c87"/>
+      </g>
+    </g>
+  </g>
+</svg>

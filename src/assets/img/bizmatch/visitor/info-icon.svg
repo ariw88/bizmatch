@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="35.097" height="33.415" viewBox="0 0 35.097 33.415">
+  <defs>
+    <filter id="Rectangle_301" x="0" y="0" width="35.097" height="33.415" filterUnits="userSpaceOnUse">
+      <feOffset dy="1" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="0.5" result="blur"/>
+      <feFlood flood-opacity="0.114"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_267" data-name="Group 267" transform="translate(-325.734 -49.293)">
+    <g transform="matrix(1, 0, 0, 1, 325.73, 49.29)" filter="url(#Rectangle_301)">
+      <rect id="Rectangle_301-2" data-name="Rectangle 301" width="31.597" height="29.915" rx="5" transform="translate(1.75 0.75)" fill="#fafcff" stroke="#6593b7" stroke-width="0.5"/>
+    </g>
+    <g id="Icon_ionic-ios-information-circle-outline" data-name="Icon ionic-ios-information-circle-outline" transform="translate(335.363 56.922)">
+      <path id="Path_467" data-name="Path 467" d="M16.552,11.511a.831.831,0,1,1,.826.806A.807.807,0,0,1,16.552,11.511Zm.056,1.439h1.54v5.809h-1.54Z" transform="translate(-8.997 -6.504)" fill="#346781"/>
+      <path id="Path_468" data-name="Path 468" d="M11.76,4.5A7.253,7.253,0,1,1,6.628,6.628,7.208,7.208,0,0,1,11.76,4.5m0-1.129a8.385,8.385,0,1,0,8.385,8.385A8.384,8.384,0,0,0,11.76,3.375Z" transform="translate(-3.375 -3.375)" fill="#346781"/>
+    </g>
+  </g>
+</svg>
