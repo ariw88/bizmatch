@@ -155,7 +155,7 @@
                                     html: res.data.msg,
                                 })
                                 .then((value) => {});
-                            this.$router.push("/products");
+                            this.$router.push("/home");
                         } else {
                             Swal.fire({
                                     title: "Warning",
@@ -168,7 +168,7 @@
             },
             skip(){                
                 this.isLoadingAnimation = true
-                this.$router.push("/products");
+                this.$router.push("/home");
             }
         }
     }
@@ -177,29 +177,30 @@
     <main class="bghome">
         <LoadingAnimation v-if="isLoadingAnimation" />
         <div class="cover">
-            <div class="welcome-wrap2">
-                <div class="row">
-                    <div class="col-md-6 col-sm-6 col-6">
-                        <img src="/src/assets/img/undangin-white.svg" width="85" height="22" alt="Undangin">
-                    </div>
-                    <div class="col-md-6 col-sm-6 col-6"></div>
-                </div>
-                <h1>Welcome to Bizmatch</h1>
-                <p>Visitor - Exhibitor by Undangin</p>
+            <div class="profile-header">
+                <i class="bx bx-arrow-back" aria-hidden="true"></i>
+                <h1>Edit Profile</h1>
+                <i class="bx bx-edit profile-edit-icon" aria-hidden="true"></i>
             </div>
             <div class="bg-form-grey">
+                <div class="profile-avatar">
+                    <img src="/src/assets/img/profile.png" alt="">
+                    <span class="profile-camera"><i class="bx bx-camera" aria-hidden="true"></i></span>
+                </div>
                 <div class="field-relative">
                     <div class="form-floating">
                         <Form @submit="updateDetail" v-slot="{ errors }">
                             <div class="form-group">
+                                <label for="fullname">Full Name</label>
                                 <Field type="text" class="form-control" name="fullname" v-model="form_update.fullname"
-                                    placeholder="Full Name / Nama Lengkap" :rules="isRequired"
+                                    id="fullname" placeholder="Full Name / Nama Lengkap" :rules="isRequired"
                                     :class="{ 'errorfield': errors.fullname }">
                                 </Field>
                                 <span class="icon-form"><i class='bx bxs-user'></i></span>
                                 <ErrorMessage class="notif-verror" name="fullname" />
                             </div>
                             <div class="form-group">
+                                <label for="select_country">Phone Number</label>
                                 <div class="filter-country">
                                     <Field as="select" id="select_country" name="region" style="width:100%"
                                         v-model="form_update.country_code">
@@ -220,8 +221,10 @@
                                 </div>
                             </div>
                             <div class="form-group">
+                                <label for="email_address">Email Address</label>
                                 <Field type="text" class="form-control" name="email_address" id="email_address"
-                                    v-model="form_update.email" placeholder="Email " :rules="isRequired"
+                                    v-model="form_update.email" placeholder="Email"
+                                    :rules="isRequired"
                                     v-on:keyup="ValidateEmail(form_update.email)"
                                     :class="{ 'errorfield': errors.email_address }" />
                                 <span class="icon-form"><i class='bx bxs-envelope'></i></span>
@@ -231,6 +234,7 @@
                                 </div>
                             </div>
                             <div class="form-group">
+                                <label for="company">Company / Organization</label>
                                 <Field type="text" class="form-control" id="company" name="company"
                                     v-model="form_update.company_name"
                                     placeholder="Company / Organization Name / Nama Perusahaan"
@@ -248,7 +252,7 @@
                                         Processing
                                     </span>
                                     <span v-else>
-                                        Update
+                                        Save Changes
                                     </span>
                                 </button>
                             </div>
@@ -260,45 +264,232 @@
     </main>
 </template>
 <style scoped>
-    .welcome-wrap2 {
-        padding: 30pt;
-        color: #fff;
+    .bghome {
+        min-height: 100vh;
+        height: auto;
+        background: #f1f3f7;
     }
 
-    .welcome-wrap2 h1 {
-        font-size: 20pt;
-        color: #FFFFFF;
-        margin-top: 86pt;
-        margin-bottom: 0;
+    .cover {
+        float: none;
+        width: min(100%, 450px);
+        min-height: 100vh;
+        margin: 0 auto;
+        background: #eef0f4;
+        box-shadow: 0 0 18px rgb(34 55 83 / 7%);
+    }
+
+    .profile-header {
+        position: relative;
+        display: flex;
+        height: 92px;
+        align-items: flex-end;
+        padding: 0 22px 18px;
+        background: #fff;
+        box-shadow: 0 2px 4px rgb(0 0 0 / 8%);
+        color: #405d83;
+    }
+
+    .profile-header > i {
+        position: absolute;
+        bottom: 20px;
+        left: 22px;
+        font-size: 18px;
+    }
+
+    .profile-header h1 {
+        margin: 0 0 0 24px;
+        color: #111;
+        font-family: 'Helvetica-Bold';
+        font-size: 16px;
+    }
+
+    .profile-header .profile-edit-icon {
+        right: 22px;
+        left: auto;
+        font-size: 21px;
     }
 
     .bg-form-grey {
-        position: absolute;
-        background: #EDEDEE;
+        display: flex;
+        min-height: calc(100vh - 92px);
+        flex-direction: column;
         width: 100%;
-        height: 80vh;
-        padding: 30pt;
+        padding: 20px 21px 48px;
+        background: #eef0f4;
     }
 
     .form-floating {
-        position: absolute;
+        position: static;
         width: 100%;
-        top: -60pt;
-        padding: 20pt;
-        border-radius: 20pt;
-        background: #FFFFFF;
-        border: 1px solid #707070;
-        box-shadow: 0px 3px 6px rgb(0 0 0 / 16%);
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
     }
 
-    .form-control {
-        padding: 10px 10px 10px 31px !important;
-        height: 47px;
-        border: 1px solid #91B2C3;
-        border-radius: 10pt;
+    .profile-avatar {
+        position: relative;
+        width: 94px;
+        height: 94px;
+        margin: 0 auto 24px;
     }
 
-    .padding-100 {
-        padding-left: 125px !important;
+    .profile-avatar > img {
+        width: 100%;
+        height: 100%;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        object-fit: cover;
     }
+
+    .profile-camera {
+        position: absolute;
+        right: -2px;
+        bottom: 1px;
+        display: grid;
+        width: 27px;
+        height: 27px;
+        place-items: center;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background: #fff;
+        color: #405d83;
+        font-size: 17px;
+    }
+
+    .form-floating :deep(form) {
+        display: flex;
+        min-height: calc(100vh - 240px);
+        flex-direction: column;
+    }
+
+    .form-floating :deep(.form-group) {
+        position: relative;
+        margin-bottom: 14px;
+    }
+
+    .form-floating :deep(.form-group > label) {
+        display: block;
+        margin-bottom: 5px;
+        color: #405d83;
+        font-family: 'PlusJakartaSans';
+        font-size: 12px;
+    }
+
+    .form-floating :deep(.form-control) {
+        min-height: 36px;
+        padding: 8px 12px !important;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        background: #fff;
+        color: #344b6c;
+        font-family: 'PlusJakartaSans';
+        font-size: 12px !important;
+        box-shadow: none;
+    }
+
+    .form-floating :deep(.form-control:focus) {
+        border-color: #9cacc1;
+        box-shadow: 0 0 0 3px rgb(64 93 131 / 10%);
+    }
+
+    .form-floating :deep(.filter-country) {
+        min-height: 36px;
+        overflow: hidden;
+        border-radius: 9px;
+        background: #fff;
+    }
+
+    .form-floating :deep(.filter-country .select2-container) {
+        z-index: 1;
+        width: 120px !important;
+        height: 36px;
+    }
+
+    .form-floating :deep(.filter-country .select2-selection--single) {
+        height: 36px;
+        padding: 6px 4px;
+        border: 0;
+        border-radius: 9px;
+        background: #fff;
+    }
+
+    .form-floating :deep(.filter-country .select2-selection__rendered) {
+        padding-left: 4px;
+        color: #344b6c;
+        font-family: 'PlusJakartaSans';
+        font-size: 12px;
+    }
+
+    .form-floating :deep(.filter-country .select2-selection__arrow) {
+        top: 5px;
+        right: 3px;
+    }
+
+    .form-floating :deep(.filter-country .padding-100) {
+        width: calc(100% - 120px);
+        margin-left: 120px;
+        padding-left: 12px !important;
+    }
+
+    .form-floating :deep(.icon-form) {
+        display: none;
+    }
+
+    .form-floating :deep(.form-group:nth-child(3)) {
+        order: 2;
+    }
+
+    .form-floating :deep(.form-group:nth-child(2)) {
+        order: 3;
+    }
+
+    .form-floating :deep(.form-group:nth-child(4)) {
+        order: 4;
+    }
+
+    .form-floating :deep(.text-center) {
+        display: flex;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 24px;
+        order: 5;
+    }
+
+    .form-floating :deep(.text-center .btn) {
+        min-height: 40px;
+        margin: 0;
+        border-radius: 9px;
+        font-family: 'Helvetica-Bold';
+        font-size: 11px;
+        box-shadow: none;
+    }
+
+    .form-floating :deep(.btn-cancel-curve) {
+        flex: 0 0 34%;
+        border: 1px solid #c7d0de;
+        background: #e2e6ed;
+        color: #405d83;
+    }
+
+    .form-floating :deep(.btn-main-curve) {
+        flex: 1;
+        border: 1px solid #405d83;
+        background: #405d83;
+        color: #fff;
+    }
+
+    .form-floating :deep(.notif-verror) {
+        padding-top: 4px;
+        font-size: 10px;
+    }
+
+    @media (max-width: 450px) {
+        .cover {
+            box-shadow: none;
+        }
+    }
+
 </style>

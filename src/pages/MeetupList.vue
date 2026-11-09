@@ -1,10 +1,13 @@
 <template>
-    <main class="cover bg-greycolor">
+    <main class="cover bg-greycolor meetup-page">
         <LoadingAnimation v-if="isLoadingAnimation" />
         <FCM />
         <div class="app-page">
             <div class="cover">
                 <div class="poster-undangan bg-greycolor">
+                    <div v-if="event_data.event_poster" class="meeting-event-banner">
+                        <img :src="event_data.event_poster" alt="Event poster">
+                    </div>
                     <div class="header-filter text-center">
                         <!-- <a :href="'<?php echo $url?>/bizmatch/'+company_id+'/product-details/'+product_id"
                             class="closefilter" v-if="product_id">
@@ -52,7 +55,7 @@
                     <div class="wrap-content bg-greycolor disable-absolute">
                         <div class="container">
                             <div class="welcome-wrap2">
-                                <div class="product-style text-left" v-if="event_data.no_records > 0">
+                                <div class="product-style text-left">
                                     <div class="row">
                                         <div class="col-md-6 col-sm-6 col-6">
                                             <h4 class="pt-10"><b>Meet Up List</b></h4>
@@ -79,80 +82,69 @@
                                 </div>
                                 <br>
 
-                                <div v-for="meeting in event_data.meetings" class="meetup-wrap"
-                                    v-if="event_data.no_records > 0">
-                                    <div class="date-meet">{{formatDate(meeting.start_datetime)}}</div>
-                                    <div class="row">
-                                        <div class="col-md-4 col-sm-4 col-4 position-relative">
-                                            <div class="time"> {{formatTime(meeting.start_datetime)}}</div>
-                                            <div class="time"> {{formatTime(meeting.end_datetime)}}</div>
-                                            <span class="bullets"
-                                                v-if="meeting.approval_status == 'Approve' && meeting.status == 'OPEN'"></span>
-                                            <span class="bullets pending"
-                                                v-if="meeting.approval_status == 'Waiting for Approval'"></span>
-                                            <span class="bullets cancel"
-                                                v-if="meeting.approval_status == 'Canceled' || meeting.approval_status == 'Deleted' || meeting.approval_status == 'Declined'"></span>
+                                <div v-if="event_data.no_records > 0" class="meeting-list">
+                                    <article v-for="meeting in event_data.meetings" :key="meeting.meeting_id"
+                                        class="meetup-wrap meeting-card"
+                                        :class="{
+                                            'meeting-card-approved': meeting.approval_status === 'Approve',
+                                            'meeting-card-pending': meeting.approval_status === 'Waiting for Approval',
+                                            'meeting-card-cancelled': ['Canceled', 'Deleted', 'Declined'].includes(meeting.approval_status),
+                                        }">
+                                        <div class="meeting-card-main" role="button" tabindex="0"
+                                            @click="goto_meeting(meeting.meeting_id)"
+                                            @keydown.enter="goto_meeting(meeting.meeting_id)">
+                                            <div class="meeting-card-heading">
+                                                <h3>
+                                                    {{ meeting.exhibitor?.[0]?.company_name
+                                                        || meeting.exhibitor?.[0]?.fullname
+                                                        || meeting.meeting_title
+                                                        || 'Meeting' }}
+                                                </h3>
+                                                <span class="meeting-status"
+                                                    :class="{
+                                                        'status-approved': meeting.approval_status === 'Approve',
+                                                        'status-pending': meeting.approval_status === 'Waiting for Approval',
+                                                        'status-cancelled': ['Canceled', 'Deleted', 'Declined'].includes(meeting.approval_status),
+                                                    }">
+                                                    {{ meeting.approval_status || 'Upcoming' }}
+                                                </span>
+                                            </div>
+                                            <p class="meeting-card-time">
+                                                <i class="bx bx-calendar"></i>
+                                                {{ formatDate(meeting.start_datetime) }}
+                                                <span>· {{ formatTime(meeting.start_datetime) }} - {{ formatTime(meeting.end_datetime) }}</span>
+                                            </p>
+                                            <p v-if="meeting.location_name" class="meeting-card-location">
+                                                <i class="bx bx-map"></i> {{ meeting.location_name }}
+                                            </p>
+                                            <p v-if="meeting.meeting_title" class="meeting-card-agenda">
+                                                {{ meeting.meeting_title }}
+                                            </p>
+                                            <p v-else-if="meeting.exhibitor?.[0]?.space_name" class="meeting-card-agenda">
+                                                Booth {{ meeting.exhibitor[0].space_name }}
+                                            </p>
                                         </div>
-                                        <div class="col-md-8 col-sm-8 col-8">
-                                            <div @click="goto_meeting(meeting.meeting_id)">
-                                                <!-- <div class="title">
-                                                    {{meeting.meeting_title}}
-                                                    <span style="color:red"
-                                                        v-if="meeting.status == 'CANCEL'">{{meeting.status}}</span>
-                                                    <span v-else>{{meeting.status}}</span>
-                                                </div> -->
-                                                <div class="venue">
-                                                    Location :
-                                                    <span>{{meeting.location_name}}</span>
-                                                    <!-- {{meeting.space_name}} {{meeting.venue}} -->
-                                                </div>
-                                                <div v-for="(meeting_with, index) in meeting.exhibitor">
-                                                    <div class="venue">
-                                                        Brand :
-                                                        <span v-for="(product, index) in meeting_with.products">
-                                                            <b>{{product.product_name}}</b>
-                                                            <span v-if="index+1 < meeting_with.products.length">,
-                                                            </span>
-                                                        </span>
-                                                    </div>
-                                                    <div class="venue">
-                                                        Booth :
-                                                        <span>
-                                                            <b>{{meeting_with.space_name}}</b>
-                                                        </span>
-                                                    </div>
-                                                    <div class="venue">
-                                                        With :
-                                                        <span>
-                                                            <b>{{meeting_with.fullname}} <span
-                                                                    v-if="meeting_with.company_name != ''">({{meeting_with.company_name}})</span></b>
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                                <div class="venue">
-                                                    Status : {{meeting.approval_status}}
-                                                </div>
-                                            </div>
-                                            <div class="modal-btn text-right"
-                                                v-if="meeting.approval_status == 'Waiting for Approval' && meeting.guest_level == 'A'">
-                                                <button class="btn btn-success btn-radius11"
-                                                    @click="show_approval_modal(meeting)" data-bs-toggle="modal"
-                                                    data-bs-target="#approvalmeet_modal">
-                                                    Approve
-                                                </button>
-                                            </div>
-                                            <div class="modal-btn text-right"
-                                                v-if="meeting.guest_level !== 'A' && meeting.status !== 'CANCEL' && meeting.approval_status !== 'Declined' && meeting.approval_status !== 'Approve'">
-                                                <button class="btn cancel" @click="cancel_meeting_modal(meeting)">
-                                                    Cancel
-                                                </button>
-                                            </div>
+                                        <div class="meeting-card-actions"
+                                            v-if="meeting.approval_status == 'Waiting for Approval' && meeting.guest_level == 'A'">
+                                            <button class="meeting-action-button"
+                                                @click="show_approval_modal(meeting)" data-bs-toggle="modal"
+                                                data-bs-target="#approvalmeet_modal">
+                                                Approve
+                                            </button>
                                         </div>
-                                    </div>
+                                        <div class="meeting-card-actions"
+                                            v-else-if="meeting.guest_level !== 'A' && meeting.status !== 'CANCEL' && meeting.approval_status !== 'Declined' && meeting.approval_status !== 'Approve'">
+                                            <button class="meeting-action-button cancel-action"
+                                                @click="cancel_meeting_modal(meeting)">
+                                                Cancel
+                                            </button>
+                                        </div>
+                                    </article>
                                 </div>
-                                <div class="nodata text-center" v-else>
-                                    <i class='bx bx-calendar'></i>
-                                    <p>No meeting found</p>
+                                <div v-else class="meeting-empty-state">
+                                    <img src="/src/assets/img/nomeet.svg" alt="">
+                                    <h3>No Activity Yet</h3>
+                                    <p>Appointment activity will appear here<br>once you add an appointment.</p>
                                 </div>
                             </div>
                         </div>
@@ -291,6 +283,7 @@
 </template>
 <script>
     import axios from 'axios';
+    import moment from 'moment';
     import {
         RouterLink,
         RouterView
@@ -303,7 +296,6 @@
     import LoadingAnimation from '../components/LoadingAnimation.vue';
     import MainMenu from '../components/MainMenu.vue';
     import Swal from 'sweetalert2';
-    // import moment from 'moment';
     import imageCompression from "browser-image-compression";
     import FCM from '../components/FCM.vue';
 
@@ -434,12 +426,12 @@
                 document.title = `${title_page}`
             },
             formatDate(date) {
-                const oldDateTime = date
-                const tgl = oldDateTime.slice(0, 2);
-                const bln = oldDateTime.slice(3, 5);
-                const thn = oldDateTime.slice(6, 10);
-                const validOldDate = `${bln}/${tgl}/${thn}`
-                return moment(validOldDate).format("dddd MMM DD, YYYY");
+                if (typeof date !== 'string' || date.length < 10) {
+                    return '';
+                }
+
+                const parsedDate = moment(date.slice(0, 10), 'DD/MM/YYYY', true);
+                return parsedDate.isValid() ? parsedDate.format('dddd MMM DD, YYYY') : '';
             },
             formatTime(hours) {
                 const oldDateTime = hours
@@ -920,5 +912,235 @@
         color: rgb(3, 104, 247);
         text-decoration: underline;
         cursor: pointer;
+    }
+
+    .meetup-page {
+        min-height: 100vh;
+        background: #f0f2f6;
+        color: #23344e;
+    }
+
+    .meetup-page .poster-undangan {
+        background: #fff;
+    }
+
+    .meeting-event-banner {
+        width: 100%;
+        overflow: hidden;
+        background: #203b62;
+    }
+
+    .meeting-event-banner img {
+        display: block;
+        width: 100%;
+        max-height: 230px;
+        object-fit: cover;
+    }
+
+    .meetup-page .header-filter {
+        min-height: 48px;
+        padding: 14px 18px;
+        border-bottom: 1px solid #e8edf3;
+        background: #fff;
+        color: #23344e;
+        font-family: 'Helvetica-Bold';
+        font-size: 15px;
+        text-align: left !important;
+    }
+
+    .meetup-page .header-filter img {
+        display: none;
+    }
+
+    .meetup-page .notif-hosted,
+    .meetup-page .notif-hosted-actived {
+        margin: 12px 14px 0;
+        border-radius: 12px;
+        font-size: 12px;
+    }
+
+    .meetup-page .content-limit {
+        background: #f0f2f6;
+    }
+
+    .meetup-page .welcome-wrap2 {
+        padding: 17px 0 105px;
+    }
+
+    .meetup-page .product-style {
+        margin: 0;
+    }
+
+    .meetup-page .product-style h4 {
+        margin: 0;
+        color: #23344e;
+        font-family: 'Helvetica-Bold';
+        font-size: 17px;
+    }
+
+    .meetup-page .product-style .row {
+        align-items: center;
+    }
+
+    .meetup-page .product-style .text-right {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .meetup-page .product-style button {
+        border-radius: 9px;
+        box-shadow: none;
+        font-size: 11px;
+    }
+
+    .meeting-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .meetup-page .meetup-wrap.meeting-card {
+        margin: 0;
+        padding: 14px 13px;
+        border: 0;
+        border-left: 3px solid #3478f6;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgb(34 51 77 / 8%);
+    }
+
+    .meetup-page .meeting-card-approved {
+        border-left-color: #319d56 !important;
+    }
+
+    .meetup-page .meeting-card-pending {
+        border-left-color: #f5a623 !important;
+    }
+
+    .meetup-page .meeting-card-cancelled {
+        border-left-color: #d14343 !important;
+    }
+
+    .meeting-card-main {
+        cursor: pointer;
+        outline-offset: 3px;
+    }
+
+    .meeting-card-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .meeting-card-heading h3 {
+        margin: 0;
+        color: #26364e;
+        font-family: 'Helvetica-Bold';
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .meeting-status {
+        flex: 0 0 auto;
+        padding: 4px 8px;
+        border-radius: 20px;
+        background: #e9f1ff;
+        color: #3478f6;
+        font-family: 'Helvetica-Bold';
+        font-size: 9px;
+        line-height: 1.2;
+    }
+
+    .meeting-status.status-approved {
+        background: #e8f4e9;
+        color: #39874b;
+    }
+
+    .meeting-status.status-pending {
+        background: #fff1dc;
+        color: #cc8118;
+    }
+
+    .meeting-status.status-cancelled {
+        background: #fde9e9;
+        color: #bc3434;
+    }
+
+    .meeting-card-time,
+    .meeting-card-location {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin: 8px 0 0;
+        color: #71819a;
+        font-size: 10px;
+        line-height: 1.45;
+    }
+
+    .meeting-card-time i,
+    .meeting-card-location i {
+        color: #8a9bb2;
+        font-size: 13px;
+    }
+
+    .meeting-card-agenda {
+        margin: 8px 0 0;
+        color: #3e4e63;
+        font-size: 10px;
+        line-height: 1.45;
+    }
+
+    .meeting-card-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 10px;
+    }
+
+    .meeting-action-button {
+        min-width: 90px;
+        padding: 7px 12px;
+        border: 1px solid #3478f6;
+        border-radius: 8px;
+        background: #fff;
+        color: #3478f6;
+        font-family: 'Helvetica-Bold';
+        font-size: 11px;
+    }
+
+    .meeting-action-button.cancel-action {
+        border-color: #c51d2a;
+        background: #c51d2a;
+        color: #fff;
+    }
+
+    .meeting-empty-state {
+        display: flex;
+        min-height: 330px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 16px;
+        text-align: center;
+    }
+
+    .meeting-empty-state img {
+        width: 105px;
+        height: 105px;
+        margin-bottom: 15px;
+    }
+
+    .meeting-empty-state h3 {
+        margin: 0 0 5px;
+        color: #29364a;
+        font-family: 'Helvetica-Bold';
+        font-size: 14px;
+    }
+
+    .meeting-empty-state p {
+        margin: 0;
+        color: #7b8797;
+        font-size: 10px;
+        line-height: 1.5;
     }
 </style>

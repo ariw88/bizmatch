@@ -151,7 +151,7 @@
         methods: {
             before_create() {
                 if (this.getCookie('guests_token')) {
-                    this.$router.push("/products");
+                    this.$router.push("/home");
                 } else {
                     this.clearAllData()
                     var is = this
@@ -304,7 +304,7 @@
                             localStorage.setItem('visitor_data', JSON.stringify(res.data))
                             localStorage.setItem('device_id', this.form_signin.device_id)
                             this.createCookie("guests_token", res.data.guests_token, 7)
-                            this.$router.push("/products");
+                            this.$router.push("/home");
                             Swal.fire({
                                     title: "Success",
                                     icon: "success",

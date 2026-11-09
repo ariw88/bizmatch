@@ -3,10 +3,12 @@ import { provide } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import Firebase from './firebase/firebase'
 import TestFcm from './components/FCM.vue'
+import FloatingHelp from './components/FloatingHelp.vue'
 
 export default {
   components: {
-    TestFcm
+    TestFcm,
+    FloatingHelp,
   },
   //options api
   provide:
@@ -22,4 +24,5 @@ export default {
 
 <template>
   <RouterView />
+  <FloatingHelp />
 </template>

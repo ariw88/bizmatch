@@ -1,83 +1,75 @@
 <template>
-    <!-- menu floating  -->
     <div class="menu-floating">
-        <div class="max-600-menu">
+        <nav class="max-600-menu" aria-label="Main navigation">
             <ul class="main-menu">
-                <li id="home" :class="{ 'active' : route_name === 'products' || route_name === 'productdetail'}">
-                    <router-link :to="'/products'">
-                        <i class='icon home'></i>
+                <li id="home" :class="{ 'active': currentRouteName === 'home' }">
+                    <router-link to="/home">
+                        <svg class="menu-icon home-icon" viewBox="0 0 40 40" aria-hidden="true">
+                            <path class="icon-outline" d="M4.5 18 17.8 6.7a3.3 3.3 0 0 1 4.4 0L35.5 18v13.2a3 3 0 0 1-3 3h-8.2V23h-8.6v11.2H7.5a3 3 0 0 1-3-3V18Z" />
+                            <path class="icon-solid" d="M3.5 17 17.1 5.5a4.4 4.4 0 0 1 5.8 0L36.5 17v14.2a4 4 0 0 1-4 4h-8.7V22h-7.6v13.2H7.5a4 4 0 0 1-4-4V17Z" />
+                            <path class="icon-cutout" d="M16.2 35.2V23h7.6v12.2" />
+                        </svg>
                         <span>Home</span>
                     </router-link>
                 </li>
-                <li id="message" v-if="event_data.chat_toggle == 'Y'" :class="{ 'active' : route_name === 'chats'}">
-                    <span class="notif-box" v-if="unread_chat > 0">{{unread_chat}}</span>
-                    <router-link :to="'/chats'">
-                        <i class='icon message'></i>
+                <li id="explore" :class="{ 'active': ['products', 'companydetail', 'productdetail', 'queuenumber'].includes(currentRouteName) }">
+                    <router-link to="/products">
+                        <svg class="menu-icon compass-icon" viewBox="0 0 40 40" aria-hidden="true">
+                            <circle class="icon-outline" cx="20" cy="20" r="15.3" />
+                            <path class="icon-outline needle" d="m25.4 14.2-3.1 9.2-7.7 2.6 3.1-9.2 7.7-2.6Z" />
+                            <circle class="icon-solid" cx="20" cy="20" r="16.5" />
+                            <path class="icon-cutout needle-solid" d="m25.4 14.2-3.1 9.2-7.7 2.6 3.1-9.2 7.7-2.6Z" />
+                        </svg>
+                        <span>Explore</span>
+                    </router-link>
+                </li>
+                <li id="meetup" v-if="event_data?.meetup_toggle === 'Y'"
+                    :class="{ 'active': ['meetups', 'meetupdetail'].includes(currentRouteName) }">
+                    <router-link to="/meetups">
+                        <span class="notif-box" v-if="unread_meeting > 0">{{ unread_meeting }}</span>
+                        <svg class="menu-icon calendar-icon" viewBox="0 0 40 40" aria-hidden="true">
+                            <rect class="icon-outline" x="5.5" y="8.5" width="29" height="27" rx="4" />
+                            <path class="icon-outline" d="M13 5v7M27 5v7M6 16h28" />
+                            <circle class="icon-outline" cx="13" cy="22" r="1.1" />
+                            <circle class="icon-outline" cx="20" cy="22" r="1.1" />
+                            <circle class="icon-outline" cx="27" cy="22" r="1.1" />
+                            <circle class="icon-outline" cx="13" cy="29" r="1.1" />
+                            <circle class="icon-outline" cx="20" cy="29" r="1.1" />
+                            <circle class="icon-outline" cx="27" cy="29" r="1.1" />
+                            <rect class="icon-solid" x="4" y="7" width="32" height="30" rx="5" />
+                            <path class="icon-cutout" d="M13 5v7M27 5v7M5 16h30" />
+                            <circle class="icon-cutout calendar-dot" cx="13" cy="22" r="1.2" />
+                            <circle class="icon-cutout calendar-dot" cx="20" cy="22" r="1.2" />
+                            <circle class="icon-cutout calendar-dot" cx="27" cy="22" r="1.2" />
+                            <circle class="icon-cutout calendar-dot" cx="13" cy="29" r="1.2" />
+                            <circle class="icon-cutout calendar-dot" cx="20" cy="29" r="1.2" />
+                            <circle class="icon-cutout calendar-dot" cx="27" cy="29" r="1.2" />
+                        </svg>
+                        <span>Appointment</span>
+                    </router-link>
+                </li>
+                <li id="message" v-if="event_data?.chat_toggle === 'Y'"
+                    :class="{ 'active': ['chats', 'chatdetail'].includes(currentRouteName) }">
+                    <router-link to="/chats">
+                        <span class="notif-box" v-if="unread_chat > 0">{{unread_chat}}</span>
+                        <svg class="menu-icon message-icon" viewBox="0 0 40 40" aria-hidden="true">
+                            <path class="icon-outline" d="M20 4.5c-8.4 0-15.2 5.9-15.2 13.2 0 4 2.1 7.6 5.5 10l-1.1 7.8 8-4.9c.9.2 1.8.3 2.8.3 8.4 0 15.2-5.9 15.2-13.2S28.4 4.5 20 4.5Z" />
+                            <path class="icon-solid" d="M20 3.5c-9 0-16.2 6.3-16.2 14.2 0 4.2 2 8 5.4 10.6l-1.3 8.2 8.6-5.2c1.1.3 2.3.5 3.5.5 9 0 16.2-6.3 16.2-14.2S29 3.5 20 3.5Z" />
+                            <g class="icon-dots">
+                                <circle cx="13" cy="18" r="1.8" />
+                                <circle cx="20" cy="18" r="1.8" />
+                                <circle cx="27" cy="18" r="1.8" />
+                            </g>
+                        </svg>
                         <span>Message</span>
                     </router-link>
                 </li>
-                <li id="notif" :class="{ 'active' : route_name === 'rundown'}">
-                    <router-link :to="'/rundown'">
-                        <i class='icon rundown'></i>
-                        <span>Rundown</span>
-                    </router-link>
-                </li>
-                <li id="meetup" v-if="event_data.meetup_toggle == 'Y'"
-                    :class="{ 'active' : route_name === 'meetups' || route_name === 'meetupdetail'}">
-                    <span class="notif-box" v-if="unread_meeting > 0">{{unread_meeting}}</span>
-                    <router-link :to="'/meetups'">
-                        <i class='icon schedule'></i>
-                        <span>Meet Up</span>
-                    </router-link>
-                </li>
-                <li id="other" :class="{ 'active' : route_name === 'others' || route_name === 'editprofile'}">
-                    <!-- <span class="notif-box" v-if="unread_notif > 0">{{unread_notif}}</span> -->
-                    <router-link :to="'/others'">
-                        <i class='icon other'></i>
-                        <span>Other</span>
-                    </router-link>
-                </li>
             </ul>
-
-            <button class="floating-help" @click="showHelp()">
-                <img src="/src/assets/img/helpwhite.svg" width="45" height="45" alt="Help">
-            </button>
-        </div>
+        </nav>
     </div>
 
-    <div class="box-help" v-if="modalHelp">
-        <div class="box-content">
-            <h4>
-                Help Category
-                <button class="closebtn" @click="closeHelp()">
-                    <i class='bx bx-x'></i>
-                </button>
-            </h4>
-            <div class="boxscroll">
-                <div v-for="help in help_data.list">
-                    <a :href="'https://wa.me/' + help_data.pic_phone.replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(help_data.welcome_message + ' ' + help.help_category)"
-                        class="btn-help" @click="hitHelp(help)" target="_blank" v-if="help.is_enabled == 'Y'">
-                        {{ help.help_category }}
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
 </template>
 <script>
-    import axios from 'axios';
-    import {
-        RouterLink,
-        RouterView
-    } from 'vue-router';
-    import {
-        Form,
-        Field,
-        ErrorMessage
-    } from 'vee-validate';
-    import LoadingAnimation from '../components/LoadingAnimation.vue';
-    import Swal from 'sweetalert2';
-
     export default {
         props: [
             'event_data',
@@ -86,182 +78,185 @@
             'unread_meeting',
             'route_name',
         ],
-        data() {
-            return {
-                apiUrl: localStorage.getItem('apiPointing'),
-                help_data: [],
-                form_gethelp: {
-                    guests_token: '',
-                    apps_type: 'web',
-                },
-                form_hithelp: {
-                    guests_token: '',
-                    category_id: null,
-                },
-                modalHelp: false
-            };
-        },
-        mounted() {
-            this.form_gethelp.guests_token = this.getCookie('guests_token')
-        },
-        methods: {
-            createCookie(name, value, day) {
-                if (day) {
-                    let currentDate = new Date();
-                    currentDate.setTime(currentDate.getTime() + (day * 24 * 60 * 60 * 1000));
-                    var expires = "expires=" + currentDate.toGMTString();
-                } else {
-                    var expires = "";
-                }
-                document.cookie = name + "=" + value + ";" + expires + "; path=/";
-            },
-            getCookie(name) {
-                var nameEQ = name + "=";
-                var ca = document.cookie.split(';');
-                for (var i = 0; i < ca.length; i++) {
-                    var c = ca[i];
-                    while (c.charAt(0) == ' ') c = c.substring(1, c.length);
-                    if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
-                }
-                return null;
-            },
-            delete_cookie(name) {
-                document.cookie = name + '=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-            },
-            getHelp() {
-                axios({
-                        url: this.apiUrl + "/v1/bizmatch/visitor/helpbuttoncategory",
-                        headers: {
-                            "Content-Type": "text/plain"
-                        },
-                        method: "POST",
-                        data: this.form_gethelp,
-                    })
-                    .then(res => {
-                        // this.isLoadingAnimation = false;
-                        this.help_data = res.data
-                    })
-            },
-            showHelp() {
-                this.getHelp()
-                this.modalHelp = true
-            },
-            closeHelp() {
-                this.modalHelp = false
-            },
-            hitHelp(help) {
-                this.form_hithelp.guests_token = this.getCookie('guests_token')
-                this.form_hithelp.category_id = help.category_id
-                axios({
-                        url: this.apiUrl + "/v1/bizmatch/visitor/hithelp",
-                        headers: {
-                            "Content-Type": "text/plain"
-                        },
-                        method: "POST",
-                        data: this.form_hithelp,
-                    })
-                    .then(res => {
-                        if (res.data.status == 200) {
-                        } else {
-                            Swal.fire({
-                                    title: "Warning",
-                                    icon: "warning",
-                                    html: res.data.msg,
-                                })
-                                .then((value) => {});
-                        }
-                    })
+        computed: {
+            currentRouteName() {
+                return this.$route.name || this.route_name;
             },
         },
     };
 </script>
 <style scoped>
-    .floating-help {
-        position: absolute;
-        bottom: 90px;
-        right: 0px;
-        background: #475F83 ;
-        border: 1px solid #475F83;
-        border-radius: 50%;
-        width: 70px;
-        height: 70px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        cursor: pointer;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .box-help {
+    .menu-floating {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-        z-index: 99;
-    }
-
-    .box-content {
-        margin: 50px auto;
-        max-width: 450px;
-        width: 95%;
-        background-color: #fff;
-        padding: 20px;
-        border-radius: 5px;
-    }
-
-    .box-content h4 {
-        font-size: 18px;
-        font-weight: bold;
-        text-align: center;
-        padding-bottom: 20px;
-        margin-bottom: 20px;
-        border-bottom: 1px solid #ccc;
-        position: relative;
-    }
-
-    .boxscroll {
-        padding-right: 5px;
-        max-height: 420px;
-        overflow: auto;
-    }
-
-    .btn-help {
-        display: block;
-        margin: 10px 0;
-        padding: 10px 20px;
-        background-color: #ffffff;
-        border: 1px solid #356883;
-        font-size: 11pt;
-        color: #356883;
-        text-align: center;
-        text-decoration: none;
-        border-radius: 10px;
-    }
-
-    .btn-help:hover {
-        background-color: #356883;
-        color: #ffffff;
-    }
-
-    .closebtn {
-        position: absolute;
         right: 0;
-        top: -5px;
-        width: 30px;
-        height: 30px;
-        font-size: 17pt;
-        padding: 2px;
-        color: #FFFFFF;
-        background-color: #7d7d7d;
-        border: 1px solid #7d7d7d;
-        border-radius: 50%;
+        bottom: 0;
+        left: 0;
+        z-index: 99;
+        width: 100%;
+        padding-bottom: env(safe-area-inset-bottom);
+        background: #fff;
+        box-shadow: 0 -2px 9px rgb(22 39 61 / 10%);
     }
 
-    .closebtn:hover,
-    .closebtn:focus {
-        background-color: #575858;
-        border: 1px solid #575858;
+    .max-600-menu {
+        width: min(100%, 450px);
+        max-width: 450px;
+        margin: 0 auto;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: none;
     }
+
+    .main-menu {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        align-items: stretch;
+        margin: 0;
+        padding: 7px 8px 8px;
+        list-style: none;
+    }
+
+    .main-menu li {
+        position: relative;
+        display: flex;
+        width: auto !important;
+        height: 76px !important;
+        min-width: 0;
+        align-items: flex-start;
+        margin: 0;
+        background: transparent !important;
+    }
+
+    .main-menu li.active::before {
+        position: absolute;
+        top: -7px;
+        left: 15%;
+        width: 70%;
+        height: 3px;
+        border-radius: 0 0 2px 2px;
+        background: #405d83;
+        content: '';
+    }
+
+    .main-menu li a,
+    .main-menu li.active a {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        display: flex !important;
+        width: 100%;
+        height: 76px;
+        min-height: 76px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        align-self: flex-start;
+        margin: 0;
+        padding: 3px 1px;
+        transform: none;
+        color: #64748b;
+        font-family: 'PlusJakartaSans';
+        font-size: 29px;
+        line-height: 1;
+        text-decoration: none;
+    }
+
+    .main-menu li a span {
+        display: block;
+        max-width: 100%;
+        overflow: hidden;
+        padding: 0;
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .main-menu li a > .menu-icon {
+        display: block;
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        overflow: visible;
+    }
+
+    .menu-icon .icon-outline {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .menu-icon .icon-solid {
+        display: none;
+    }
+
+    .menu-icon .icon-cutout {
+        display: none;
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .menu-icon .calendar-dot {
+        fill: #fff;
+        stroke: none;
+    }
+
+    .menu-icon .icon-dots {
+        fill: currentColor;
+    }
+
+    .main-menu li.active .menu-icon .icon-outline {
+        display: none;
+    }
+
+    .main-menu li.active .menu-icon .icon-solid {
+        display: block;
+        fill: currentColor;
+    }
+
+    .main-menu li.active .menu-icon .icon-cutout {
+        display: block;
+    }
+
+    .main-menu li.active .compass-icon .needle-solid {
+        fill: #fff;
+        stroke: none;
+    }
+
+    .main-menu li.active .message-icon .icon-dots {
+        fill: #fff;
+    }
+
+    .main-menu li.active a {
+        color: #405d83;
+        font-family: 'Helvetica-Bold';
+    }
+
+    .main-menu li a:hover {
+        color: #405d83;
+        text-decoration: none;
+    }
+
+    .notif-box {
+        top: 0;
+        right: calc(50% - 26px);
+        width: 16px;
+        height: 16px;
+        padding: 2px;
+        position: absolute;
+        border-radius: 50%;
+        background: #dc3545;
+        color: #fff;
+        font-size: 9px;
+        line-height: 12px;
+        text-align: center;
+    }
+
 </style>

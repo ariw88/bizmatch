@@ -5,6 +5,9 @@
     } from 'vue'
     import axios from 'axios';
     import {
+        Modal
+    } from 'bootstrap';
+    import {
         RouterLink,
         RouterView
     } from 'vue-router';
@@ -14,7 +17,6 @@
         ErrorMessage
     } from 'vee-validate';
     import LoadingAnimation from '../components/LoadingAnimation.vue';
-    import MainMenu from '../components/MainMenu.vue';
     import Swal from 'sweetalert2';
     // import FCM from '../components/TestFcm.vue';
     // import db from "../firebase/init"
@@ -27,7 +29,6 @@
             Field,
             ErrorMessage,
             LoadingAnimation,
-            MainMenu,
             // FCM,
         },
         data() {
@@ -207,6 +208,12 @@
             }
         },
         computed: {
+            hasSpecifications() {
+                return (this.event_data.investment_fee_toggle === 'Y' && this.productdetail_data.investment_fee > 0)
+                    || Boolean(this.productdetail_data.brand_established)
+                    || Boolean(this.productdetail_data.branch_total)
+                    || Boolean(this.productdetail_data.company_bizconcept?.length)
+            },
             activeInterests() {
                 if (!Array.isArray(this.interest_data)) {
                     return []
@@ -478,8 +485,10 @@
                     .then(res => {
                         this.isLoadingAnimation = false
                         if (res.data.status == 200) {
-                            $('#meeting_setup_modal').removeClass('show');
-                            $('#meeting_setup_modal').hide();
+                            const modalElement = document.getElementById('meeting_setup_modal');
+                            if (modalElement) {
+                                Modal.getOrCreateInstance(modalElement).hide();
+                            }
                             Swal.fire({
                                     title: "Success",
                                     icon: "success",
@@ -594,242 +603,244 @@
     }
 </script>
 <template>
-    <main class="cover bg-greycolor">
+    <main class="product-detail-page">
         <LoadingAnimation v-if="isLoadingAnimation" />
         <!-- <FCM /> -->
-        <div class="app-page">
-            <div class="poster-undangan borderheader-bottom bg-greycolor">
-                <div class="bg-overlay overlay-none">
-                    <div class="header-menu">
-                        <router-link :to="'/products'" class="blackcolor">
-                            <i class='bx bx-left-arrow-alt'></i>
+        <div class="app-page product-detail-app">
+            <header class="detail-header">
+                <router-link :to="`/companydetail/${form_productdetail.company_id}-${form_productdetail.product_id}`"
+                    class="detail-back" aria-label="Back to company details">
+                    <i class="bx bx-left-arrow-alt" aria-hidden="true"></i>
+                </router-link>
+                <h1>Product Details</h1>
+                <button class="detail-info" type="button" aria-label="Product details">
+                    <i class="bx bx-info-circle" aria-hidden="true"></i>
+                </button>
+            </header>
+
+            <div class="detail-content">
+                <section class="detail-hero-card" aria-label="Product image">
+                    <img :src="productdetail_data.product_logo" @error="imageUrlAlt"
+                        :alt="productdetail_data.product_name">
+                </section>
+
+                <section class="detail-summary-card">
+                    <div class="detail-summary-copy">
+                        <h2>{{ productdetail_data.product_name }}</h2>
+                        <router-link
+                            :to="`/companydetail/${form_productdetail.company_id}-${form_productdetail.product_id}`"
+                            class="detail-company">
+                            {{ productdetail_data.company_name }}
+                        </router-link>
+                        <p class="detail-location">
+                            <span v-for="(space, index) in productdetail_data.company_space" :key="space.space_name">
+                                {{ space.space_name }}<span v-if="index + 1 < productdetail_data.company_space.length">, </span>
+                            </span>
+                            <span v-if="productdetail_data.country">
+                                <span v-if="productdetail_data.company_space?.length"> · </span>
+                                {{ productdetail_data.country }}
+                            </span>
+                        </p>
+                        <span class="detail-tag" v-if="productdetail_data.company_bizconcept?.length">
+                            {{ productdetail_data.company_bizconcept[0].bizconcept_name }}
+                        </span>
+                    </div>
+                    <div class="detail-company-mark" aria-hidden="true">
+                        <img v-if="productdetail_data.company_logo" :src="productdetail_data.company_logo"
+                            alt="" @error="imageUrlAlt">
+                        <span v-else>{{ (productdetail_data.company_name || 'B').slice(0, 1) }}</span>
+                    </div>
+                </section>
+
+                <section class="detail-social-card" v-if="productdetail_data.instagram
+                    || productdetail_data.tiktok_url
+                    || productdetail_data.youtube_url
+                    || productdetail_data.facebook_url
+                    || productdetail_data.twitter_url">
+                    <div class="detail-social-links">
+                        <a v-if="productdetail_data.instagram" :href="productdetail_data.instagram"
+                            target="_blank" rel="noopener noreferrer" @click="click_instagram()">
+                            <img src="/src/assets/img/instagram-icon.svg" alt=""><span>Instagram</span>
+                        </a>
+                        <a v-if="productdetail_data.tiktok_url" :href="productdetail_data.tiktok_url"
+                            target="_blank" rel="noopener noreferrer" @click="click_tiktok()">
+                            <img src="/src/assets/img/tiktok-logo.svg" alt=""><span>Tik Tok</span>
+                        </a>
+                        <a v-if="productdetail_data.youtube_url" :href="productdetail_data.youtube_url"
+                            target="_blank" rel="noopener noreferrer">
+                            <i class="bx bxl-youtube" aria-hidden="true"></i><span>YouTube</span>
+                        </a>
+                        <a v-if="productdetail_data.facebook_url" :href="productdetail_data.facebook_url"
+                            target="_blank" rel="noopener noreferrer" @click="click_facebook()">
+                            <img src="/src/assets/img/facebook-icon.svg" alt=""><span>Facebook</span>
+                        </a>
+                        <a v-if="productdetail_data.twitter_url" :href="productdetail_data.twitter_url"
+                            target="_blank" rel="noopener noreferrer" @click="click_twitter()">
+                            <img src="/src/assets/img/twitterx.svg" alt=""><span>X</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="detail-info-card" v-if="productdetail_data.product_description">
+                    <h3>Description</h3>
+                    <div class="detail-description" v-html="productdetail_data.product_description"></div>
+                </section>
+
+                <section class="detail-info-card" v-if="hasSpecifications">
+                    <h3>Specifications</h3>
+                    <dl class="detail-spec-list">
+                        <div v-if="event_data.investment_fee_toggle === 'Y' && productdetail_data.investment_fee > 0">
+                            <dt>Investment Fee</dt>
+                            <dd>Rp. {{ formatNumber(productdetail_data.investment_fee) }}</dd>
+                        </div>
+                        <div v-if="productdetail_data.brand_established">
+                            <dt>Brand Established</dt>
+                            <dd>{{ productdetail_data.brand_established }}</dd>
+                        </div>
+                        <div v-if="productdetail_data.branch_total">
+                            <dt>Branch Total</dt>
+                            <dd>{{ productdetail_data.branch_total }}</dd>
+                        </div>
+                        <div v-if="productdetail_data.company_bizconcept?.length">
+                            <dt>Looking For</dt>
+                            <dd>
+                                <span v-for="(concept, index) in productdetail_data.company_bizconcept"
+                                    :key="concept.bizconcept_name">
+                                    {{ concept.bizconcept_name }}<span
+                                        v-if="index + 1 < productdetail_data.company_bizconcept.length">, </span>
+                                </span>
+                            </dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="detail-links-card">
+                    <div class="detail-resource-links">
+                        <a v-if="productdetail_data.product_url" :href="productdetail_data.product_url"
+                            target="_blank" rel="noopener noreferrer" @click="click_producturl()">
+                            <span>Website</span><i class="bx bx-link-external" aria-hidden="true"></i>
+                        </a>
+                        <a v-if="productdetail_data.company_profile_url" :href="productdetail_data.company_profile_url"
+                            target="_blank" rel="noopener noreferrer">
+                            <span>Company Profile</span><i class="bx bx-link-external" aria-hidden="true"></i>
+                        </a>
+                        <a v-if="productdetail_data.brochure" :href="productdetail_data.brochure"
+                            target="_blank" rel="noopener noreferrer" @click="click_brochure()">
+                            <span>Download E-Brochure</span><i class="bx bx-download" aria-hidden="true"></i>
+                        </a>
+                        <a v-if="productdetail_data.promo_url" :href="productdetail_data.promo_url"
+                            target="_blank" rel="noopener noreferrer" @click="click_promo()">
+                            <span>Product Promotion</span><i class="bx bx-download" aria-hidden="true"></i>
+                        </a>
+                        <router-link :to="'/queuenumber/' + form_click.company_id + '-' + form_click.product_id">
+                            <span>Queueing</span><i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
                         </router-link>
                     </div>
-                </div>
-                <div class="container">
-                    <div class="productname-wrap text-center">
-                        <div class="product-style">
-                            <img class="poster" :src="productdetail_data.product_logo" @error="imageUrlAlt" width="100%"
-                                :alt="productdetail_data.product_name">
-                        </div>
-                        <h1>{{productdetail_data.product_name}}</h1>
-                        <p>Company Name : {{productdetail_data.company_name}}</p>
-                        <p class="blue-font">
-                            <span v-for="(space, index) in productdetail_data.company_space">
-                                {{space.space_name}}<span
-                                    v-if="index+1 < productdetail_data.company_space.length">,</span>
-                            </span>
-                            |
-                            {{productdetail_data.country}}
-                        </p>
-                        <br /><br />
-                        <div class="product-style text-left">
-                            <h4><b>Product Description</b></h4>
-                            <p v-html="productdetail_data.product_description"></p>
-                            <!-- <p>&nbsp;</p>
-                            <h4><b>Company Profile</b></h4> -->
-                            <!-- <p v-if="productdetail_data.company_profile_url"><a
-                                    :href="productdetail_data.company_profile_url"
-                                    target="_new">{{productdetail_data.company_profile_url}}</a>
-                            </p> -->
-                            <p v-if="productdetail_data.company_profile_url">&nbsp;</p>
-                            <h4 v-if="event_data.investment_fee_toggle=='Y' && productdetail_data.investment_fee > 0"><b>Investment Fee</b></h4>
-                            <p v-if="event_data.investment_fee_toggle=='Y' && productdetail_data.investment_fee > 0">Rp.
-                                {{formatNumber(productdetail_data.investment_fee)}}</p>
-                            <p>&nbsp;</p>
-                            <h4 v-if="productdetail_data.brand_established"><b>Brand Established</b></h4>
-                            <p v-if="productdetail_data.brand_established">
-                                {{productdetail_data.brand_established}}</p>
-                            <p>&nbsp;</p>
-                            <h4 v-if="productdetail_data.branch_total"><b>Branch Total</b></h4>
-                            <p v-if="productdetail_data.branch_total">
-                                {{productdetail_data.branch_total}}</p>
-                            <p>&nbsp;</p>
-                            <h4>
-                                <b>
-                                    <i>We are looking for
-                                        <span
-                                            v-for="(company_bizconcept, index) in productdetail_data.company_bizconcept">
-                                            <b>{{company_bizconcept.bizconcept_name}}</b>
-                                            <span v-if="index+1 < productdetail_data.company_bizconcept.length">,
-                                            </span>
-                                        </span>
-                                    </i>
-                                </b>
-                            </h4>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-            <div class="content-limit bg-greycolor">
-                <div class="wrap-content bg-greycolor disable-absolute">
-                    <div class="container">
-                        <div class="box-wrap">
-                            <div class="file-infocompro text-center">
-                                <div class="compro-socmed">
-                                    <a :href="productdetail_data.instagram" target="_blank"
-                                        v-if="productdetail_data.instagram != ''" @click="click_instagram()">
-                                        <img src="/src/assets/img/instagram-icon.svg" width="28" height="28"
-                                            alt="instagram" />
-                                    </a>
-                                    <a :href="productdetail_data.facebook_url" target="_blank"
-                                        v-if="productdetail_data.facebook_url != ''" @click="click_facebook()">
-                                        <img src="/src/assets/img/facebook-icon.svg" width="28" height="28"
-                                            alt="facebook" />
-                                    </a>
-                                    <a :href="productdetail_data.tiktok_url" target="_blank"
-                                        v-if="productdetail_data.tiktok_url != ''" @click="click_tiktok()">
-                                        <img src="/src/assets/img/tiktok-logo.svg" width="28" height="28"
-                                            alt="tiktok" />
-                                    </a>
-                                    <a :href="productdetail_data.twitter_url" target="_blank"
-                                        v-if="productdetail_data.twitter_url != ''" @click="click_twitter()">
-                                        <img src="/src/assets/img/twitterx.svg" width="28" height="28" alt="twitter x">
-                                    </a>
-                                </div>
-                                <a data-bs-toggle="modal" data-bs-target="#meeting_setup_modal"
-                                    @click="get_js_meeting()" v-if="event_data.meetup_toggle == 'Y'">
-                                    <i class='blackcolorfont bx bx-calendar'></i>
-                                    Schedule Meetup
-                                </a>
-                                <a data-bs-toggle="modal" data-bs-target="#add_chat_modal"
-                                    v-if="event_data.chat_toggle == 'Y'">
-                                    <i class='blackcolorfont bx bxs-message-rounded-dots'></i>
-                                    Click Chat Here
-                                </a>
-                                <a :href="productdetail_data.product_url" target="_blank" @click="click_producturl()"
-                                    v-if="productdetail_data.product_url != ''">
-                                    <i class='blackcolorfont bx bx-link'></i>
-                                    Click Website Here
-                                </a>
-                                <a :href="productdetail_data.company_profile_url"
-                                    v-if="productdetail_data.company_profile_url" target="_new">
-                                    <i class='blackcolorfont bx bx-link'></i>
-                                    Click Company Profile
-                                </a>
-                                <a :href="productdetail_data.brochure" target="_blank" @click="click_brochure()"
-                                    v-if="productdetail_data.brochure != ''">
-                                    <i class='blackcolorfont bx bx-cloud-download'></i>
-                                    Download Brochure
-                                </a>
-                                <a :href="productdetail_data.promo_url" target="_blank" @click="click_promo()"
-                                    v-if="productdetail_data.promo_url != ''">
-                                    <i class='blackcolorfont bx bx-cloud-download'></i>
-                                    Product Promotion
-                                </a>
-                                <a :href="'/queuenumber/' + form_click.company_id + '-' + form_click.product_id">
-                                    <img src="/src/assets/img/queue-line2.svg" width="24" height="24" alt="Queue" />
-                                    Queueing
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                </section>
             </div>
 
-            <MainMenu :event_data="event_data" :unread_chat="unread_chat" :unread_meeting="unread_meeting"
-                :unread_notif="unread_notif" :route_name="route_name" />
+            <footer class="detail-contact-actions"
+                v-if="event_data.chat_toggle == 'Y' || event_data.meetup_toggle == 'Y'">
+                <button v-if="event_data.chat_toggle == 'Y'" type="button" class="detail-chat-action"
+                    data-bs-toggle="modal" data-bs-target="#add_chat_modal">
+                    <i class="bx bx-message-rounded-dots" aria-hidden="true"></i> Chat
+                </button>
+                <button v-if="event_data.meetup_toggle == 'Y'" type="button" class="detail-meeting-action"
+                    data-bs-toggle="modal" data-bs-target="#meeting_setup_modal" @click="get_js_meeting()">
+                    <i class="bx bx-calendar" aria-hidden="true"></i> Make Appointment
+                </button>
+            </footer>
         </div>
 
-        <!-- Modal Meeting -->
-        <div class="modal fade" id="meeting_setup_modal" role="dialog" data-keyboard="false" data-backdrop="static">
-            <div class="modal-dialog modalfull">
-                <div class="modal-content modal-content-custom">
-                    <div class="modal-header modal-header-custom">
-                        <div class="header-filter text-center">
-                            <a data-bs-dismiss="modal" aria-label="Close" class="closefilter"
-                                @click="reset_requestmeeting()">
-                                <i class="bx bx-left-arrow-alt"></i>
-                            </a>
-                            <img src="/src/assets/img/meetup-icon-active.svg" width="22" height="22" alt="Meetup">
-                            Meet Up
-                        </div>
-                    </div>
-                    <div class="modal-body">
-                        <Form @submit="onSubmitMeeting" v-slot="{ errors }">
-                            <!-- <div class="form-group">
-                                <label for="meeting_title">Meeting Title</label>
-                                <Field type="text" class="form-control input-custom"
-                                    :class="{ 'errorfield': errors.meeting_title }" name="meeting_title"
-                                    id="meeting_title" v-model="form_meeting.meeting_title" placeholder="Meeting Title"
-                                    :rules="isRequired"></Field>
-                                <ErrorMessage class="notif-verror" name="meeting_title"></ErrorMessage>
-                            </div> -->
-                            <div class="form-group">
-                                <label for="date_slot">Date</label>
-                                <Field as="select" class="form-control" id="date_slot" name="date_slot"
-                                    :rules="isRequired" v-model="form_meeting.agenda_id" @change="get_timeslot()"
-                                    :class="{ 'errorfield': errors.date_slot }">
-                                    <option value="" disabled selected>Select Date</option>
-                                    <option v-for="agenda in agenda_data" v-bind:value="agenda.id">
-                                        {{agenda.agenda_name}} - {{agenda.agenda_date}}
-                                    </option>
-                                </Field>
-                                <ErrorMessage class="notif-verror" name="date_slot"></ErrorMessage>
+        <div class="modal fade detail-modal" id="meeting_setup_modal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog detail-modal-dialog">
+                <div class="modal-content detail-modal-content">
+                    <header class="detail-modal-header">
+                        <button type="button" class="detail-modal-back" data-bs-dismiss="modal"
+                            aria-label="Close appointment" @click="reset_requestmeeting()">
+                            <i class="bx bx-left-arrow-alt"></i>
+                        </button>
+                        <h2>Make your Appointment</h2>
+                        <i class="bx bx-info-circle detail-modal-info" aria-hidden="true"></i>
+                    </header>
+                    <div class="detail-modal-body">
+                        <Form class="detail-modal-form" @submit="onSubmitMeeting" v-slot="{ errors }">
+                            <div class="detail-modal-intro">
+                                <h3>Add your Appointment</h3>
+                                <p>with {{ productdetail_data.company_name }}</p>
                             </div>
-
-                            <div class="form-group">
-                                <label for="time_slot">Time Slot</label>
-                                <Field as="select" class="form-control" id="time_slot" name="time_slot"
-                                    :rules="isRequired" v-model="form_meeting.time_slot"
-                                    :class="{ 'errorfield': errors.time_slot }">
-                                    <option value="" disabled selected>Select Time Slot</option>
-                                    <option v-for="timeslot in activeTimeslots" v-bind:value="timeslot.time_slot"
-                                        :class="{ 'redcolor': timeslot.booked == 'Y' }"
-                                        :disabled="timeslot.booked == 'Y'">
-                                        {{ timeslot.time_slot }}
-                                        <span v-if="timeslot.booked == 'Y'">(Booked)</span>
-                                    </option>
-                                </Field>
-                                <ErrorMessage class="notif-verror" name="time_slot"></ErrorMessage>
+                            <div class="detail-modal-field">
+                                <label for="date_slot">Agenda</label>
+                                <div class="detail-select-wrap">
+                                    <Field as="select" id="date_slot" name="date_slot"
+                                        :rules="isRequired" v-model="form_meeting.agenda_id"
+                                        @change="get_timeslot()" :class="{ errorfield: errors.date_slot }">
+                                        <option value="" disabled>Choose Agenda</option>
+                                        <option v-for="agenda in agenda_data" :key="agenda.id" :value="agenda.id">
+                                            {{ agenda.agenda_name }} - {{ agenda.agenda_date }}
+                                        </option>
+                                    </Field>
+                                    <i class="bx bx-chevron-down" aria-hidden="true"></i>
+                                </div>
+                                <ErrorMessage class="notif-verror" name="date_slot" />
                             </div>
-                            <div class="form-group">
-                                <label for="location">Location</label>
-                                <Field as="select" class="form-control" id="location" name="location"
-                                    :rules="isRequired" v-model="form_meeting.location_id"
-                                    :class="{ 'errorfield': errors.time_slot }">
-                                    <option value="" disabled selected>Select Location</option>
-                                    <option v-for="meeting_location in meetinglocation_data"
-                                        v-bind:value="meeting_location.location_id">
-                                        {{ meeting_location.location_name }}
-                                    </option>
-                                </Field>
-                                <ErrorMessage class="notif-verror" name="location"></ErrorMessage>
+                            <div class="detail-modal-field">
+                                <label for="location">Meeting Location</label>
+                                <div class="detail-select-wrap">
+                                    <Field as="select" id="location" name="location" :rules="isRequired"
+                                        v-model="form_meeting.location_id" :class="{ errorfield: errors.location }">
+                                        <option value="" disabled>Choose Location</option>
+                                        <option v-for="location in meetinglocation_data" :key="location.location_id"
+                                            :value="location.location_id">
+                                            {{ location.location_name }}
+                                        </option>
+                                    </Field>
+                                    <i class="bx bx-chevron-down" aria-hidden="true"></i>
+                                </div>
+                                <ErrorMessage class="notif-verror" name="location" />
                             </div>
-                            <div class="form-group">
-                                <label for="meeting_notes">Meeting Notes</label>
-                                <textarea id="meeting_notes" name="meeting_notes" rows="3" v-model="form_meeting.notes"
-                                    class="form-control form-face" placeholder="Meeting Notes"></textarea>
+                            <div class="detail-modal-field">
+                                <label for="time_slot">Choose Time</label>
+                                <div class="detail-select-wrap">
+                                    <Field as="select" id="time_slot" name="time_slot" :rules="isRequired"
+                                        v-model="form_meeting.time_slot" :class="{ errorfield: errors.time_slot }">
+                                        <option value="" disabled>Choose Schedule</option>
+                                        <option v-for="timeslot in activeTimeslots" :key="timeslot.time_slot"
+                                            :value="timeslot.time_slot" :disabled="timeslot.booked === 'Y'">
+                                            {{ timeslot.time_slot }}{{ timeslot.booked === 'Y' ? ' (Booked)' : '' }}
+                                        </option>
+                                    </Field>
+                                    <i class="bx bx-calendar detail-select-calendar" aria-hidden="true"></i>
+                                </div>
+                                <ErrorMessage class="notif-verror" name="time_slot" />
                             </div>
-                            <div class="form-group">
-                                <label>Specific Interest </label>
-
-                                <div class="form-check" v-for="interest in activeInterests" :key="interest.interest_id">
-                                    <input type="checkbox" class="form-check-input"
-                                        :id="'interest-' + interest.interest_id" :value="interest.interest_id"
-                                        v-model="selectedInterests" :disabled="selectedInterests.length >= max_interest_selected 
-                                          && !selectedInterests.includes(interest.interest_id)">
-                                    <label class="form-check-label" :for="'interest-' + interest.interest_id">
+                            <div class="detail-modal-field">
+                                <label for="meeting_notes">Notes</label>
+                                <textarea id="meeting_notes" v-model="form_meeting.notes" rows="3"
+                                    placeholder="Type your notes"></textarea>
+                            </div>
+                            <div class="detail-modal-interests">
+                                <label class="detail-interest-heading">Choose one or more you interested</label>
+                                <div v-for="interest in activeInterests" :key="interest.interest_id"
+                                    class="detail-interest-option">
+                                    <input :id="'interest-' + interest.interest_id" type="checkbox"
+                                        :value="interest.interest_id" v-model="selectedInterests"
+                                        :disabled="selectedInterests.length >= max_interest_selected
+                                            && !selectedInterests.includes(interest.interest_id)">
+                                    <label :for="'interest-' + interest.interest_id">
                                         {{ interest.interest_options }}
                                     </label>
                                 </div>
-
-                                <div class="notif-verror" v-if="selectedInterests.length < 1">this field is required
-                                </div>
+                                <p v-if="selectedInterests.length < 1" class="notif-verror">
+                                    Select at least one interest.
+                                </p>
                             </div>
-
-                            <div class="modal-btn text-center">
-                                <a class="cancel" data-bs-dismiss="modal" aria-label="Close"
-                                    @click="reset_requestmeeting()">Cancel</a>
-                                <button class="submit" :disabled="selectedInterests.length < 1">
-                                    <span v-if="LoadingButton">
-                                        <span class="loader loading-quarter"></span>
-                                        Loading...
-                                    </span>
-                                    <span v-else>
-                                        Add Request
-                                    </span>
+                            <div class="detail-modal-actions">
+                                <button type="button" class="detail-modal-cancel" data-bs-dismiss="modal"
+                                    @click="reset_requestmeeting()">Cancel</button>
+                                <button type="submit" class="detail-modal-submit"
+                                    :disabled="selectedInterests.length < 1 || isLoadingAnimation">
+                                    {{ isLoadingAnimation ? 'Loading...' : 'Make Appointment' }}
                                 </button>
                             </div>
                         </Form>
@@ -838,39 +849,35 @@
             </div>
         </div>
 
-        <!-- Modal Add Chat -->
-        <div class="modal fade" id="add_chat_modal" role="dialog" data-keyboard="false" data-backdrop="static">
-            <div class="modal-dialog modalfull">
-                <div class="modal-content">
-                    <div class="modal-header modal-header-custom">
-                        <div class="header-filter text-center">
-                            <a data-bs-dismiss="modal" aria-label="Close" class="closefilter" @click="clear_chat()">
-                                <i class="bx bx-left-arrow-alt"></i>
-                            </a>
-                            <img src="/src/assets/img/message-icon-active.svg" width="22" height="22" alt="Meetup">
-                            Chat to Owner
-                        </div>
-                    </div>
-                    <div class="modal-body">
-                        <Form @submit="add_chat" v-slot="{ errors }">
-                            <div class="form-group">
-                                <label for="message">Message</label>
-                                <textarea id="message" name="message" rows="3" v-model="form_chat.message"
-                                    class="form-control form-face" placeholder="Type your message here"
-                                    :rules="isRequired" :class="{ 'errorfield': errors.message }"></textarea>
-                                <ErrorMessage class="notif-verror" name="message"></ErrorMessage>
+        <div class="modal fade detail-modal" id="add_chat_modal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog detail-modal-dialog">
+                <div class="modal-content detail-modal-content">
+                    <header class="detail-modal-header">
+                        <button type="button" class="detail-modal-back" data-bs-dismiss="modal"
+                            aria-label="Close message" @click="clear_chat()">
+                            <i class="bx bx-left-arrow-alt"></i>
+                        </button>
+                        <h2>Send Message</h2>
+                        <i class="bx bx-info-circle detail-modal-info" aria-hidden="true"></i>
+                    </header>
+                    <div class="detail-modal-body">
+                        <Form class="detail-modal-form detail-chat-form" @submit="add_chat" v-slot="{ errors }">
+                            <div class="detail-modal-intro">
+                                <h3>Message Company</h3>
+                                <p>to {{ productdetail_data.company_name }}</p>
                             </div>
-                            <div class="modal-btn text-center">
-                                <a class="cancel" data-bs-dismiss="modal" aria-label="Close"
-                                    @click="clear_chat()">Cancel</a>
-                                <button class="submit">
-                                    <span v-if="LoadingButton">
-                                        <span class="loader loading-quarter"></span>
-                                        Loading...
-                                    </span>
-                                    <span v-else>
-                                        Send
-                                    </span>
+                            <div class="detail-modal-field">
+                                <label for="message">Your Message</label>
+                                <Field as="textarea" id="message" name="message" rows="3"
+                                    v-model="form_chat.message" placeholder="Type your message here"
+                                    :rules="isRequired" :class="{ errorfield: errors.message }" />
+                                <ErrorMessage class="notif-verror" name="message" />
+                            </div>
+                            <div class="detail-modal-actions">
+                                <button type="button" class="detail-modal-cancel" data-bs-dismiss="modal"
+                                    @click="clear_chat()">Cancel</button>
+                                <button type="submit" class="detail-modal-submit" :disabled="isLoadingAnimation">
+                                    {{ isLoadingAnimation ? 'Loading...' : 'Send' }}
                                 </button>
                             </div>
                         </Form>
@@ -882,83 +889,599 @@
     </main>
 </template>
 <style scoped>
-    .blackcolorfont {
-        color: black;
+    .product-detail-page {
+        min-height: 100dvh;
+        background: #eef0f4;
+        color: #202c40;
+        font-family: 'PlusJakartaSans', 'Helvetica', sans-serif;
     }
 
-    .compro-btn {
-        font-family: 'Helvetica-Bold';
-        font-size: 12pt;
-        color: #222C3C;
-        width: 100%;
-        text-align: left;
-        padding: 8pt;
-        border-radius: 7pt;
-        background: #E9EAEC;
-        border: 1px solid #E9EAEC;
-        vertical-align: top;
-        margin-top: 5px;
-        margin-bottom: 5px;
+    .product-detail-app {
+        position: relative;
+        display: flex;
+        height: 100dvh;
+        flex-direction: column;
+        overflow: hidden;
+        background: #eef0f4;
+    }
+
+    .detail-header {
+        z-index: 2;
+        display: flex;
+        height: 63px;
+        flex: 0 0 63px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 13px;
+        border-bottom: 1px solid #e6e8ed;
+        background: #fff;
+    }
+
+    .detail-header h1 {
+        flex: 1;
+        margin: 0 8px;
+        color: #111827;
+        font-family: 'PlusJakartaSans', 'Helvetica-Bold', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .detail-back,
+    .detail-info {
+        display: inline-flex;
+        width: 24px;
+        height: 30px;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        background: transparent;
+        color: #405d83;
+        font-size: 19px;
         text-decoration: none;
     }
 
-    .compro-btn i {
-        font-size: 30px;
-        vertical-align: middle;
-        margin-right: 10px;
+    .detail-content {
+        width: 100%;
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 9px 11px 22px;
+        scrollbar-width: none;
+        overscroll-behavior: contain;
     }
 
-    .compro-btn:hover {
-        background-color: #454646;
-        color: #222C3C;
-        border-color: #454646;
+    .detail-content::-webkit-scrollbar {
+        display: none;
     }
 
-    .file-infocompro {
-        margin-top: 30px;
+    .detail-hero-card,
+    .detail-summary-card,
+    .detail-info-card,
+    .detail-links-card {
+        margin-bottom: 9px;
+        border-radius: 11px;
+        background: #fff;
     }
 
-    .file-infocompro a {
+    .detail-hero-card {
+        display: flex;
+        height: 125px;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 20px;
+    }
+
+    .detail-hero-card img {
         display: block;
-        font-family: 'Helvetica-Bold';
-        font-size: 12pt;
-        color: #222C3C;
         width: 100%;
-        text-align: left;
-        padding: 10pt;
-        border-radius: 7pt;
-        background: #E9EAEC;
-        margin: 10px 0;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .detail-summary-card {
+        display: flex;
+        min-height: 82px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 12px;
+    }
+
+    .detail-summary-copy {
+        min-width: 0;
+    }
+
+    .detail-summary-copy h2 {
+        margin: 0;
+        color: #24334b;
+        font-family: 'PlusJakartaSans', 'Helvetica-Bold', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+
+    .detail-summary-copy p {
+        margin: 2px 0 0;
+        line-height: 1.35;
+    }
+
+    .detail-company {
+        display: block;
+        color: #53647b;
+        font-size: 12px;
         text-decoration: none;
     }
 
-    .file-infocompro a i {
-        font-size: 30px;
-        vertical-align: middle;
-        margin-right: 10px;
+    .detail-location {
+        color: #8995a8;
+        font-size: 12px;
     }
 
-    .file-infocompro a img {
-        vertical-align: middle;
-        margin-right: 15px;
-    }
-
-    .compro-socmed {
-        margin-bottom: 20px;
-    }
-
-    .compro-socmed a {
+    .detail-tag {
         display: inline-block;
-        margin: 0 5px;
-        width: auto;
-        text-align: center;
+        max-width: 100%;
+        overflow: hidden;
+        margin-top: 5px;
+        padding: 3px 6px;
+        border-radius: 5px;
+        background: #edf2fb;
+        color: #405d83;
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
-    .compro-socmed a i, .compro-socmed a img {
-        margin-right: 0;
+    .detail-company-mark {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e8eef5;
+        border-radius: 50%;
+        background: #f3f7fb;
+        color: #405d83;
+        font-family: 'PlusJakartaSans', 'Helvetica-Bold', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        text-transform: uppercase;
     }
 
-    .redcolor {
-        color: red;
+    .detail-company-mark img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: contain;
+    }
+
+    .detail-info-card {
+        padding: 12px 13px;
+    }
+
+    .detail-info-card h3 {
+        margin: 0 0 7px;
+        color: #27364d;
+        font-family: 'PlusJakartaSans', 'Helvetica-Bold', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .detail-description {
+        color: #56657a;
+        font-size: 12px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-description :deep(p) {
+        margin: 0 0 6px;
+    }
+
+    .detail-description :deep(p:last-child) {
+        margin-bottom: 0;
+    }
+
+    .detail-spec-list {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+    }
+
+    .detail-spec-list > div {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .detail-spec-list dt {
+        color: #8995a8;
+        font-weight: 400;
+    }
+
+    .detail-spec-list dd {
+        margin: 0;
+        color: #29374d;
+        font-weight: 700;
+        text-align: right;
+    }
+
+    .detail-social-card {
+        margin-bottom: 9px;
+        padding: 10px 0;
+        border-radius: 11px;
+        /* background: #fff; */
+    }
+
+    .detail-links-card {
+        padding: 12px 11px;
+    }
+
+    .detail-social-links {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 0;
+    }
+
+    .detail-social-links a {
+        display: flex;
+        min-width: 0;
+        height: 67px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 1px solid #edf0f4;
+        border-radius: 11px;
+        background: #fff;
+        color: #222;
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+    .detail-social-links a i,
+    .detail-social-links a img {
+        width: 22px;
+        height: 22px;
+        color: #405d83;
+        font-size: 22px;
+        object-fit: contain;
+    }
+
+    .detail-social-links a span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .detail-resource-links {
+        display: grid;
+        gap: 9px;
+    }
+
+    .detail-resource-links a {
+        display: flex;
+        min-height: 38px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 0 13px;
+        border-radius: 10px;
+        background: #e7f0ff;
+        color: #536c91;
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+    .detail-resource-links a i {
+        color: #405d83;
+        font-size: 17px;
+    }
+
+    .detail-contact-actions {
+        z-index: 3;
+        display: flex;
+        min-height: 58px;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 11px calc(7px + env(safe-area-inset-bottom));
+        border-top: 1px solid #e1e4ea;
+        background: #eef0f4;
+    }
+
+    .detail-contact-actions button {
+        display: flex;
+        min-width: 0;
+        height: 37px;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 0;
+        border-radius: 8px;
+        font-family: 'PlusJakartaSans', 'Helvetica-Bold', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .detail-contact-actions button i {
+        font-size: 14px;
+    }
+
+    .detail-chat-action {
+        flex: 0 0 34%;
+        background: #fff;
+        color: #405d83;
+    }
+
+    .detail-meeting-action {
+        flex: 1;
+        background: #1769f5;
+        color: #fff;
+    }
+
+    .detail-modal .detail-modal-dialog {
+        width: min(100%, 450px);
+        max-width: 450px;
+        height: 100dvh;
+        margin: 0 auto;
+        transform: translateY(100%);
+        transition: transform 0.3s ease-out;
+    }
+
+    .detail-modal.show .detail-modal-dialog {
+        transform: translateY(0);
+    }
+
+    .detail-modal-content {
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+        overflow: hidden;
+        border: 0;
+        border-radius: 0;
+        background: #fafafa;
+    }
+
+    .detail-modal-header {
+        display: flex;
+        min-height: 58px;
+        flex: 0 0 58px;
+        align-items: center;
+        gap: 10px;
+        padding: 0 16px;
+        border-bottom: 1px solid #e1e4e9;
+        background: #fff;
+    }
+
+    .detail-modal-back {
+        display: grid;
+        width: 20px;
+        height: 32px;
+        flex: 0 0 20px;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #405d83;
+        font-size: 19px;
+    }
+
+    .detail-modal-header h2 {
+        flex: 1;
+        margin: 0;
+        color: #111827;
+        font-family: 'PlusJakartaSans', 'Helvetica-Bold', sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .detail-modal-info {
+        color: #405d83;
+        font-size: 18px;
+    }
+
+    .detail-modal-body {
+        min-height: 0;
+        flex: 1;
+        overflow-y: auto;
+        padding: 13px 15px calc(14px + env(safe-area-inset-bottom));
+        background: #fafafa;
+        overscroll-behavior: contain;
+    }
+
+    .detail-modal-form {
+        display: flex;
+        min-height: 100%;
+        flex-direction: column;
+    }
+
+    .detail-modal-intro {
+        margin-bottom: 11px;
+    }
+
+    .detail-modal-intro h3 {
+        margin: 0;
+        color: #111;
+        font-family: 'PlusJakartaSans', 'Helvetica-Bold', sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .detail-modal-intro p {
+        margin: 2px 0 0;
+        color: #333;
+        font-size: 10px;
+    }
+
+    .detail-modal-field {
+        display: grid;
+        gap: 5px;
+        margin-bottom: 10px;
+    }
+
+    .detail-modal-field > label,
+    .detail-interest-heading {
+        margin: 0;
+        color: #202020;
+        font-size: 10px;
+        font-weight: 500;
+    }
+
+    .detail-select-wrap {
+        position: relative;
+    }
+
+    .detail-select-wrap select,
+    .detail-modal-field textarea {
+        display: block;
+        width: 100%;
+        min-height: 40px;
+        padding: 0 34px 0 12px;
+        border: 1px solid #cbd4e1;
+        border-radius: 8px;
+        outline: none;
+        background: #fbfbfc;
+        color: #334155;
+        font-family: inherit;
+        font-size: 11px;
+        box-shadow: none;
+    }
+
+    .detail-select-wrap select {
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+    .detail-select-wrap select:invalid,
+    .detail-select-wrap select option[value=""],
+    .detail-modal-field textarea::placeholder {
+        color: #a7adb7;
+        font-style: italic;
+    }
+
+    .detail-select-wrap > i {
+        position: absolute;
+        top: 50%;
+        right: 11px;
+        color: #405d83;
+        font-size: 16px;
+        pointer-events: none;
+        transform: translateY(-50%);
+    }
+
+    .detail-select-wrap > .detail-select-calendar {
+        font-size: 15px;
+    }
+
+    .detail-modal-field textarea {
+        min-height: 60px;
+        padding: 11px 12px;
+        resize: vertical;
+    }
+
+    .detail-modal-field textarea:focus,
+    .detail-select-wrap select:focus {
+        border-color: #8398b3;
+    }
+
+    .detail-modal-interests {
+        display: grid;
+        gap: 6px;
+        margin-top: 2px;
+    }
+
+    .detail-interest-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .detail-interest-option input {
+        width: 13px;
+        height: 13px;
+        flex: 0 0 13px;
+        margin: 1px 0 0;
+        accent-color: #405d83;
+    }
+
+    .detail-interest-option label {
+        margin: 0;
+        color: #282828;
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .detail-modal-interests .notif-verror {
+        margin: 0;
+        font-size: 10px;
+    }
+
+    .detail-modal-actions {
+        display: grid;
+        gap: 7px;
+        margin-top: auto;
+        padding-top: 18px;
+    }
+
+    .detail-modal-actions button {
+        width: 100%;
+        min-height: 40px;
+        border-radius: 9px;
+        font-family: 'PlusJakartaSans', 'Helvetica-Bold', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .detail-modal-cancel {
+        border: 1px solid #aebbd0;
+        background: #eef1f6;
+        color: #405d83;
+    }
+
+    .detail-modal-submit {
+        border: 0;
+        background: #218329;
+        color: #fff;
+    }
+
+    .detail-modal-submit:disabled {
+        opacity: 0.65;
+    }
+
+    .detail-chat-form .detail-modal-field {
+        flex: 1;
+        align-content: start;
+    }
+
+    .detail-chat-form .detail-modal-field textarea {
+        min-height: 130px;
+    }
+
+    @media (min-width: 600px) {
+        .product-detail-page {
+            background: #f7f7f7;
+        }
+
+        .product-detail-app {
+            margin: 0 auto;
+            box-shadow: 0 0 18px rgb(0 0 0 / 8%);
+        }
+
+        .detail-modal .detail-modal-dialog {
+            margin: 0 auto;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            scroll-behavior: auto !important;
+        }
     }
 </style>

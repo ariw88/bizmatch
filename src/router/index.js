@@ -7,8 +7,25 @@ const router = createRouter({
   routes: [
     {
       path: '/',
+      redirect: { name: 'splash' }
+    },
+    {
+      path: '/splash',
+      name: 'splash',
+      component: () => import('../pages/SplashScreen.vue'),
+      meta: { title: 'Undangin Visitor' }
+    },
+    {
+      path: '/home',
       name: 'home',
-      component: HomeBizmatch
+      component: () => import('../pages/HomeDashboard.vue'),
+      meta: { title: 'Home - Bizmatch Visitor' }
+    },
+    {
+      path: '/login',
+      name: 'login-home',
+      component: HomeBizmatch,
+      meta: { title: 'Login - Bizmatch Visitor' }
     },    
     {
       path: '/login/:gueststoken',
@@ -25,6 +42,17 @@ const router = createRouter({
       name: 'products',
       component: () => import('../pages/ProductBrands.vue')
     }, 
+    {
+      path: '/favorites',
+      name: 'favorites',
+      component: () => import('../pages/Favorites.vue'),
+      meta: { title: 'Favorites - Bizmatch Visitor' }
+    },
+    {
+      path: '/companydetail/:companyid-:productid',
+      name: 'companydetail',
+      component: () => import('../pages/CompanyDetail.vue')
+    },
     {
       path: '/productdetail/:companyid-:productid',
       name: 'productdetail',

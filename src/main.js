@@ -14,7 +14,6 @@ import 'notivue/animations.css'
 import './assets/main.css';
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap";
-import "bootstrap/dist/js/bootstrap.js";
 
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker
