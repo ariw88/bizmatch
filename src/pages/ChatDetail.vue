@@ -99,7 +99,7 @@
 
             let enableForegroundNotification = true;
             var myUrl = "";
-            messaging.onMessage(function (payload) {
+            messaging.onMessage((payload) => {
                 payloaddata.value = payload.notification
                 // console.log('notif', payload.notification);
 
@@ -127,8 +127,8 @@
                         imageHeight: 80,
                         showConfirmButton: true,
                         showCancelButton: false,
-                        confirmButtonText: "Open",
-                        cancelButtonText: "Close",
+                        confirmButtonText: this.$t("Open"),
+                        cancelButtonText: this.$t("Close"),
                         reverseButtons: false,
                         // timer: 2000
                     }).then((result) => {
@@ -213,7 +213,7 @@
                             this.event_data = res.data
 
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                 })
@@ -265,8 +265,14 @@
                 return oldDateTime.slice(10, 19);
             },
             formatDate2(date) {
-                const oldDateTime = date
-                return moment(date).format("MMMM DD YYYY, hh:mm A");
+                const messageDate = date && typeof date.toDate === 'function'
+                    ? date.toDate()
+                    : new Date(date)
+                if (Number.isNaN(messageDate.getTime())) return ''
+                return new Intl.DateTimeFormat('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit'
+                }).format(messageDate)
             },
             formatTime2(hours) {
                 const oldDateTime = hours
@@ -288,7 +294,7 @@
             send_message(values) {
                 if (this.form_sendchat.message == '') {
                     Swal.fire({
-                            title: "Warning",
+                            title: this.$t("Warning"),
                             icon: "warning",
                             html: "Please type your message!",
                             showConfirmButton: false,
@@ -349,91 +355,350 @@
     }
 </script>
 <template>
-    <main class="cover bg-greycolor">
+    <main class="cover bg-greycolor chat-detail-page">
         <LoadingAnimation v-if="isLoadingAnimation" />
-        <div class="app-page">
-            <div class="cover">
-                <div class="poster-undangan">
-                    <div class="header-filter  text-center">
-                        <router-link :to="'/chats'" class="closefilter2">
-                            <i class='bx bx-left-arrow-alt'></i>
-                        </router-link>
-                        <img :src="exhibitor_data.company_logo" @error="imageUrlAltex" width="22"
-                            height="22" :alt="exhibitor_data.fullname"
-                            style="width:22px !important; height:22px !important;" v-if="exhibitor_data.company_logo">
-                        <img src="" @error="imageUrlAltex" width="22" height="22" :alt="exhibitor_data.fullname"
-                            style="width:22px !important; height:22px !important;" v-else>
-                        <span class="title-headerchat">{{exhibitor_data.fullname}}
-                            ({{exhibitor_data.company_name}})</span>
+        <div class="app-page chat-detail-app">
+            <section class="chat-detail-shell">
+                <header class="chat-detail-header">
+                    <router-link :to="'/chats'" class="chat-back" :aria-label="$t('Back to messages')">
+                        <i class="bx bx-left-arrow-alt"></i>
+                    </router-link>
+                    <span class="detail-avatar">
+                        <img :src="exhibitor_data.company_logo || '/src/assets/img/exhibitor-avatar.png'"
+                            @error="imageUrlAltex" :alt="exhibitor_data.fullname || 'Chat contact'">
+                        <span class="detail-online-dot"></span>
+                    </span>
+                    <div class="detail-contact">
+                        <strong>{{ exhibitor_data.fullname }}</strong>
+                        <span>{{ $t("Online") }}</span>
                     </div>
-                </div>
-                <div class="content-limit bg-greycolor">
-                    <div class="wrap-content bg-greycolor disable-absolute">
-                        <div class="container">
-                            <div class="mainChater">
-
-                                <div class="blackout"></div>
-
-                                <div class="chatArea changeW">
-                                    <div class="chatMessages">
-                                        <div v-for="chat in chat_firestore">
-                                            <!-- {{ chat.userToken }} x {{ visitor_data.guests_token }} -->
-
-                                            <div class="message" v-if="chat.sender == exhibitor_data.fullname">
-                                                <div class="prof">
-                                                    <img :src="''" @error="imageUrlAltex" width="50" height="50"
-                                                        :alt="chat.sender">
-                                                </div>
-                                                <div class="messArea">
-                                                    <div class="textM" v-html="chat.message"></div>
-                                                </div>
-                                            </div>
-                                            <div class="message mMess" v-else>
-                                                <div class="messArea">
-                                                    <div class="textM" v-html="chat.message"></div>
-                                                </div>
-                                                <div class="prof">
-                                                    <img :src="''" @error="imageUrlAlt" width="50" height="50"
-                                                        :alt="chat.sender">
-                                                </div>
-                                            </div>
-                                            <p class="timeId">{{formatDate2(chat.time)}}</p>
-
-                                        </div>
+                    <button class="chat-options" type="button" :aria-label="$t('Chat options')">
+                        <i class="bx bxs-message-rounded-dots"></i>
+                    </button>
+                </header>
+                <div class="chat-thread">
+                    <div class="chat-day">{{ $t("Today") }}</div>
+                    <div class="chatArea changeW">
+                        <div class="chatMessages">
+                            <div v-for="(chat, index) in chat_firestore" :key="chat.time || index" class="message-item">
+                                <div class="message" v-if="chat.sender == exhibitor_data.fullname">
+                                    <div class="prof">
+                                        <img :src="''" @error="imageUrlAltex" width="50" height="50"
+                                            :alt="chat.sender">
                                     </div>
-
-                                    <div class="messageBox">
-                                        <Form @submit="send_message">
-                                            <div class="max-600-formchat">
-                                                <div class="textA">
-                                                    <textarea id="message" name="message" rows="1" cols="30"
-                                                        v-model="form_sendchat.message"
-                                                        placeholder="Type your message here"></textarea>
-                                                </div>
-                                                <button id="send" class="button-s1" tooltip="Send" flow="left">
-                                                    <span class="material-icons headerIcon">send</span>
-                                                </button>
-                                            </div>
-                                        </Form>
-                                    </div>
-                                    <div id="goToDown" class="downDowny"><span
-                                            class="material-icons">arrow_downward</span>
+                                    <div class="messArea">
+                                        <div class="textM" v-html="chat.message"></div>
                                     </div>
                                 </div>
+                                <div class="message mMess" v-else>
+                                    <div class="messArea">
+                                        <div class="textM" v-html="chat.message"></div>
+                                    </div>
+                                    <div class="prof">
+                                        <img :src="''" @error="imageUrlAlt" width="50" height="50" :alt="chat.sender">
+                                    </div>
+                                </div>
+                                <p class="timeId" :class="{ 'is-mine': chat.sender != exhibitor_data.fullname }">
+                                    {{ formatDate2(chat.time) }}
+                                </p>
                             </div>
                         </div>
                     </div>
+                    <div class="messageBox">
+                        <Form @submit="send_message">
+                            <div class="max-600-formchat">
+                                <div class="textA">
+                                    <textarea id="message" name="message" rows="1" cols="30"
+                                        v-model="form_sendchat.message"
+                                        :placeholder="$t('Type your message here')"></textarea>
+                                </div>
+                                <button id="send" class="button-s1" type="submit"
+                                    :aria-label="$t('Send message')">
+                                    <span class="material-icons headerIcon">send</span>
+                                </button>
+                            </div>
+                        </Form>
+                    </div>
+                    <div id="goToDown" class="downDowny"><span class="material-icons">arrow_downward</span></div>
                 </div>
-            </div>
+            </section>
         </div>
     </main>
 </template>
 <style scoped>
-    /* @import "../assets/chat-style.css"; */
-    .title-headerchat {
-        display: inline-block;
-        width: 80%;
-        font-size: 10pt;
-        vertical-align: middle;
+    .chat-detail-page {
+        min-height: 100vh;
+        background: #f5f6f8;
+    }
+
+    .chat-detail-app {
+        height: 100vh;
+        min-height: 540px;
+        overflow: hidden;
+        background: #f7f9fc;
+    }
+
+    .chat-detail-shell {
+        position: relative;
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+        overflow: hidden;
+        background: #f7f9fc;
+    }
+
+    .chat-detail-header {
+        z-index: 2;
+        display: flex;
+        min-height: 89px;
+        flex: 0 0 89px;
+        align-items: center;
+        gap: 10px;
+        padding: 53px 16px 9px;
+        background: #fff;
+    }
+
+    .chat-back {
+        display: grid;
+        width: 29px;
+        height: 29px;
+        flex: 0 0 29px;
+        place-items: center;
+        border-radius: 50%;
+        background: #eef1f5;
+        color: #405d83;
+        font-size: 20px;
+        text-decoration: none;
+    }
+
+    .detail-avatar {
+        position: relative;
+        display: block;
+        width: 31px;
+        height: 31px;
+        flex: 0 0 31px;
+    }
+
+    .detail-avatar img {
+        display: block;
+        width: 31px;
+        height: 31px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .detail-online-dot {
+        position: absolute;
+        right: -1px;
+        bottom: -1px;
+        width: 9px;
+        height: 9px;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background: #19b887;
+    }
+
+    .detail-contact {
+        display: flex;
+        min-width: 0;
+        flex: 1 1 auto;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .detail-contact strong {
+        overflow: hidden;
+        color: #23395f;
+        font-family: 'Helvetica-Bold';
+        font-size: 11px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .detail-contact span {
+        color: #19a978;
+        font-family: 'Helvetica';
+        font-size: 9px;
+    }
+
+    .chat-options {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #405d83;
+        color: #fff;
+        font-size: 20px;
+    }
+
+    .chat-thread {
+        position: relative;
+        display: flex;
+        min-height: 0;
+        flex: 1 1 auto;
+        flex-direction: column;
+        background: #f7f9fc;
+    }
+
+    .chat-day {
+        z-index: 1;
+        flex: 0 0 auto;
+        padding: 12px 0 7px;
+        color: #72839a;
+        font-family: 'Helvetica';
+        font-size: 9px;
+        text-align: center;
+    }
+
+    .chat-thread .chatArea {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        flex: 1 1 auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px 17px 18px;
+        scrollbar-width: thin;
+    }
+
+    .chat-thread .chatMessages {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .chat-thread .message-item {
+        width: 100%;
+        margin: 0;
+    }
+
+    .chat-thread .message {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .chat-thread .message .prof {
+        display: none;
+    }
+
+    .chat-thread .messArea {
+        display: block;
+        width: fit-content;
+        max-width: 78%;
+    }
+
+    .chat-thread .messArea .textM {
+        width: auto;
+        max-width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px 12px 12px 3px;
+        background: #fff;
+        box-shadow: none;
+        color: #29374d;
+        font-family: 'Helvetica';
+        font-size: 10px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .chat-thread .message.mMess {
+        justify-content: flex-end;
+    }
+
+    .chat-thread .mMess .messArea {
+        margin-left: auto;
+    }
+
+    .chat-thread .mMess .messArea .textM {
+        border-color: #2e426f;
+        border-radius: 12px 12px 3px 12px;
+        background: #2e426f;
+        color: #fff;
+    }
+
+    .chat-thread .timeId {
+        width: 78%;
+        margin: 3px 0 9px;
+        color: #78889d;
+        font-family: 'Helvetica';
+        font-size: 7px;
+        text-align: left;
+    }
+
+    .chat-thread .timeId.is-mine {
+        margin-left: auto;
+        text-align: left;
+    }
+
+    .chat-thread .messageBox {
+        position: relative;
+        z-index: 2;
+        bottom: auto;
+        left: auto;
+        width: 100%;
+        flex: 0 0 auto;
+        border-top: 1px solid #e8ebf0;
+        background: #fff;
+    }
+
+    .chat-thread .max-600-formchat {
+        max-width: 450px;
+        height: 62px;
+        gap: 7px;
+        padding: 10px 17px;
+    }
+
+    .chat-thread .textA {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .chat-thread #message {
+        display: block;
+        height: 38px;
+        min-height: 38px;
+        padding: 11px 10px;
+        border: 0;
+        border-radius: 7px;
+        background: #f0f3f8;
+        color: #29374d;
+        font-family: 'Helvetica';
+        font-size: 10px;
+        line-height: 16px;
+    }
+
+    .chat-thread #message::placeholder {
+        color: #71819a;
+        opacity: 1;
+    }
+
+    .chat-thread .button-s1 {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        padding: 0;
+        border-radius: 50%;
+        background: #405d83;
+        color: #fff;
+    }
+
+    .chat-thread .button-s1 span {
+        font-size: 18px !important;
+    }
+
+    .chat-thread #goToDown {
+        display: none;
+    }
+
+    @media (min-width: 600px) {
+        .chat-detail-app {
+            box-shadow: 0 0 24px rgb(22 39 61 / 8%);
+        }
     }
 </style>

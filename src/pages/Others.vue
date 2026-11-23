@@ -1,29 +1,15 @@
 <script>
     import axios from 'axios';
-    import {
-        RouterLink,
-        RouterView
-    } from 'vue-router';
-    import {
-        Form,
-        Field,
-        ErrorMessage
-    } from 'vee-validate';
     import LoadingAnimation from '../components/LoadingAnimation.vue';
-    import MainMenu from '../components/MainMenu.vue';
     import Swal from 'sweetalert2';
-    // import moment from 'moment';
     import FCM from '../components/FCM.vue';
     import QrcodeVue from 'qrcode.vue';
+    import { getLocale, setLocale } from '../i18n';
 
     export default {
         name: 'Others',
         components: {
-            Form,
-            Field,
-            ErrorMessage,
             LoadingAnimation,
-            MainMenu,
             FCM,
             QrcodeVue,
         },
@@ -38,14 +24,8 @@
                     prev_action: localStorage.getItem("prev_action")
                 },
                 event_data: [],
-                agenda_detail: [],
-                global_url: this.$globalURL,
-                LoadingButton: false,
                 isLoadingAnimation: false,
-                route_name: this.$route.name,
-                unread_chat: '',
-                unread_notif: '',
-                unread_meeting: '',
+                language: getLocale(),
             }
         },
         mounted() {
@@ -59,16 +39,6 @@
                 } else {
                     this.$router.push("/");
                 }
-            },
-            createCookie(name, value, day) {
-                if (day) {
-                    let currentDate = new Date();
-                    currentDate.setTime(currentDate.getTime() + (day * 24 * 60 * 60 * 1000));
-                    var expires = "expires=" + currentDate.toGMTString();
-                } else {
-                    var expires = "";
-                }
-                document.cookie = name + "=" + value + ";" + expires + "; path=/";
             },
             getCookie(name) {
                 var nameEQ = name + "=";
@@ -99,14 +69,11 @@
                         if (res.data.status == 200) {
                             this.event_data = res.data
 
-                            this.unread_chat = this.event_data.unread_chat
-                            this.unread_notif = this.event_data.unread_notif
-                            this.unread_meeting = this.event_data.unread_meeting
                         } else {
                             this.event_data = res.data
 
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                 })
@@ -127,6 +94,22 @@
             imageUrlAlt(event) {
                 event.target.src = "/src/assets/img/visitor-avatar2.png"
             },
+            async confirmSignout() {
+                const result = await Swal.fire({
+                    title: this.$t('Log Out'),
+                    text: this.$t('Are you sure you want to log out?'),
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonText: this.$t('Log Out'),
+                    cancelButtonText: this.$t('Cancel'),
+                    confirmButtonColor: '#d3b900',
+                    cancelButtonColor: '#405d83',
+                });
+
+                if (result.isConfirmed) {
+                    this.signout();
+                }
+            },
             signout() {
                 this.isLoadingAnimation = true
                 this.delete_cookie('guests_token')
@@ -140,67 +123,196 @@
             },
             editProfile() {
                 this.$router.push("/editprofile");
+            },
+            changeLanguage() {
+                setLocale(this.language);
             }
         }
     }
 </script>
 <template>
-    <main class="cover bg-greycolor">
+    <main class="cover others-page">
         <LoadingAnimation v-if="isLoadingAnimation" />
         <FCM />
         <div class="app-page">
-            <!-- Other  -->
-            <div class="cover">
-                <div class="poster-undangan">
-                    <div class="header-filter bgblue-header text-center">
-                        <img class="poster" :src="''" @error="imageUrlAlt" width="100%" :alt="event_data.fullname">
-                        <h1>{{event_data.fullname}}</h1>
-                        <p>
-                            {{event_data.email}}<br><br>
-                            <button class="buttonblue" @click="editProfile()">
-                                Edit Profile
-                            </button>
-                        </p>
-                    </div>
-                    <br>
+            <section class="others-profile">
+                <button class="profile-back" type="button" :aria-label="$t('Back')"
+                    @click="$router.push('/home')">
+                    <i class="bx bx-left-arrow-alt" aria-hidden="true"></i>
+                </button>
+                <button class="profile-edit-icon" type="button" :aria-label="$t('Edit Profile')"
+                    @click="editProfile()">
+                    <i class="bx bx-edit-alt" aria-hidden="true"></i>
+                </button>
+                <img class="others-avatar" src="/src/assets/img/profile.png" :alt="event_data.fullname">
+                <h1>{{ event_data.fullname }}</h1>
+                <p>{{ event_data.email }}</p>
+            </section>
+
+            <section class="others-content">
+                <div class="others-qr-card">
+                    <h2>{{ $t('My QR') }}</h2>
+                    <qrcode-vue :value="visitor_data?.guests_token || event_data.guests_token || ''" :size="200" />
                 </div>
-                <div class="content-limit bg-greycolor">
-                    <div class="wrap-content bg-greycolor disable-absolute padding-30 padding-t-0">
-                        <div class="container">
-                            <div class="meetup-wrap text-center">
-                                <div class="date-meet padding-b-0">My QR</div>
-                                <qrcode-vue :value="visitor_data.guests_token" :size="200"></qrcode-vue>
-                            </div>
-                            <!-- <div class="meetup-wrap">
-                                <div class="date-meet padding-b-0">About Event</div>
-                            </div>
-                            <div class="meetup-wrap">
-                                <div class="venue text-justify" v-html="event_data.event_brief"></div>
-                            </div>
-                            <br>
-                            <div class="meetup-wrap">
-                                <div class="date-meet padding-b-0">Notification</div>
-                            </div> -->
-                        </div>
-                        <div class="modal-btn text-center">
-                            <button class="submit" @click="signout()">
-                                <span v-if="LoadingButton">
-                                    <span class="loader loading-quarter"></span>
-                                    Loading...
-                                </span>
-                                <span v-else>
-                                    Sign Out
-                                </span>
-                            </button>
-                        </div>
-                        <div class="powered text-center mt-5">
-                            Powered by Undangin
-                        </div>
-                    </div>
+
+                <div class="others-setting">
+                    <label for="profile-language">{{ $t('Language') }}</label>
+                    <select id="profile-language" v-model="language" @change="changeLanguage">
+                        <option value="id">{{ $t('Indonesian') }}</option>
+                        <option value="en">{{ $t('English') }}</option>
+                    </select>
                 </div>
-            </div>
-            <MainMenu :event_data="event_data" :unread_chat="unread_chat" :unread_meeting="unread_meeting"
-                :unread_notif="unread_notif" :route_name="route_name" />
+
+                <button class="others-signout" type="button" @click="confirmSignout()">
+                    <span>{{ $t('Sign Out') }}</span>
+                    <i class="bx bx-log-out" aria-hidden="true"></i>
+                </button>
+                <p class="others-powered">{{ $t('Apps Version 1.0') }}</p>
+            </section>
         </div>
     </main>
 </template>
+
+<style scoped>
+.others-page {
+    min-height: 100svh;
+    padding-bottom: 18px;
+    background: #eef1f6;
+    color: #23344e;
+}
+
+.others-page .app-page {
+    min-height: 100svh;
+    background: #eef1f6;
+}
+
+.others-profile {
+    position: relative;
+    display: flex;
+    min-height: 148px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 20px 14px;
+    background: linear-gradient(180deg, #e5f1f8 0%, #eef1f6 100%);
+    text-align: center;
+}
+
+.profile-back,
+.profile-edit-icon {
+    position: absolute;
+    top: 10px;
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: #405d83;
+    font-size: 20px;
+}
+
+.profile-back {
+    left: 10px;
+}
+
+.profile-edit-icon {
+    right: 10px;
+    font-size: 16px;
+}
+
+.others-avatar {
+    width: 54px;
+    height: 54px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgb(34 51 77 / 12%);
+}
+
+.others-profile h1 {
+    margin: 5px 0 1px;
+    color: #26364e;
+    font-family: 'Helvetica-Bold';
+    font-size: 11px;
+}
+
+.others-profile p {
+    margin: 0;
+    color: #78869a;
+    font-size: 8px;
+}
+
+.others-content {
+    display: grid;
+    gap: 9px;
+    padding: 9px 14px 14px;
+}
+
+.others-qr-card {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 11px 10px 12px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgb(34 51 77 / 7%);
+}
+
+.others-qr-card h2 {
+    margin: 0;
+    color: #26364e;
+    font-family: 'Helvetica-Bold';
+    font-size: 10px;
+}
+
+.others-setting {
+    display: grid;
+    gap: 5px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgb(34 51 77 / 5%);
+}
+
+.others-setting label {
+    color: #405d83;
+    font-family: 'Helvetica-Bold';
+    font-size: 9px;
+}
+
+.others-setting select {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid #d5dce7;
+    border-radius: 6px;
+    background: #fff;
+    color: #334967;
+    font-size: 9px;
+}
+
+.others-signout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 11px;
+    border: 0;
+    border-radius: 7px;
+    background: #fff;
+    color: #405d83;
+    font-family: 'Helvetica-Bold';
+    font-size: 9px;
+    text-align: left;
+}
+
+.others-signout i {
+    font-size: 14px;
+}
+
+.others-powered {
+    margin: 4px 0 0;
+    color: #94a0b0;
+    font-size: 7px;
+    text-align: center;
+}
+</style>

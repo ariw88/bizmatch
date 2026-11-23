@@ -174,12 +174,12 @@
                         "This browser does not support notification & chat fiture, please install Bizmatch Visitor Application in <a href='https://play.google.com/store/apps/details?id=ids.undangin.vizitor' class='linkappred' target='blank'>Play Store</a> or <a href='https://apps.apple.com/id/app/bizmatch-for-visitor/id6478851203?l=id' class='linkappred' target='blank'>App Store</a> for better experience. Or stay logged in without notification & chat fiture!"
                         
                     Swal.fire({
-                        title: "Oops...",
+                        title: this.$t("Oops..."),
                         icon: "warning",
                         html: "This browser does not support notification & chat fiture, please install Bizmatch Visitor Application in <a href='https://play.google.com/store/apps/details?id=ids.undangin.vizitor' class='linkapp' target='blank'>Play Store</a> or <a href='https://apps.apple.com/id/app/bizmatch-for-visitor/id6478851203?l=id' class='linkapp' target='blank'>App Store</a> for better experience. Or stay logged in without notification & chat fiture? click OK",
                         showCancelButton: true,
-                        confirmButtonText: "OK",
-                        cancelButtonText: "Cancel",
+                        confirmButtonText: this.$t("OK"),
+                        cancelButtonText: this.$t("Cancel"),
                         reverseButtons: true
                     }).then((result) => {
                         if (result.isConfirmed) {
@@ -197,12 +197,12 @@
                     is.info_notif = "Please allow notification in your browser or stay logged in without notification!"
 
                     Swal.fire({
-                        title: "Warning",
+                        title: this.$t("Warning"),
                         icon: "warning",
                         html: "Please allow in your browser or stay logged in without notification please click OK!",
                         showCancelButton: true,
-                        confirmButtonText: "OK",
-                        cancelButtonText: "Cancel",
+                        confirmButtonText: this.$t("OK"),
+                        cancelButtonText: this.$t("Cancel"),
                         reverseButtons: true
                     }).then((result) => {
                         if (result.isConfirmed) {
@@ -212,12 +212,12 @@
                 } else {
                     is.info_notif = "Notifications blocked. Please allow notification in your browser or stay logged in without notification!"
                     Swal.fire({
-                        title: "Warning",
+                        title: this.$t("Warning"),
                         icon: "warning",
                         html: "Notifications blocked. Please allow in your browser or stay logged in without notification please click OK!",
                         showCancelButton: true,
-                        confirmButtonText: "OK",
-                        cancelButtonText: "Cancel",
+                        confirmButtonText: this.$t("OK"),
+                        cancelButtonText: this.$t("Cancel"),
                         reverseButtons: true
                     }).then((result) => {
                         if (result.isConfirmed) {
@@ -306,7 +306,7 @@
                             this.createCookie("guests_token", res.data.guests_token, 7)
                             this.$router.push("/home");
                             Swal.fire({
-                                    title: "Success",
+                                    title: this.$t("Success"),
                                     icon: "success",
                                     html: res.data.msg,
                                     timer: 1000
@@ -317,12 +317,12 @@
                             if (!("Notification" in window)) {
                                 Swal.fire({
                                     icon: 'warning',
-                                    title: 'Oops...',
-                                    text: 'This browser does not support desktop notification, please use Chrome browser or install Bizmatch Visitor Application in Play Store or App Store for better experience!'
+                                    title: this.$t("Oops..."),
+                                    text: this.$t("This browser does not support desktop notification, please use Chrome browser or install Bizmatch Visitor Application in Play Store or App Store for better experience!")
                                 })
                             } else if (Notification.permission === "denied") {
                                 Swal.fire({
-                                        title: "Warning",
+                                        title: this.$t("Warning"),
                                         icon: "warning",
                                         html: "Notifications blocked. Please enable them in your browser.",
                                     })
@@ -332,7 +332,7 @@
                             } else if (res.data.status == 201) {
                                 if (res.data.msg == "Unrecognize device") {
                                     Swal.fire({
-                                            title: "Warning",
+                                            title: this.$t("Warning"),
                                             icon: "warning",
                                             html: "Your device id is not found, Please refresh the page and try again.",
                                         })
@@ -342,7 +342,7 @@
                                         });
                                 } else {
                                     Swal.fire({
-                                            title: "Warning",
+                                            title: this.$t("Warning"),
                                             icon: "warning",
                                             html: res.data.msg,
                                         })
@@ -399,22 +399,22 @@
                 <h1>
                     <img src="/src/assets/img/undangin-white.svg" width="203" height="52" alt="Undangin">
                 </h1>
-                <p>Welcome Bizmatch by Undangin</p>
+                <p>{{ $t("Welcome Bizmatch by Undangin") }}</p>
                 <div class="form-wrap">
                     <input type="hidden" id="device_id" :value="token">
                     <div class="notif-info" v-if="!token" v-html="info_notif"></div>
                     <Form @submit="onSubmit" v-slot="{ errors }">
                         <div class="form-group form-custom text-left">
-                            <label for="guests_token">Ticket Token</label>
+                            <label for="guests_token">{{ $t("Ticket Token") }}</label>
                             <div class="field-relative">
                                 <span class="field-icon">
                                     <img src="/src/assets/img/ticket-icon.svg" width="30" alt="ticket token">
                                 </span>
                                 <Field type="text" class="form-control input-custom" name="guests_token" disabled
-                                    id="guests_token" v-model="form_signin.guests_token" placeholder="Ticket Token"
+                                    id="guests_token" v-model="form_signin.guests_token" :placeholder="$t('Ticket Token')"
                                     :rules="isRequired" :class="{ 'errorfield': errors.guests_token }">
                                 </Field>
-                                <span class="paste-btn" @click="paste()">Paste</span>
+                                <span class="paste-btn" @click="paste()">{{ $t("Paste") }}</span>
                             </div>
                             <ErrorMessage class="notif-verror" name="guests_token" />
                         </div>
@@ -423,12 +423,8 @@
                             <!-- id="submit-btn" disabled -->
                             <button class="btn-grey" id="submit-btn">
                                 <span v-if="LoadingButton">
-                                    <span class="loader loading-quarter"></span>
-                                    Processing
-                                </span>
-                                <span v-else>
-                                    Submit
-                                </span>
+                                    <span class="loader loading-quarter"></span>{{ $t("Processing") }} </span>
+                                <span v-else>{{ $t("Submit") }} </span>
                             </button>
                         </div>
                     </Form>
@@ -437,9 +433,9 @@
         </div>
         <div id="cookiePopup">
             <div class="cookiePopup-content">
-                <h4>Cookie Consent</h4>
-                <p>Our website uses cookies & send you notification, please accept.</p>
-                <button id="acceptCookie">Accept</button>
+                <h4>{{ $t("Cookie Consent") }}</h4>
+                <p>{{ $t("Our website uses cookies & send you notification, please accept.") }}</p>
+                <button id="acceptCookie">{{ $t("Accept") }}</button>
             </div>
         </div>
 
@@ -452,7 +448,7 @@
                             <div class="icon-modal">
                                 <img src="/src/assets/img/qr-icon.svg" width="39" alt="QR">
                             </div>
-                            <h4>Scan Your QR Code</h4>
+                            <h4>{{ $t("Scan Your QR Code") }}</h4>
                         </div>
                         <p>&nbsp;</p>
                         <p>&nbsp;</p>
@@ -463,9 +459,7 @@
                         </div>
                         <br>
                         <div class="btn-wrap text-center">
-                            <a class="btn btn-navy-cancel short-btn" id="close_scanner" @click="close_camera()">
-                                Close
-                            </a>
+                            <a class="btn btn-navy-cancel short-btn" id="close_scanner" @click="close_camera()">{{ $t("Close") }} </a>
                         </div>
                         <br>
                     </div>

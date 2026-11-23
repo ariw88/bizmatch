@@ -207,7 +207,7 @@
                             this.product_length = this.event_data.products.length
 
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                 })
@@ -233,9 +233,9 @@
                 } catch (error) {
                     console.error('Unable to save favorites.', error);
                     Swal.fire({
-                        title: 'Unable to save favorite',
+                        title: this.$t("Unable to save favorite"),
                         icon: 'error',
-                        text: 'Please check your browser storage and try again.',
+                        text: this.$t("Please check your browser storage and try again."),
                     });
                 }
             },
@@ -283,9 +283,9 @@
                     || product.company_id === undefined || product.company_id === null) {
                     console.error('Cannot save a product favorite without company and product IDs.', product);
                     Swal.fire({
-                        title: 'Unable to save favorite',
+                        title: this.$t("Unable to save favorite"),
                         icon: 'error',
-                        text: 'This product is missing an identifier. Please try again later.',
+                        text: this.$t("This product is missing an identifier. Please try again later."),
                     });
                     return;
                 }
@@ -496,7 +496,7 @@
         <FCM />
         <div class="app-page products-app">
             <header class="products-header">
-                <h1>Explore</h1>
+                <h1>{{ $t("Explore") }}</h1>
                 <span class="header-compass" aria-hidden="true">
                     <svg viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="9" />
@@ -509,34 +509,27 @@
                 <div class="search-filter-row">
                     <div class="products-search">
                         <i class="bx bx-search-alt" aria-hidden="true"></i>
-                        <input type="search" v-model="searchQuery" placeholder="Search..." aria-label="Search products">
+                        <input type="search" v-model="searchQuery" :placeholder="$t('Search...')"
+                            :aria-label="$t('Search products')">
                     </div>
                 </div>
 
                 <div class="explore-tabs" role="tablist" aria-label="Explore">
                     <button type="button" role="tab" :aria-selected="activeExploreTab === 'companies'"
                         :class="{ active: activeExploreTab === 'companies' }"
-                        @click="activeExploreTab = 'companies'">
-                        Companies
-                    </button>
+                        @click="activeExploreTab = 'companies'">{{ $t("Companies") }} </button>
                     <button type="button" role="tab" :aria-selected="activeExploreTab === 'products'"
                         :class="{ active: activeExploreTab === 'products' }"
-                        @click="activeExploreTab = 'products'">
-                        Products
-                    </button>
+                        @click="activeExploreTab = 'products'">{{ $t("Products") }} </button>
                 </div>
 
                 <div class="explore-filter-row">
                     <button type="button" class="explore-filter-chip"
                         :class="{ active: favoriteMode === 'all' }"
-                        :aria-pressed="favoriteMode === 'all'" @click="favoriteMode = 'all'">
-                        All
-                    </button>
+                        :aria-pressed="favoriteMode === 'all'" @click="favoriteMode = 'all'">{{ $t("All") }} </button>
                     <button type="button" class="explore-filter-chip"
                         :class="{ active: favoriteMode === 'favorites' }"
-                        :aria-pressed="favoriteMode === 'favorites'" @click="favoriteMode = 'favorites'">
-                        Favorite
-                    </button>
+                        :aria-pressed="favoriteMode === 'favorites'" @click="favoriteMode = 'favorites'">{{ $t("Favorite") }} </button>
                     <button type="button" class="filter-icon-button" aria-label="Open filters" @click="show_filter()">
                         <img src="/src/assets/img/filter-icon.svg" alt="">
                     </button>
@@ -607,7 +600,7 @@
                         || activeExploreTab === 'products' && filteredProducts.length === 0"
                         class="products-empty">
                         <i class="bx bx-box" aria-hidden="true"></i>
-                        <p>No product found</p>
+                        <p>{{ $t("No product found") }}</p>
                     </div>
                 </section>
             </div>
@@ -621,7 +614,7 @@
                         aria-labelledby="product-filter-title">
                         <div class="filter-sheet-handle" aria-hidden="true"></div>
                         <header class="header-filter">
-                            <h2 id="product-filter-title">Filter Produk</h2>
+                            <h2 id="product-filter-title">{{ $t("Filter Produk") }}</h2>
                             <button type="button" class="filter-close-button" aria-label="Tutup filter"
                                 @click="close_filter()">
                                 <i class="bx bx-x" aria-hidden="true"></i>
@@ -629,10 +622,10 @@
                         </header>
                         <div class="body-filter">
                             <div class="bizconcept-filter" v-if="event_data.investment_fee_toggle == 'Y'">
-                                <h4>Investment Fee</h4>
+                                <h4>{{ $t("Investment Fee") }}</h4>
                                 <div class="rangewrapper">
                                     <header>
-                                        <p>Use slider or enter min and max</p>
+                                        <p>{{ $t("Use slider or enter min and max") }}</p>
                                     </header>
                                     <div class="price-input">
                                         <div class="field">
@@ -656,7 +649,7 @@
                                 </div>
                             </div>
                             <div class="bizconcept-filter">
-                                <h4>Business Concept</h4>
+                                <h4>{{ $t("Business Concept") }}</h4>
                                 <div class="checkbox-custom">
                                     <label v-for="bizconcept in bizconcept_data.bizconcept" @change="get_producttype()">
                                         <input type="radio" name="bizconcept" :value="bizconcept.bizconcept_id" checked
@@ -667,7 +660,7 @@
                                 </div>
                             </div>
                             <div class="bizconcept-filter" v-if="product_type.product_type">
-                                <h4>Category</h4>
+                                <h4>{{ $t("Category") }}</h4>
                                 <div class="checkbox-custom2" id="producttype_filter">
                                     <label v-for="producttype in product_type.product_type">
                                         <input type="checkbox" name="producttype" :value="producttype.productype_id"
@@ -680,12 +673,8 @@
                             </div>
                         </div>
                         <div class="button-wrapper">
-                            <button type="button" class="btn btn-cancel-curve" @click="reset_filter()">
-                                Reset
-                            </button>
-                            <button type="button" class="btn btn-main-curve" @click="save_filter()">
-                                Terapkan
-                            </button>
+                            <button type="button" class="btn btn-cancel-curve" @click="reset_filter()">{{ $t("Reset") }} </button>
+                            <button type="button" class="btn btn-main-curve" @click="save_filter()">{{ $t("Terapkan") }} </button>
                         </div>
                     </section>
                 </div>

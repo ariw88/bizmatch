@@ -28,8 +28,8 @@
     <main class="splash-screen">
         <img class="splash-logo" src="/src/assets/img/undangin-white.svg" alt="Undangin">
         <footer class="splash-footer">
-            <p>Undangin Visitor</p>
-            <span>Apps Version 1.0</span>
+            <p>{{ $t("Undangin Visitor") }}</p>
+            <span>{{ $t("Apps Version 1.0") }}</span>
         </footer>
     </main>
 </template>

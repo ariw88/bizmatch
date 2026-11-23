@@ -9,7 +9,7 @@
                             <path class="icon-solid" d="M3.5 17 17.1 5.5a4.4 4.4 0 0 1 5.8 0L36.5 17v14.2a4 4 0 0 1-4 4h-8.7V22h-7.6v13.2H7.5a4 4 0 0 1-4-4V17Z" />
                             <path class="icon-cutout" d="M16.2 35.2V23h7.6v12.2" />
                         </svg>
-                        <span>Home</span>
+                        <span>{{ $t("Home") }}</span>
                     </router-link>
                 </li>
                 <li id="explore" :class="{ 'active': ['products', 'companydetail', 'productdetail', 'queuenumber'].includes(currentRouteName) }">
@@ -20,7 +20,7 @@
                             <circle class="icon-solid" cx="20" cy="20" r="16.5" />
                             <path class="icon-cutout needle-solid" d="m25.4 14.2-3.1 9.2-7.7 2.6 3.1-9.2 7.7-2.6Z" />
                         </svg>
-                        <span>Explore</span>
+                        <span>{{ $t("Explore") }}</span>
                     </router-link>
                 </li>
                 <li id="meetup" v-if="event_data?.meetup_toggle === 'Y'"
@@ -45,7 +45,7 @@
                             <circle class="icon-cutout calendar-dot" cx="20" cy="29" r="1.2" />
                             <circle class="icon-cutout calendar-dot" cx="27" cy="29" r="1.2" />
                         </svg>
-                        <span>Appointment</span>
+                        <span>{{ $t("Appointment") }}</span>
                     </router-link>
                 </li>
                 <li id="message" v-if="event_data?.chat_toggle === 'Y'"
@@ -61,7 +61,7 @@
                                 <circle cx="27" cy="18" r="1.8" />
                             </g>
                         </svg>
-                        <span>Message</span>
+                        <span>{{ $t("Message") }}</span>
                     </router-link>
                 </li>
             </ul>

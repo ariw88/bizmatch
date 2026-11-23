@@ -173,8 +173,8 @@
                         imageHeight: 80,
                         showConfirmButton: true,
                         showCancelButton: false,
-                        confirmButtonText: "Open",
-                        cancelButtonText: "Close",
+                        confirmButtonText: this.$t("Open"),
+                        cancelButtonText: this.$t("Close"),
                         reverseButtons: false,
                         // timer: 2000
                     }).then((result) => {
@@ -227,7 +227,7 @@
                     if (this.form_productdetail.company_id == 'null') {
 
                         Swal.fire({
-                                title: "Warning",
+                                title: this.$t("Warning"),
                                 icon: "warning",
                                 html: "Company id is not found, please click another brand",
                             })
@@ -293,7 +293,7 @@
                             this.event_data = res.data
 
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                 })
@@ -333,14 +333,14 @@
                         if (res.data.status == 200) {
                             this.getQueueList()
                             Swal.fire({
-                                    title: "Success",
+                                    title: this.$t("Success"),
                                     icon: "success",
                                     html: res.data.msg,
                                 })
                                 .then((value) => {});
                         } else {
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                 })
@@ -463,7 +463,7 @@
                             $('#meeting_setup_modal').removeClass('show');
                             $('#meeting_setup_modal').hide();
                             Swal.fire({
-                                    title: "Success",
+                                    title: this.$t("Success"),
                                     icon: "success",
                                     html: res.data.msg,
                                     timer: 2000
@@ -473,7 +473,7 @@
                                 });
                         } else {
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                     timer: 2000
@@ -537,7 +537,7 @@
                             }, 500);
                         } else {
                             Swal.fire({
-                                    title: "Info",
+                                    title: this.$t("Info"),
                                     text: res.data.msg,
                                     icon: "info",
                                 })
@@ -597,9 +597,8 @@
                             v-if="queueList.myqueuestatus_code !== '' && queueList.myqueuestatus_code !== 'SK' && queueList.myqueuestatus_code !== 'DN'">
                             <div class="row">
                                 <div class="col-md-8 col-sm-8 col-8 padding-r-0">
-                                    <h4 class="fontnavy-16pxnomargin">Congratulation! you are on Queue</h4>
-                                    <p class="fontblack-12px">Great news! You’re in the queue. The exhibitor will notify
-                                        you when it’s your turn to join.</p>
+                                    <h4 class="fontnavy-16pxnomargin">{{ $t("Congratulation! you are on Queue") }}</h4>
+                                    <p class="fontblack-12px">{{ $t("Great news! You’re in the queue. The exhibitor will notify you when it’s your turn to join.") }}</p>
                                 </div>
                                 <div class="col-md-4 col-sm-4 col-4 padding-l-0">
                                     <img src="/src/assets/img/queue-ok.svg" width="100%" alt="Queue">
@@ -609,16 +608,15 @@
                         <div class="queue-number bg-F9F8E6 info-wrap" v-else-if="queueList.myqueuestatus_code == 'SK'">
                             <div class="row">
                                 <div class="col-md-8 col-sm-8 col-8 padding-r-0">
-                                    <h4 class="fontnavy-16pxnomargin">Missed Your Spot in the Queue</h4>
-                                    <p class="fontblack-12px">Sorry, your spot in the queue was skipped. Please join the
-                                        queue again. Thank you for understanding.</p>
+                                    <h4 class="fontnavy-16pxnomargin">{{ $t("Missed Your Spot in the Queue") }}</h4>
+                                    <p class="fontblack-12px">{{ $t("Sorry, your spot in the queue was skipped. Please join the queue again. Thank you for understanding.") }}</p>
                                 </div>
                                 <div class="col-md-4 col-sm-4 col-4 padding-l-0">
                                     <img src="/src/assets/img/queue-skip.svg" width="100%" alt="Queue">
                                 </div>
                             </div>
                         </div>
-                        <div class="fontnavy-title" v-if="queueList.myqueuestatus_code">Queue Details</div>
+                        <div class="fontnavy-title" v-if="queueList.myqueuestatus_code">{{ $t("Queue Details") }}</div>
                         <div class="boxqueue-wrap" v-if="queueList.myqueuestatus_code">
                             <div class="row">
                                 <div class="col-md-3 col-sm-3 col-3">
@@ -645,20 +643,16 @@
                             <div class="linedashed"></div>
                             <div class="row">
                                 <div class="col-md-6 col-sm-6 col-6">
-                                    <div class="fontnavy-16px">Queue Number</div>
-                                    <div class="fontnavy-12px dn-color" v-if="queueList.myqueuestatus_code == 'DN'">
-                                        Status : {{ queueList.myqueuestatus }}
+                                    <div class="fontnavy-16px">{{ $t("Queue Number") }}</div>
+                                    <div class="fontnavy-12px dn-color" v-if="queueList.myqueuestatus_code == 'DN'">{{ $t("Status :") }} {{ queueList.myqueuestatus }}
                                     </div>
                                     <div class="fontnavy-12px os-color"
-                                        v-else-if="queueList.myqueuestatus_code == 'OS'">
-                                        Status : {{ queueList.myqueuestatus }}
+                                        v-else-if="queueList.myqueuestatus_code == 'OS'">{{ $t("Status :") }} {{ queueList.myqueuestatus }}
                                     </div>
                                     <div class="fontnavy-12px sk-color"
-                                        v-else-if="queueList.myqueuestatus_code == 'SK'">
-                                        Status : {{ queueList.myqueuestatus }}
+                                        v-else-if="queueList.myqueuestatus_code == 'SK'">{{ $t("Status :") }} {{ queueList.myqueuestatus }}
                                     </div>
-                                    <div class="fontnavy-12px" v-else>
-                                        Status : {{ queueList.myqueuestatus }}
+                                    <div class="fontnavy-12px" v-else>{{ $t("Status :") }} {{ queueList.myqueuestatus }}
                                     </div>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-6">
@@ -679,9 +673,7 @@
                                         <span class="col-md-1 col-sm-1 col-1">
                                             <i class='bx bx-info-circle'></i>
                                         </span>
-                                        <span class="col-md-11 col-sm-11 col-11">
-                                            You have finished your consultation. Thank you for your participation!
-                                        </span>
+                                        <span class="col-md-11 col-sm-11 col-11">{{ $t("You have finished your consultation. Thank you for your participation!") }} </span>
                                     </span>
                                 </span>
                                 <span class="os-color" v-else-if="queueList.myqueuestatus_code == 'OS'">
@@ -689,9 +681,7 @@
                                         <span class="col-md-1 col-sm-1 col-1">
                                             <i class='bx bx-info-circle'></i>
                                         </span>
-                                        <span class="col-md-11 col-sm-11 col-11" style="padding-top: 5px;">
-                                            You on service. Thank you for your participation!
-                                        </span>
+                                        <span class="col-md-11 col-sm-11 col-11" style="padding-top: 5px;">{{ $t("You on service. Thank you for your participation!") }} </span>
                                     </span>
                                 </span>
                                 <span class="sk-color" v-else-if="queueList.myqueuestatus_code == 'SK'">
@@ -699,10 +689,7 @@
                                         <span class="col-md-1 col-sm-1 col-1">
                                             <i class='bx bx-info-circle'></i>
                                         </span>
-                                        <span class="col-md-11 col-sm-11 col-11">
-                                            We apologize for the inconvenience, but it appears that your spot in the
-                                            queue was skipped. We kindly ask you to take a new place in the queue.
-                                        </span>
+                                        <span class="col-md-11 col-sm-11 col-11">{{ $t("We apologize for the inconvenience, but it appears that your spot in the queue was skipped. We kindly ask you to take a new place in the queue.") }} </span>
                                     </span>
                                 </span>
                                 <span v-else>
@@ -710,10 +697,7 @@
                                         <span class="col-md-1 col-sm-1 col-1">
                                             <i class='bx bx-info-circle'></i>
                                         </span>
-                                        <span class="col-md-11 col-sm-11 col-11">
-                                            You are in the queue. Please wait for the exhibitor’s update. When you get a
-                                            notification, stay nearby so you don’t miss your turn.
-                                        </span>
+                                        <span class="col-md-11 col-sm-11 col-11">{{ $t("You are in the queue. Please wait for the exhibitor’s update. When you get a notification, stay nearby so you don’t miss your turn.") }} </span>
                                     </span>
                                 </span>
                             </div>
@@ -721,19 +705,15 @@
 
                         <div class="no-queue text-center" v-else>
                             <img src="/src/assets/img/queue.png" width="256" alt="Queue">
-                            <div>
-                                It looks like you haven’t joined the queue yet. Please take your queue now to secure
-                                your spot. It’s fast and easy, and you’ll be able to meet with the exhibitor soon. We’re
-                                excited to have you join!
-                            </div>
+                            <div>{{ $t("It looks like you haven’t joined the queue yet. Please take your queue now to secure your spot. It’s fast and easy, and you’ll be able to meet with the exhibitor soon. We’re excited to have you join!") }} </div>
                         </div>
 
                         <div class="text-center modal-btn" v-if="queueList.myqueuestatus_code == ''">
-                            <button @click="get_queue_number()" class="btn btn-queue-blue">Get Queue</button>
+                            <button @click="get_queue_number()" class="btn btn-queue-blue">{{ $t("Get Queue") }}</button>
                         </div>
                         <div class="text-center modal-btn"
                             v-if="queueList.myqueuestatus_code == 'DN' || queueList.myqueuestatus_code == 'SK'">
-                            <button @click="get_queue_number()" class="btn btn-queue">Get New Queue</button>
+                            <button @click="get_queue_number()" class="btn btn-queue">{{ $t("Get New Queue") }}</button>
                         </div>
 
                         <div class="queue-onservice" v-for="(queue, index) in queueList.data" v-if="queueList.data">
@@ -742,8 +722,7 @@
                                     <div class="color-status">
                                         {{ queue.status_name }}
                                     </div>
-                                    <div>
-                                        Agen : {{ queue.exhibitor_name }}
+                                    <div>{{ $t("Agen :") }} {{ queue.exhibitor_name }}
                                     </div>
                                 </div>
                                 <div class="col-md-3 col-sm-3 col-3">

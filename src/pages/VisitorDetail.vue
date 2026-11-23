@@ -150,7 +150,7 @@
                         this.isLoadingAnimation = false
                         if (res.data.status == 200) {
                             Swal.fire({
-                                    title: "Success",
+                                    title: this.$t("Success"),
                                     icon: "success",
                                     html: res.data.msg,
                                 })
@@ -158,7 +158,7 @@
                             this.$router.push("/home");
                         } else {
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                 })
@@ -179,7 +179,7 @@
         <div class="cover">
             <div class="profile-header">
                 <i class="bx bx-arrow-back" aria-hidden="true"></i>
-                <h1>Edit Profile</h1>
+                <h1>{{ $t("Edit Profile") }}</h1>
                 <i class="bx bx-edit profile-edit-icon" aria-hidden="true"></i>
             </div>
             <div class="bg-form-grey">
@@ -191,20 +191,20 @@
                     <div class="form-floating">
                         <Form @submit="updateDetail" v-slot="{ errors }">
                             <div class="form-group">
-                                <label for="fullname">Full Name</label>
+                                <label for="fullname">{{ $t("Full Name") }}</label>
                                 <Field type="text" class="form-control" name="fullname" v-model="form_update.fullname"
-                                    id="fullname" placeholder="Full Name / Nama Lengkap" :rules="isRequired"
+                                    id="fullname" :placeholder="$t('Full Name / Nama Lengkap')" :rules="isRequired"
                                     :class="{ 'errorfield': errors.fullname }">
                                 </Field>
                                 <span class="icon-form"><i class='bx bxs-user'></i></span>
                                 <ErrorMessage class="notif-verror" name="fullname" />
                             </div>
                             <div class="form-group">
-                                <label for="select_country">Phone Number</label>
+                                <label for="select_country">{{ $t("Phone Number") }}</label>
                                 <div class="filter-country">
                                     <Field as="select" id="select_country" name="region" style="width:100%"
                                         v-model="form_update.country_code">
-                                        <option value="">Select a Country</option>
+                                        <option value="">{{ $t("Select a Country") }}</option>
                                         <option v-for="code in codecountry" :data-image="code.flags"
                                             v-bind:value="code.phonecode">
                                             +{{code.phonecode}}
@@ -215,45 +215,37 @@
                                         :class="{ 'errorfield': errors.phone_number }" v-model="form_update.phone"
                                         @input="check_phonenumber(form_update.phone)" maxlength="14"
                                         oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                                        placeholder="Phone Number / No. WhatsApp" :rules="isRequired"></Field>
+                                        :placeholder="$t('Phone Number / No. WhatsApp')" :rules="isRequired"></Field>
                                     <span class="icon-form"><i class='bx bx-mobile'></i></span>
                                     <ErrorMessage class="notif-verror" name="phone_number" />
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="email_address">Email Address</label>
+                                <label for="email_address">{{ $t("Email Address") }}</label>
                                 <Field type="text" class="form-control" name="email_address" id="email_address"
-                                    v-model="form_update.email" placeholder="Email"
+                                    v-model="form_update.email" :placeholder="$t('Email')"
                                     :rules="isRequired"
                                     v-on:keyup="ValidateEmail(form_update.email)"
                                     :class="{ 'errorfield': errors.email_address }" />
                                 <span class="icon-form"><i class='bx bxs-envelope'></i></span>
                                 <ErrorMessage class="notif-verror" name="email_address" />
-                                <div class="notif-verror" v-if="notif_email">
-                                    invalid email address / email tidak valid (format: xxx@xxx.xxx)
-                                </div>
+                                <div class="notif-verror" v-if="notif_email">{{ $t("invalid email address / email tidak valid (format: xxx@xxx.xxx)") }} </div>
                             </div>
                             <div class="form-group">
-                                <label for="company">Company / Organization</label>
+                                <label for="company">{{ $t("Company / Organization") }}</label>
                                 <Field type="text" class="form-control" id="company" name="company"
                                     v-model="form_update.company_name"
-                                    placeholder="Company / Organization Name / Nama Perusahaan"
+                                    :placeholder="$t('Company / Organization Name / Nama Perusahaan')"
                                     :class="{ 'errorfield': errors.company }" />
                                 <span class="icon-form"><i class='bx bxs-bank'></i></span>
                                 <ErrorMessage class="notif-verror" name="company" />
                             </div>
                             <div class="text-center">
-                                <a class="btn btn-cancel-curve" @click="skip()">
-                                    Skip
-                                </a>
+                                <a class="btn btn-cancel-curve" @click="skip()">{{ $t("Skip") }} </a>
                                 <button class="btn btn-main-curve" id="btn_register">
                                     <span v-if="LoadingButton">
-                                        <span class="loader loading-quarter"></span>
-                                        Processing
-                                    </span>
-                                    <span v-else>
-                                        Save Changes
-                                    </span>
+                                        <span class="loader loading-quarter"></span>{{ $t("Processing") }} </span>
+                                    <span v-else>{{ $t("Save Changes") }} </span>
                                 </button>
                             </div>
                         </Form>

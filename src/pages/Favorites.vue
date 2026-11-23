@@ -85,7 +85,7 @@ export default {
                 <router-link to="/home" aria-label="Back to home">
                     <i class="bx bx-left-arrow-alt" aria-hidden="true"></i>
                 </router-link>
-                <h1>Favorites</h1>
+                <h1>{{ $t("Favorites") }}</h1>
                 <router-link to="/products" aria-label="Explore">
                     <i class="bx bx-compass" aria-hidden="true"></i>
                 </router-link>
@@ -94,12 +94,10 @@ export default {
             <div class="favorites-content">
                 <div class="favorites-tabs" role="tablist" aria-label="Favorite types">
                     <button type="button" role="tab" :aria-selected="activeTab === 'companies'"
-                        :class="{ active: activeTab === 'companies' }" @click="activeTab = 'companies'">
-                        Companies ({{ favorites.companies.length }})
+                        :class="{ active: activeTab === 'companies' }" @click="activeTab = 'companies'">{{ $t("Companies (") }}{{ favorites.companies.length }})
                     </button>
                     <button type="button" role="tab" :aria-selected="activeTab === 'products'"
-                        :class="{ active: activeTab === 'products' }" @click="activeTab = 'products'">
-                        Products ({{ favorites.products.length }})
+                        :class="{ active: activeTab === 'products' }" @click="activeTab = 'products'">{{ $t("Products (") }}{{ favorites.products.length }})
                     </button>
                 </div>
 
@@ -140,8 +138,8 @@ export default {
                 </div>
                 <div v-else class="favorites-empty">
                     <i class="bx bx-heart" aria-hidden="true"></i>
-                    <p>No {{ activeTab }} saved yet.</p>
-                    <router-link to="/products">Explore now</router-link>
+                    <p>{{ $t("No") }} {{ activeTab }} {{ $t("saved yet.") }}</p>
+                    <router-link to="/products">{{ $t("Explore now") }}</router-link>
                 </div>
             </div>
         </div>

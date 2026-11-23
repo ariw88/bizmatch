@@ -106,7 +106,7 @@
                             this.event_data = res.data
 
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                 })
@@ -149,9 +149,7 @@
             <div class="content-limit bg-greycolor">
                 <div class="wrap-content bg-greycolor disable-absolute padding-30">
                     <div class="container">
-                        <h4 class="title-rundown text-center">
-                            RUNDOWN
-                        </h4>
+                        <h4 class="title-rundown text-center">{{ $t("RUNDOWN") }} </h4>
 
                         <div class="agenda-btn-wrap">
                             <button class="agenda-btn" v-for="agenda in event_data.agenda"
@@ -175,12 +173,12 @@
                                         <table class="session-table">
                                             <tbody>
                                                 <tr>
-                                                    <td>Moderator</td>
+                                                    <td>{{ $t("Moderator") }}</td>
                                                     <td> : </td>
                                                     <td> <b>{{session.moderator}}</b></td>
                                                 </tr>
                                                 <tr>
-                                                    <td>Speaker</td>
+                                                    <td>{{ $t("Speaker") }}</td>
                                                     <td> : </td>
                                                     <td>
                                                         <div class="speaker-style"

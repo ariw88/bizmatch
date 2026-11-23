@@ -182,7 +182,7 @@ export default {
             }).catch(error => {
                 console.error('Unable to load company details.', error);
                 Swal.fire({
-                    title: 'Unable to load company details',
+                    title: this.$t("Unable to load company details"),
                     icon: 'error',
                     text: error.message || 'Please check your connection and try again.',
                 }).then(() => this.$router.replace('/products'));
@@ -251,9 +251,9 @@ export default {
             } catch (error) {
                 console.error('Unable to load appointment options.', error);
                 Swal.fire({
-                    title: 'Unable to load appointment options',
+                    title: this.$t("Unable to load appointment options"),
                     icon: 'error',
-                    text: 'Please try again.',
+                    text: this.$t("Please try again."),
                 });
             } finally {
                 this.isLoading = false;
@@ -271,9 +271,9 @@ export default {
             } catch (error) {
                 console.error('Unable to load appointment timeslots.', error);
                 Swal.fire({
-                    title: 'Unable to load timeslots',
+                    title: this.$t("Unable to load timeslots"),
                     icon: 'error',
-                    text: 'Please select the date again.',
+                    text: this.$t("Please select the date again."),
                 });
             } finally {
                 this.isLoading = false;
@@ -303,7 +303,7 @@ export default {
                     this.skipMeetingModalFocusRestore = false;
                 }
                 await Swal.fire({
-                    title: 'Success',
+                    title: this.$t("Success"),
                     icon: 'success',
                     html: response.data.msg,
                     timer: 2000,
@@ -312,7 +312,7 @@ export default {
             } catch (error) {
                 console.error('Unable to create appointment.', error);
                 Swal.fire({
-                    title: 'Unable to create appointment',
+                    title: this.$t("Unable to create appointment"),
                     icon: 'error',
                     text: error.message || 'Please try again.',
                 });
@@ -373,7 +373,7 @@ export default {
             } catch (error) {
                 console.error('Unable to start company chat.', error);
                 Swal.fire({
-                    title: 'Unable to start chat',
+                    title: this.$t("Unable to start chat"),
                     icon: 'error',
                     text: error.message || 'Please try again.',
                 });
@@ -399,7 +399,7 @@ export default {
                 <router-link to="/products" aria-label="Back to explore">
                     <i class="bx bx-left-arrow-alt" aria-hidden="true"></i>
                 </router-link>
-                <h1>Company Details</h1>
+                <h1>{{ $t("Company Details") }}</h1>
                 <span aria-hidden="true"></span>
             </header>
 
@@ -434,19 +434,19 @@ export default {
                     || companyDetail.twitter_url">
                     <a v-if="companyDetail.instagram" :href="companyDetail.instagram" target="_blank"
                         rel="noopener noreferrer">
-                        <img src="/src/assets/img/instagram-icon.svg" alt=""><span>Instagram</span>
+                        <img src="/src/assets/img/instagram-icon.svg" alt=""><span>{{ $t("Instagram") }}</span>
                     </a>
                     <a v-if="companyDetail.tiktok_url" :href="companyDetail.tiktok_url" target="_blank"
                         rel="noopener noreferrer">
-                        <img src="/src/assets/img/tiktok-logo.svg" alt=""><span>Tik Tok</span>
+                        <img src="/src/assets/img/tiktok-logo.svg" alt=""><span>{{ $t("Tik Tok") }}</span>
                     </a>
                     <a v-if="companyDetail.youtube_url" :href="companyDetail.youtube_url" target="_blank"
                         rel="noopener noreferrer">
-                        <i class="bx bxl-youtube" aria-hidden="true"></i><span>YouTube</span>
+                        <i class="bx bxl-youtube" aria-hidden="true"></i><span>{{ $t("YouTube") }}</span>
                     </a>
                     <a v-if="companyDetail.facebook_url" :href="companyDetail.facebook_url" target="_blank"
                         rel="noopener noreferrer">
-                        <img src="/src/assets/img/facebook-icon.svg" alt=""><span>Facebook</span>
+                        <img src="/src/assets/img/facebook-icon.svg" alt=""><span>{{ $t("Facebook") }}</span>
                     </a>
                     <a v-if="companyDetail.twitter_url" :href="companyDetail.twitter_url" target="_blank"
                         rel="noopener noreferrer">
@@ -458,48 +458,42 @@ export default {
                     v-if="eventData.chat_toggle === 'Y' || eventData.meetup_toggle === 'Y'">
                     <button v-if="eventData.chat_toggle === 'Y'" type="button" class="company-chat-action"
                         data-bs-toggle="modal" data-bs-target="#company_chat_modal">
-                        <i class="bx bx-message-rounded-dots" aria-hidden="true"></i> Send Message
-                    </button>
+                        <i class="bx bx-message-rounded-dots" aria-hidden="true"></i> {{ $t("Send Message") }} </button>
                     <button v-if="eventData.meetup_toggle === 'Y'" type="button" class="company-meeting-action"
                         data-bs-toggle="modal" data-bs-target="#company_meeting_modal"
                         @click="loadAppointmentOptions()">
-                        <i class="bx bx-calendar" aria-hidden="true"></i> Make Appointment
-                    </button>
+                        <i class="bx bx-calendar" aria-hidden="true"></i> {{ $t("Make Appointment") }} </button>
                 </section>
 
                 <nav class="company-tabs" role="tablist" aria-label="Company information">
                     <button type="button" role="tab" :aria-selected="activeTab === 'overview'"
-                        :class="{ active: activeTab === 'overview' }" @click="activeTab = 'overview'">
-                        Overview
-                    </button>
+                        :class="{ active: activeTab === 'overview' }" @click="activeTab = 'overview'">{{ $t("Overview") }} </button>
                     <button type="button" role="tab" :aria-selected="activeTab === 'products'"
-                        :class="{ active: activeTab === 'products' }" @click="activeTab = 'products'">
-                        Products
-                    </button>
+                        :class="{ active: activeTab === 'products' }" @click="activeTab = 'products'">{{ $t("Products") }} </button>
                 </nav>
 
                 <section v-if="activeTab === 'overview'" class="company-overview">
-                    <h3>About Company</h3>
+                    <h3>{{ $t("About Company") }}</h3>
                     <p v-if="companyAbout" v-html="companyAbout"></p>
-                    <p v-else>Browse this company's profile and related products below.</p>
+                    <p v-else>{{ $t("Browse this company's profile and related products below.") }}</p>
                     <a v-if="companyDetail.product_url" :href="companyDetail.product_url" target="_blank"
                         rel="noopener noreferrer">
-                        <span>Website</span><i class="bx bx-globe" aria-hidden="true"></i>
+                        <span>{{ $t("Website") }}</span><i class="bx bx-globe" aria-hidden="true"></i>
                     </a>
                     <a v-if="companyDetail.brochure" :href="companyDetail.brochure" target="_blank"
                         rel="noopener noreferrer">
-                        <span>Download E-Brochure</span><i class="bx bx-download" aria-hidden="true"></i>
+                        <span>{{ $t("Download E-Brochure") }}</span><i class="bx bx-download" aria-hidden="true"></i>
                     </a>
                     <a v-if="companyDetail.promo_url" :href="companyDetail.promo_url" target="_blank"
                         rel="noopener noreferrer">
-                        <span>Products Catalog</span><i class="bx bx-download" aria-hidden="true"></i>
+                        <span>{{ $t("Products Catalog") }}</span><i class="bx bx-download" aria-hidden="true"></i>
                     </a>
                 </section>
 
                 <section v-else class="company-products">
                     <div class="company-products-heading">
-                        <h3>Recommended Products</h3>
-                        <span v-if="companyProducts.length">View All Products <i class="bx bx-right-arrow-alt"></i></span>
+                        <h3>{{ $t("Recommended Products") }}</h3>
+                        <span v-if="companyProducts.length">{{ $t("View All Products") }} <i class="bx bx-right-arrow-alt"></i></span>
                     </div>
                     <div v-if="companyProducts.length" class="company-product-scroller">
                         <button v-for="product in companyProducts" :key="product.product_id" type="button"
@@ -513,12 +507,8 @@ export default {
                             </span>
                         </button>
                     </div>
-                    <p v-if="productsLoadError" class="company-products-empty">
-                        Unable to load this company's products. Please try again later.
-                    </p>
-                    <p v-else-if="companyProducts.length === 0" class="company-products-empty">
-                        No other products found for this company.
-                    </p>
+                    <p v-if="productsLoadError" class="company-products-empty">{{ $t("Unable to load this company's products. Please try again later.") }} </p>
+                    <p v-else-if="companyProducts.length === 0" class="company-products-empty">{{ $t("No other products found for this company.") }} </p>
                 </section>
             </div>
         </div>
@@ -532,22 +522,22 @@ export default {
                                 @click="resetMeeting()">
                             <i class="bx bx-left-arrow-alt"></i>
                         </button>
-                        <h2>Make your Appointment</h2>
+                        <h2>{{ $t("Make your Appointment") }}</h2>
                         <i class="bx bx-info-circle company-modal-info" aria-hidden="true"></i>
                     </div>
                     <div class="company-modal-body">
                         <Form class="company-modal-form" @submit="submitMeeting" v-slot="{ errors }">
                             <div class="company-modal-intro">
-                                <h3>Add your Appointment</h3>
-                                <p>with {{ companyName }}</p>
+                                <h3>{{ $t("Add your Appointment") }}</h3>
+                                <p>{{ $t("with") }} {{ companyName }}</p>
                             </div>
                             <div class="company-modal-field">
-                                <label for="company_meeting_date">Agenda</label>
+                                <label for="company_meeting_date">{{ $t("Agenda") }}</label>
                                 <div class="company-select-wrap">
                                     <Field as="select" id="company_meeting_date" name="date_slot"
                                         :rules="isRequired" v-model="formMeeting.agenda_id"
                                         @change="loadTimeslots" :class="{ errorfield: errors.date_slot }">
-                                    <option value="" disabled>Choose Agenda</option>
+                                    <option value="" disabled>{{ $t("Choose Agenda") }}</option>
                                     <option v-for="agenda in agendaData" :key="agenda.id" :value="agenda.id">
                                         {{ agenda.agenda_name }} - {{ agenda.agenda_date }}
                                     </option>
@@ -557,12 +547,12 @@ export default {
                                 <ErrorMessage class="notif-verror" name="date_slot" />
                             </div>
                             <div class="company-modal-field">
-                                <label for="company_meeting_location">Location</label>
+                                <label for="company_meeting_location">{{ $t("Location") }}</label>
                                 <div class="company-select-wrap">
                                     <Field as="select" id="company_meeting_location" name="location"
                                         :rules="isRequired" v-model="formMeeting.location_id"
                                         :class="{ errorfield: errors.location }">
-                                        <option value="" disabled>Choose Location</option>
+                                        <option value="" disabled>{{ $t("Choose Location") }}</option>
                                         <option v-for="location in meetingLocations" :key="location.location_id"
                                             :value="location.location_id">
                                             {{ location.location_name }}
@@ -573,12 +563,12 @@ export default {
                                 <ErrorMessage class="notif-verror" name="location" />
                             </div>
                             <div class="company-modal-field">
-                                <label for="company_meeting_timeslot">Choose Time</label>
+                                <label for="company_meeting_timeslot">{{ $t("Choose Time") }}</label>
                                 <div class="company-select-wrap">
                                     <Field as="select" id="company_meeting_timeslot" name="time_slot"
                                         :rules="isRequired" v-model="formMeeting.time_slot"
                                         :class="{ errorfield: errors.time_slot }">
-                                        <option value="" disabled>Choose Schedule</option>
+                                        <option value="" disabled>{{ $t("Choose Schedule") }}</option>
                                         <option v-for="timeslot in activeTimeslots" :key="timeslot.time_slot"
                                             :value="timeslot.time_slot" :disabled="timeslot.booked === 'Y'">
                                             {{ timeslot.time_slot }}{{ timeslot.booked === 'Y' ? ' (Booked)' : '' }}
@@ -589,12 +579,12 @@ export default {
                                 <ErrorMessage class="notif-verror" name="time_slot" />
                             </div>
                             <div class="company-modal-field">
-                                <label for="company_meeting_notes">Notes</label>
+                                <label for="company_meeting_notes">{{ $t("Notes") }}</label>
                                 <textarea id="company_meeting_notes" v-model="formMeeting.notes" rows="3"
-                                    placeholder="Type your notes"></textarea>
+                                    :placeholder="$t('Type your notes')"></textarea>
                             </div>
                             <div class="company-modal-interests">
-                                <label class="company-interest-heading">Choose one or more you interested</label>
+                                <label class="company-interest-heading">{{ $t("Choose one or more you interested") }}</label>
                                 <div v-for="interest in activeInterests" :key="interest.interest_id"
                                     class="company-interest-option">
                                     <input :id="`company-interest-${interest.interest_id}`"
@@ -605,15 +595,11 @@ export default {
                                         {{ interest.interest_options }}
                                     </label>
                                 </div>
-                                <p v-if="selectedInterests.length < 1" class="notif-verror">
-                                    Select at least one interest.
-                                </p>
+                                <p v-if="selectedInterests.length < 1" class="notif-verror">{{ $t("Select at least one interest.") }} </p>
                             </div>
                             <div class="company-modal-actions">
                                 <button type="button" class="company-modal-cancel" data-bs-dismiss="modal"
-                                    @click="resetMeeting()">
-                                    Cancel
-                                </button>
+                                    @click="resetMeeting()">{{ $t("Cancel") }} </button>
                                 <button type="submit" class="company-modal-submit"
                                     :disabled="selectedInterests.length < 1 || isSubmitting">
                                     {{ isSubmitting ? 'Loading...' : 'Make Appointment' }}
@@ -634,28 +620,26 @@ export default {
                             @click="clearChat()">
                             <i class="bx bx-left-arrow-alt"></i>
                         </button>
-                        <h2>Send Message</h2>
+                        <h2>{{ $t("Send Message") }}</h2>
                         <i class="bx bx-info-circle company-modal-info" aria-hidden="true"></i>
                     </div>
                     <div class="company-modal-body">
                         <Form class="company-modal-form company-chat-form" @submit="submitChat" v-slot="{ errors }">
                             <div class="company-modal-intro">
-                                <h3>Message Company</h3>
-                                <p>to {{ companyName }}</p>
+                                <h3>{{ $t("Message Company") }}</h3>
+                                <p>{{ $t("to") }} {{ companyName }}</p>
                             </div>
                             <div class="company-modal-field">
-                                <label for="company_chat_message">Your Message</label>
+                                <label for="company_chat_message">{{ $t("Your Message") }}</label>
                                 <Field as="textarea" id="company_chat_message" name="message" rows="3"
                                     v-model="formChat.message"
-                                    placeholder="Type your message here" :rules="isRequired"
+                                    :placeholder="$t('Type your message here')" :rules="isRequired"
                                     :class="{ errorfield: errors.message }" />
                                 <ErrorMessage class="notif-verror" name="message" />
                             </div>
                             <div class="company-modal-actions">
                                 <button type="button" class="company-modal-cancel" data-bs-dismiss="modal"
-                                    @click="clearChat()">
-                                    Cancel
-                                </button>
+                                    @click="clearChat()">{{ $t("Cancel") }} </button>
                                 <button type="submit" class="company-modal-submit" :disabled="isSubmitting">
                                     {{ isSubmitting ? 'Loading...' : 'Send' }}
                                 </button>

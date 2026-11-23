@@ -107,7 +107,7 @@
                                 this.isLoadingAnimation = false
                                 this.$router.push("/meetups");
                                 Swal.fire({
-                                        title: "Warning",
+                                        title: this.$t("Warning"),
                                         icon: "warning",
                                         html: "No meetup found",
                                     })
@@ -121,7 +121,7 @@
                             this.event_data = res.data
 
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                 })
@@ -157,13 +157,13 @@
             },
             cancel_meeting_modal(meeting) {
                 Swal.fire({
-                        title: "Cancel Meeting",
-                        text: "Are you sure want to cancel " + meeting.meeting_title + "?",
+                        title: this.$t("Cancel Meeting"),
+                        text: this.$t("Are you sure want to cancel ") + meeting.meeting_title + "?",
                         icon: "warning",
                         showConfirmButton: true,
                         showCancelButton: true,
-                        cancelButtonText: "Cancel",
-                        confirmButtonText: "OK",
+                        cancelButtonText: this.$t("Cancel"),
+                        confirmButtonText: this.$t("OK"),
                     })
                     .then((result) => {
                         if (result.isConfirmed) {
@@ -185,14 +185,14 @@
                                     if (res.data.status == 200) {
                                         this.getMeetingDetail()
                                         Swal.fire({
-                                                title: "Success",
+                                                title: this.$t("Success"),
                                                 text: res.data.msg,
                                                 icon: "success",
                                             })
                                             .then((value) => {});
                                     } else {
                                         Swal.fire({
-                                                title: "Warning",
+                                                title: this.$t("Warning"),
                                                 icon: "warning",
                                                 text: res.data.msg,
                                             })
@@ -223,14 +223,14 @@
                         if (res.data.status == 200) {
                             location.reload()
                             Swal.fire({
-                                    title: "Success",
+                                    title: this.$t("Success"),
                                     text: res.data.msg,
                                     icon: "success",
                                 })
                                 .then((value) => {});
                         } else {
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     text: res.data.msg,
                                 })
@@ -240,13 +240,13 @@
             },
             decline_meeting(meeting) {
                 Swal.fire({
-                        title: "Decline Meeting",
-                        text: "Are you sure want to decline " + meeting.meeting_title + "?",
+                        title: this.$t("Decline Meeting"),
+                        text: this.$t("Are you sure want to decline ") + meeting.meeting_title + "?",
                         icon: "warning",
                         showConfirmButton: true,
                         showCancelButton: true,
-                        cancelButtonText: "Cancel",
-                        confirmButtonText: "OK",
+                        cancelButtonText: this.$t("Cancel"),
+                        confirmButtonText: this.$t("OK"),
                     })
                     .then((result) => {
                         if (result.isConfirmed) {
@@ -268,14 +268,14 @@
                                     if (res.data.status == 200) {
                                         location.reload()
                                         Swal.fire({
-                                                title: "Success",
+                                                title: this.$t("Success"),
                                                 text: res.data.msg,
                                                 icon: "success",
                                             })
                                             .then((value) => {});
                                     } else {
                                         Swal.fire({
-                                                title: "Warning",
+                                                title: this.$t("Warning"),
                                                 icon: "warning",
                                                 text: res.data.msg,
                                             })
@@ -298,7 +298,7 @@
                     <router-link :to="'/meetups'" class="meeting-back-button" aria-label="Back to meeting list">
                         <i class="bx bx-left-arrow-alt"></i>
                     </router-link>
-                    <h1>Appointment Details</h1>
+                    <h1>{{ $t("Appointment Details") }}</h1>
                     <i class="bx bx-info-circle meeting-info-icon" aria-hidden="true"></i>
                 </header>
 
@@ -335,15 +335,14 @@
                             <i class="bx bx-map"></i>
                             <div>
                                 <strong>{{ meeting_detail.location_name || 'Location to be confirmed' }}</strong>
-                                <span v-if="meeting_detail.exhibitor?.[0]?.space_name">
-                                    Booth {{ meeting_detail.exhibitor[0].space_name }}
+                                <span v-if="meeting_detail.exhibitor?.[0]?.space_name">{{ $t("Booth") }} {{ meeting_detail.exhibitor[0].space_name }}
                                 </span>
                             </div>
                         </div>
                     </section>
 
                     <section class="meeting-detail-card">
-                        <h2>Meeting Agenda &amp; Purpose</h2>
+                        <h2>{{ $t("Meeting Agenda & Purpose") }}</h2>
                         <div v-if="meeting_detail.meeting_title" class="meeting-agenda-title">
                             {{ meeting_detail.meeting_title }}
                         </div>
@@ -356,13 +355,11 @@
                             </span>
                         </div>
                         <p v-if="!meeting_detail.notes && !meeting_detail.interest?.length"
-                            class="meeting-detail-description">
-                            No additional agenda or purpose was provided.
-                        </p>
+                            class="meeting-detail-description">{{ $t("No additional agenda or purpose was provided.") }} </p>
                     </section>
 
                     <section class="meeting-detail-card">
-                        <h2>Product / Company</h2>
+                        <h2>{{ $t("Product / Company") }}</h2>
                         <div v-for="(meeting_with, index) in meeting_detail.exhibitor"
                             :key="`${meeting_with.fullname}-${index}`" class="meeting-contact">
                             <span class="meeting-contact-avatar">
@@ -378,19 +375,17 @@
                                 </span>
                             </div>
                         </div>
-                        <p v-if="!meeting_detail.exhibitor?.length" class="meeting-detail-description">
-                            No company or participant details are available.
-                        </p>
+                        <p v-if="!meeting_detail.exhibitor?.length" class="meeting-detail-description">{{ $t("No company or participant details are available.") }} </p>
                     </section>
 
                     <section class="meeting-detail-card meeting-status-card">
-                        <h2>Meeting Status</h2>
+                        <h2>{{ $t("Meeting Status") }}</h2>
                         <div class="meeting-status-row">
-                            <span>Meeting</span>
+                            <span>{{ $t("Meeting") }}</span>
                             <strong>{{ meeting_detail.status }}</strong>
                         </div>
                         <div class="meeting-status-row">
-                            <span>Approval</span>
+                            <span>{{ $t("Approval") }}</span>
                             <strong>{{ meeting_detail.approval_status }}</strong>
                         </div>
                     </section>
@@ -399,16 +394,12 @@
                         v-if="meeting_detail.approval_status == 'Waiting for Approval' && meeting_detail.guest_level == 'A'">
                         <button class="meeting-detail-action approve-action"
                             @click="show_approval_modal(meeting_detail)" data-bs-toggle="modal"
-                            data-bs-target="#approvalmeet_modal">
-                            Approve Appointment
-                        </button>
+                            data-bs-target="#approvalmeet_modal">{{ $t("Approve Appointment") }} </button>
                     </div>
                     <div class="meeting-detail-actions"
                         v-else-if="meeting_detail.guest_level !== 'A' && meeting_detail.status !== 'CANCEL' && meeting_detail.approval_status !== 'Declined' && meeting_detail.approval_status !== 'Approve'">
                         <button class="meeting-detail-action cancel-action"
-                            @click="cancel_meeting_modal(meeting_detail)">
-                            Cancel Appointment
-                        </button>
+                            @click="cancel_meeting_modal(meeting_detail)">{{ $t("Cancel Appointment") }} </button>
                     </div>
                 </div>
             </div>
@@ -422,25 +413,19 @@
                     <div class="modal-content">
                         <div class="modal-header modal-header-custom">
                             <div class="header-filter text-center">
-                                <img src="/src/assets/img/meetup-icon-active.svg" width="22" height="22" alt="Meetup">
-                                Approval Meeting
-                            </div>
+                                <img src="/src/assets/img/meetup-icon-active.svg" width="22" height="22" alt="Meetup">{{ $t("Approval Meeting") }} </div>
                         </div>
                         <div class="modal-body">
                             <p>&nbsp;</p>
-                            <h4 class="text-center">Are you sure want to approve {{meeting_selected.meeting_title}}?
+                            <h4 class="text-center">{{ $t("Are you sure want to approve") }} {{meeting_selected.meeting_title}}?
                             </h4>
                             <p>&nbsp;</p>
                             <div class="modal-btn text-center">
-                                <a class="cancel" @click="decline_meeting(meeting_selected)">Decline</a>
+                                <a class="cancel" @click="decline_meeting(meeting_selected)">{{ $t("Decline") }}</a>
                                 <button class="submit" @click="approval_meeting(meeting_selected)">
                                     <span v-if="LoadingButton">
-                                        <span class="loader loading-quarter"></span>
-                                        Loading...
-                                    </span>
-                                    <span v-else>
-                                        Approve
-                                    </span>
+                                        <span class="loader loading-quarter"></span>{{ $t("Loading...") }} </span>
+                                    <span v-else>{{ $t("Approve") }} </span>
                                 </button>
                             </div>
                         </div>

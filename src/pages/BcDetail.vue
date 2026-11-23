@@ -104,7 +104,7 @@
                             this.event_data = res.data
 
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                 })
@@ -139,7 +139,7 @@
                                 {{event_data.message_subject}}
                             </h4>
                             <div>{{ event_data.message_content }}</div>
-                            <div class="delivered">Delivery : {{ formatDate2(event_data.delivery_datetime) }}</div>
+                            <div class="delivered">{{ $t("Delivery :") }} {{ formatDate2(event_data.delivery_datetime) }}</div>
                         </div>
                     </div>
                 </div>

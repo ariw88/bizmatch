@@ -10,15 +10,46 @@ export default {
             helpData: {},
             isOpen: false,
             isLoading: false,
+            isAtPageBottom: false,
         };
+    },
+    watch: {
+        '$route'() {
+            this.$nextTick(this.updateHelpVisibility);
+            if (['chats', 'chatdetail'].includes(this.$route.name)) this.isOpen = false;
+        },
     },
     mounted() {
         window.addEventListener('bizmatch:open-help', this.showHelp);
+        window.addEventListener('scroll', this.updateHelpVisibility, { passive: true });
+        document.addEventListener('scroll', this.updateHelpVisibility, { passive: true, capture: true });
+        window.addEventListener('resize', this.updateHelpVisibility);
+        this.updateHelpVisibility();
     },
     beforeUnmount() {
         window.removeEventListener('bizmatch:open-help', this.showHelp);
+        window.removeEventListener('scroll', this.updateHelpVisibility);
+        document.removeEventListener('scroll', this.updateHelpVisibility, true);
+        window.removeEventListener('resize', this.updateHelpVisibility);
     },
     methods: {
+        updateHelpVisibility(event) {
+            const target = event?.target;
+            if (target instanceof HTMLElement && target !== document.documentElement && target !== document.body) {
+                const overflowY = window.getComputedStyle(target).overflowY;
+                const isScrollable = ['auto', 'scroll', 'overlay'].includes(overflowY)
+                    && target.scrollHeight > target.clientHeight;
+
+                if (isScrollable) {
+                    this.isAtPageBottom = target.scrollHeight - target.clientHeight - target.scrollTop <= 2;
+                    return;
+                }
+            }
+
+            const pageHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+            const maxScroll = pageHeight - window.innerHeight;
+            this.isAtPageBottom = maxScroll > 0 && maxScroll - window.scrollY <= 2;
+        },
         getCookie(name) {
             const cookie = document.cookie.split('; ').find(item => item.startsWith(`${name}=`));
             return cookie ? decodeURIComponent(cookie.slice(name.length + 1)) : null;
@@ -40,9 +71,9 @@ export default {
                 console.error('Unable to load help categories.', error);
                 this.isOpen = false;
                 await Swal.fire({
-                    title: 'Unable to load help',
+                    title: this.$t("Unable to load help"),
                     icon: 'error',
-                    text: 'Please try again later.',
+                    text: this.$t("Please try again later."),
                 });
             } finally {
                 this.isLoading = false;
@@ -60,7 +91,7 @@ export default {
                 );
                 if (Number(response.data.status) !== 200) {
                     await Swal.fire({
-                        title: 'Warning',
+                        title: this.$t("Warning"),
                         icon: 'warning',
                         html: response.data.msg,
                     });
@@ -68,9 +99,9 @@ export default {
             } catch (error) {
                 console.error('Unable to record help selection.', error);
                 await Swal.fire({
-                    title: 'Unable to contact help',
+                    title: this.$t("Unable to contact help"),
                     icon: 'error',
-                    text: 'Please try again later.',
+                    text: this.$t("Please try again later."),
                 });
             }
         },
@@ -79,20 +110,29 @@ export default {
 </script>
 
 <template>
-    <button type="button" class="floating-help-button" aria-label="Open help" @click="showHelp">
+    <button
+        v-if="!['chats', 'chatdetail'].includes($route.name)"
+        type="button"
+        class="floating-help-button"
+        :class="{ 'is-hidden': isAtPageBottom }"
+        :aria-hidden="isAtPageBottom"
+        :tabindex="isAtPageBottom ? -1 : 0"
+        aria-label="Open help"
+        @click="showHelp"
+    >
         <img src="/src/assets/img/helpwhite.svg" width="45" height="45" alt="Help">
     </button>
 
     <div v-if="isOpen" class="floating-help-overlay" @click.self="isOpen = false">
         <section class="floating-help-dialog" role="dialog" aria-modal="true" aria-labelledby="floating-help-title">
             <header>
-                <h2 id="floating-help-title">Help Category</h2>
+                <h2 id="floating-help-title">{{ $t("Help Category") }}</h2>
                 <button type="button" aria-label="Close help" @click="isOpen = false">
                     <i class="bx bx-x" aria-hidden="true"></i>
                 </button>
             </header>
             <div class="floating-help-categories">
-                <p v-if="isLoading">Loading help categories...</p>
+                <p v-if="isLoading">{{ $t("Loading help categories...") }}</p>
                 <template v-for="help in helpData.list" :key="help.category_id">
                     <a v-if="help.is_enabled === 'Y'"
                         :href="`https://wa.me/${String(helpData.pic_phone || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`${helpData.welcome_message || ''} ${help.help_category}`)}`"
@@ -100,9 +140,7 @@ export default {
                         {{ help.help_category }}
                     </a>
                 </template>
-                <p v-if="!isLoading && (!helpData.list || !helpData.list.some(help => help.is_enabled === 'Y'))">
-                    No help categories are available right now.
-                </p>
+                <p v-if="!isLoading && (!helpData.list || !helpData.list.some(help => help.is_enabled === 'Y'))">{{ $t("No help categories are available right now.") }} </p>
             </div>
         </section>
     </div>
@@ -124,6 +162,11 @@ export default {
     box-shadow: 0 5px 16px rgb(23 39 61 / 28%);
     color: #fff;
     cursor: pointer;
+}
+
+.floating-help-button.is-hidden {
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .floating-help-button > i {

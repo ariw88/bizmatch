@@ -92,7 +92,7 @@
                         this.eventData = response.data;
                         if (response.data.status !== 200) {
                             // Swal.fire({
-                            //     title: 'Warning',
+                            //     title: this.$t("Warning"),
                             //     icon: 'warning',
                             //     html: response.data.msg,
                             // });
@@ -107,9 +107,9 @@
                     .catch(error => {
                         console.error('Unable to load the home dashboard.', error);
                         Swal.fire({
-                            title: 'Unable to load dashboard',
+                            title: this.$t("Unable to load dashboard"),
                             icon: 'error',
-                            text: 'Please check your connection and try again.',
+                            text: this.$t("Please check your connection and try again."),
                         });
                     })
                     .finally(() => {
@@ -194,7 +194,7 @@
                     <img src="/src/assets/img/visitor-avatar2.png" alt="">
                     <span class="visitor-copy">
                         <strong>{{ visitorData?.fullname || 'Welcome to Bizmatch' }}</strong>
-                        <small>Let's grab your business</small>
+                        <small>{{ $t("Let's grab your business") }}</small>
                     </span>
                 </router-link>
                 <button class="header-icon" type="button" aria-label="Open menu" @click="moreMenuOpen = !moreMenuOpen">
@@ -205,18 +205,16 @@
                 </button>
                 <div v-if="moreMenuOpen" class="dashboard-submenu">
                     <router-link to="/others" @click="moreMenuOpen = false">
-                        <i class="bx bx-user"></i> Profile and QR
-                    </router-link>
+                        <i class="bx bx-user"></i> {{ $t("Profile and QR") }} </router-link>
                     <button type="button" @click="openHelp">
-                        <i class="bx bx-help-circle"></i> Help
-                    </button>
+                        <i class="bx bx-help-circle"></i> {{ $t("Help") }} </button>
                 </div>
             </header>
 
             <section class="dashboard-content">
                 <label class="dashboard-search">
                     <i class="bx bx-search"></i>
-                    <input v-model="searchQuery" type="search" placeholder="Search exhibitors">
+                    <input v-model="searchQuery" type="search" :placeholder="$t('Search exhibitors')">
                     <router-link to="/products" aria-label="Explore all products">
                         <i class="bx bx-chevron-right"></i>
                     </router-link>
@@ -226,29 +224,29 @@
                     <img :src="eventData.event_poster" alt="Event poster">
                 </router-link>
                 <router-link v-else class="event-banner event-banner-placeholder" to="/products">
-                    <span>Discover exhibitors<br><strong>at the event</strong></span>
+                    <span>{{ $t("Discover exhibitors") }}<br><strong>{{ $t("at the event") }}</strong></span>
                     <i class="bx bx-right-arrow-alt"></i>
                 </router-link>
 
                 <div class="dashboard-shortcuts">
                     <router-link to="/meetups" class="shortcut-card">
-                        <span class="shortcut-icon schedule-icon"><i class="bx bx-calendar"></i></span>
-                        <span>Schedule</span>
+                        <img class="shortcut-icon" src="/src/assets/img/schedule-icon.svg" alt="Schedule icon">
+                        <span class="shortcut-text">{{ $t("Schedule") }}</span>
                     </router-link>
                     <router-link to="/rundown" class="shortcut-card">
-                        <span class="shortcut-icon rundown-icon"><i class="bx bx-list-check"></i></span>
-                        <span>Rundown</span>
+                        <img class="shortcut-icon" src="/src/assets/img/rundown-icon.svg" alt="Rundown icon">
+                        <span class="shortcut-text">{{ $t("Rundown") }}</span>
                     </router-link>
                     <router-link to="/favorites" class="shortcut-card">
-                        <span class="shortcut-icon favorites-icon"><i class="bx bx-heart"></i></span>
-                        <span>Favorites</span>
+                        <img class="shortcut-icon" src="/src/assets/img/favorite-icon.svg" alt="Favorites icon">
+                        <span class="shortcut-text">{{ $t("Favorites") }}</span>
                     </router-link>
                 </div>
 
                 <section class="dashboard-section">
                     <div class="section-heading">
-                        <h2>Appointment</h2>
-                        <router-link to="/meetups">View all</router-link>
+                        <h2>{{ $t("Appointment") }}</h2>
+                        <router-link to="/meetups">{{ $t("View all") }}</router-link>
                     </div>
                     <div v-if="hasMeetings" class="appointment-slider-wrap">
                         <div
@@ -284,7 +282,12 @@
                                         </span>
                                     </small>
                                 </div>
-                                <span class="appointment-status">
+                                <span class="appointment-status"
+                                    :class="{
+                                        'status-approved': meeting.approval_status === 'Approve',
+                                        'status-pending': meeting.approval_status === 'Waiting for Approval',
+                                        'status-cancelled': ['Canceled', 'Deleted', 'Declined'].includes(meeting.approval_status),
+                                    }">
                                     {{ meeting.approval_status || 'Upcoming' }}
                                 </span>
                             </router-link>
@@ -302,22 +305,21 @@
                         </div>
                     </div>
                     <div v-else-if="meetingLoadError" class="appointment-empty appointment-error">
-                        <span>Couldn't load appointments.</span>
-                        <button type="button" @click="loadMeetings">Try again</button>
+                        <span>{{ $t("Couldn't load appointments.") }}</span>
+                        <button type="button" @click="loadMeetings">{{ $t("Try again") }}</button>
                     </div>
                     <div v-else class="appointment-empty">
                         <img src="/src/assets/img/no-appointment.svg" alt="No appointments">
-                        <span>You don't have<br>an appointment yet</span>
+                        <span>{{ $t("You don't have") }}<br>{{ $t("an appointment yet") }}</span>
                         <router-link to="/products">
-                            <i class="bx bx-plus"></i> Make Appointment
-                        </router-link>
+                            <i class="bx bx-plus"></i> {{ $t("Make Appointment") }} </router-link>
                     </div>
                 </section>
 
                 <section class="dashboard-section">
                     <div class="section-heading">
-                        <h2>Recommended Exhibitor</h2>
-                        <router-link to="/products">View all</router-link>
+                        <h2>{{ $t("Recommended Exhibitor") }}</h2>
+                        <router-link to="/products">{{ $t("View all") }}</router-link>
                     </div>
                     <div v-if="recommendedProducts.length" class="exhibitor-list">
                         <button v-for="product in recommendedProducts" :key="`${product.company_id}-${product.product_id}`"
@@ -327,9 +329,7 @@
                             <small>{{ productSpaces(product) || product.product_name }}</small>
                         </button>
                     </div>
-                    <div v-else class="empty-exhibitors">
-                        Exhibitors will appear here.
-                        <router-link to="/products">Explore products</router-link>
+                    <div v-else class="empty-exhibitors">{{ $t("Exhibitors will appear here.") }} <router-link to="/products">{{ $t("Explore products") }}</router-link>
                     </div>
                 </section>
             </section>
@@ -530,10 +530,11 @@
     }
 
     .shortcut-card {
-        display: flex;
+        /* display: flex; */
         min-height: 58px;
-        flex-direction: column;
+        /* flex-direction: column; */
         justify-content: center;
+        text-align: center;
         gap: 4px;
         padding: 7px 5px;
         border: 1px solid #e6eaf0;
@@ -547,13 +548,19 @@
     }
 
     .shortcut-icon {
-        display: grid;
+        display: inline-block;
         width: 28px;
         height: 28px;
-        flex: 0 0 28px;
-        place-items: center;
+        /* flex: 0 0 28px; */
+        /* place-items: center; */
         border-radius: 10px;
-        font-size: 20px;
+        /* font-size: 20px; */
+    }
+
+    .shortcut-text {
+        display: block;
+        margin-top: 4px;
+        font-size: 10px;
     }
 
     .schedule-icon {
@@ -696,6 +703,21 @@
         background: #1971ed;
         color: #fff;
         font-size: 8px;
+    }
+
+    .appointment-status.status-approved {
+        background: #e8f4e9;
+        color: #39874b;
+    }
+
+    .appointment-status.status-pending {
+        background: #fff1dc;
+        color: #cc8118;
+    }
+
+    .appointment-status.status-cancelled {
+        background: #fde9e9;
+        color: #bc3434;
     }
 
     .appointment-empty {

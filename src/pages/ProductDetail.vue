@@ -177,8 +177,8 @@
                         imageHeight: 80,
                         showConfirmButton: true,
                         showCancelButton: false,
-                        confirmButtonText: "Open",
-                        cancelButtonText: "Close",
+                        confirmButtonText: this.$t("Open"),
+                        cancelButtonText: this.$t("Close"),
                         reverseButtons: false,
                         // timer: 2000
                     }).then((result) => {
@@ -251,7 +251,7 @@
                     if (this.form_productdetail.company_id == 'null') {
 
                         Swal.fire({
-                                title: "Warning",
+                                title: this.$t("Warning"),
                                 icon: "warning",
                                 html: "Company id is not found, please click another brand",
                             })
@@ -316,7 +316,7 @@
                             this.event_data = res.data
 
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                 })
@@ -490,7 +490,7 @@
                                 Modal.getOrCreateInstance(modalElement).hide();
                             }
                             Swal.fire({
-                                    title: "Success",
+                                    title: this.$t("Success"),
                                     icon: "success",
                                     html: res.data.msg,
                                     timer: 2000
@@ -500,7 +500,7 @@
                                 });
                         } else {
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                     timer: 2000
@@ -565,7 +565,7 @@
                             }, 500);
                         } else {
                             Swal.fire({
-                                    title: "Info",
+                                    title: this.$t("Info"),
                                     text: res.data.msg,
                                     icon: "info",
                                 })
@@ -612,7 +612,7 @@
                     class="detail-back" aria-label="Back to company details">
                     <i class="bx bx-left-arrow-alt" aria-hidden="true"></i>
                 </router-link>
-                <h1>Product Details</h1>
+                <h1>{{ $t("Product Details") }}</h1>
                 <button class="detail-info" type="button" aria-label="Product details">
                     <i class="bx bx-info-circle" aria-hidden="true"></i>
                 </button>
@@ -660,19 +660,19 @@
                     <div class="detail-social-links">
                         <a v-if="productdetail_data.instagram" :href="productdetail_data.instagram"
                             target="_blank" rel="noopener noreferrer" @click="click_instagram()">
-                            <img src="/src/assets/img/instagram-icon.svg" alt=""><span>Instagram</span>
+                            <img src="/src/assets/img/instagram-icon.svg" alt=""><span>{{ $t("Instagram") }}</span>
                         </a>
                         <a v-if="productdetail_data.tiktok_url" :href="productdetail_data.tiktok_url"
                             target="_blank" rel="noopener noreferrer" @click="click_tiktok()">
-                            <img src="/src/assets/img/tiktok-logo.svg" alt=""><span>Tik Tok</span>
+                            <img src="/src/assets/img/tiktok-logo.svg" alt=""><span>{{ $t("Tik Tok") }}</span>
                         </a>
                         <a v-if="productdetail_data.youtube_url" :href="productdetail_data.youtube_url"
                             target="_blank" rel="noopener noreferrer">
-                            <i class="bx bxl-youtube" aria-hidden="true"></i><span>YouTube</span>
+                            <i class="bx bxl-youtube" aria-hidden="true"></i><span>{{ $t("YouTube") }}</span>
                         </a>
                         <a v-if="productdetail_data.facebook_url" :href="productdetail_data.facebook_url"
                             target="_blank" rel="noopener noreferrer" @click="click_facebook()">
-                            <img src="/src/assets/img/facebook-icon.svg" alt=""><span>Facebook</span>
+                            <img src="/src/assets/img/facebook-icon.svg" alt=""><span>{{ $t("Facebook") }}</span>
                         </a>
                         <a v-if="productdetail_data.twitter_url" :href="productdetail_data.twitter_url"
                             target="_blank" rel="noopener noreferrer" @click="click_twitter()">
@@ -682,27 +682,27 @@
                 </section>
 
                 <section class="detail-info-card" v-if="productdetail_data.product_description">
-                    <h3>Description</h3>
+                    <h3>{{ $t("Description") }}</h3>
                     <div class="detail-description" v-html="productdetail_data.product_description"></div>
                 </section>
 
                 <section class="detail-info-card" v-if="hasSpecifications">
-                    <h3>Specifications</h3>
+                    <h3>{{ $t("Specifications") }}</h3>
                     <dl class="detail-spec-list">
                         <div v-if="event_data.investment_fee_toggle === 'Y' && productdetail_data.investment_fee > 0">
-                            <dt>Investment Fee</dt>
-                            <dd>Rp. {{ formatNumber(productdetail_data.investment_fee) }}</dd>
+                            <dt>{{ $t("Investment Fee") }}</dt>
+                            <dd>{{ $t("Rp.") }} {{ formatNumber(productdetail_data.investment_fee) }}</dd>
                         </div>
                         <div v-if="productdetail_data.brand_established">
-                            <dt>Brand Established</dt>
+                            <dt>{{ $t("Brand Established") }}</dt>
                             <dd>{{ productdetail_data.brand_established }}</dd>
                         </div>
                         <div v-if="productdetail_data.branch_total">
-                            <dt>Branch Total</dt>
+                            <dt>{{ $t("Branch Total") }}</dt>
                             <dd>{{ productdetail_data.branch_total }}</dd>
                         </div>
                         <div v-if="productdetail_data.company_bizconcept?.length">
-                            <dt>Looking For</dt>
+                            <dt>{{ $t("Looking For") }}</dt>
                             <dd>
                                 <span v-for="(concept, index) in productdetail_data.company_bizconcept"
                                     :key="concept.bizconcept_name">
@@ -718,22 +718,22 @@
                     <div class="detail-resource-links">
                         <a v-if="productdetail_data.product_url" :href="productdetail_data.product_url"
                             target="_blank" rel="noopener noreferrer" @click="click_producturl()">
-                            <span>Website</span><i class="bx bx-link-external" aria-hidden="true"></i>
+                            <span>{{ $t("Website") }}</span><i class="bx bx-link-external" aria-hidden="true"></i>
                         </a>
                         <a v-if="productdetail_data.company_profile_url" :href="productdetail_data.company_profile_url"
                             target="_blank" rel="noopener noreferrer">
-                            <span>Company Profile</span><i class="bx bx-link-external" aria-hidden="true"></i>
+                            <span>{{ $t("Company Profile") }}</span><i class="bx bx-link-external" aria-hidden="true"></i>
                         </a>
                         <a v-if="productdetail_data.brochure" :href="productdetail_data.brochure"
                             target="_blank" rel="noopener noreferrer" @click="click_brochure()">
-                            <span>Download E-Brochure</span><i class="bx bx-download" aria-hidden="true"></i>
+                            <span>{{ $t("Download E-Brochure") }}</span><i class="bx bx-download" aria-hidden="true"></i>
                         </a>
                         <a v-if="productdetail_data.promo_url" :href="productdetail_data.promo_url"
                             target="_blank" rel="noopener noreferrer" @click="click_promo()">
-                            <span>Product Promotion</span><i class="bx bx-download" aria-hidden="true"></i>
+                            <span>{{ $t("Product Promotion") }}</span><i class="bx bx-download" aria-hidden="true"></i>
                         </a>
                         <router-link :to="'/queuenumber/' + form_click.company_id + '-' + form_click.product_id">
-                            <span>Queueing</span><i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                            <span>{{ $t("Queueing") }}</span><i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
                         </router-link>
                     </div>
                 </section>
@@ -743,12 +743,10 @@
                 v-if="event_data.chat_toggle == 'Y' || event_data.meetup_toggle == 'Y'">
                 <button v-if="event_data.chat_toggle == 'Y'" type="button" class="detail-chat-action"
                     data-bs-toggle="modal" data-bs-target="#add_chat_modal">
-                    <i class="bx bx-message-rounded-dots" aria-hidden="true"></i> Chat
-                </button>
+                    <i class="bx bx-message-rounded-dots" aria-hidden="true"></i> {{ $t("Chat") }} </button>
                 <button v-if="event_data.meetup_toggle == 'Y'" type="button" class="detail-meeting-action"
                     data-bs-toggle="modal" data-bs-target="#meeting_setup_modal" @click="get_js_meeting()">
-                    <i class="bx bx-calendar" aria-hidden="true"></i> Make Appointment
-                </button>
+                    <i class="bx bx-calendar" aria-hidden="true"></i> {{ $t("Make Appointment") }} </button>
             </footer>
         </div>
 
@@ -760,22 +758,22 @@
                             aria-label="Close appointment" @click="reset_requestmeeting()">
                             <i class="bx bx-left-arrow-alt"></i>
                         </button>
-                        <h2>Make your Appointment</h2>
+                        <h2>{{ $t("Make your Appointment") }}</h2>
                         <i class="bx bx-info-circle detail-modal-info" aria-hidden="true"></i>
                     </header>
                     <div class="detail-modal-body">
                         <Form class="detail-modal-form" @submit="onSubmitMeeting" v-slot="{ errors }">
                             <div class="detail-modal-intro">
-                                <h3>Add your Appointment</h3>
-                                <p>with {{ productdetail_data.company_name }}</p>
+                                <h3>{{ $t("Add your Appointment") }}</h3>
+                                <p>{{ $t("with") }} {{ productdetail_data.company_name }}</p>
                             </div>
                             <div class="detail-modal-field">
-                                <label for="date_slot">Agenda</label>
+                                <label for="date_slot">{{ $t("Agenda") }}</label>
                                 <div class="detail-select-wrap">
                                     <Field as="select" id="date_slot" name="date_slot"
                                         :rules="isRequired" v-model="form_meeting.agenda_id"
                                         @change="get_timeslot()" :class="{ errorfield: errors.date_slot }">
-                                        <option value="" disabled>Choose Agenda</option>
+                                        <option value="" disabled>{{ $t("Choose Agenda") }}</option>
                                         <option v-for="agenda in agenda_data" :key="agenda.id" :value="agenda.id">
                                             {{ agenda.agenda_name }} - {{ agenda.agenda_date }}
                                         </option>
@@ -785,11 +783,11 @@
                                 <ErrorMessage class="notif-verror" name="date_slot" />
                             </div>
                             <div class="detail-modal-field">
-                                <label for="location">Meeting Location</label>
+                                <label for="location">{{ $t("Meeting Location") }}</label>
                                 <div class="detail-select-wrap">
                                     <Field as="select" id="location" name="location" :rules="isRequired"
                                         v-model="form_meeting.location_id" :class="{ errorfield: errors.location }">
-                                        <option value="" disabled>Choose Location</option>
+                                        <option value="" disabled>{{ $t("Choose Location") }}</option>
                                         <option v-for="location in meetinglocation_data" :key="location.location_id"
                                             :value="location.location_id">
                                             {{ location.location_name }}
@@ -800,11 +798,11 @@
                                 <ErrorMessage class="notif-verror" name="location" />
                             </div>
                             <div class="detail-modal-field">
-                                <label for="time_slot">Choose Time</label>
+                                <label for="time_slot">{{ $t("Choose Time") }}</label>
                                 <div class="detail-select-wrap">
                                     <Field as="select" id="time_slot" name="time_slot" :rules="isRequired"
                                         v-model="form_meeting.time_slot" :class="{ errorfield: errors.time_slot }">
-                                        <option value="" disabled>Choose Schedule</option>
+                                        <option value="" disabled>{{ $t("Choose Schedule") }}</option>
                                         <option v-for="timeslot in activeTimeslots" :key="timeslot.time_slot"
                                             :value="timeslot.time_slot" :disabled="timeslot.booked === 'Y'">
                                             {{ timeslot.time_slot }}{{ timeslot.booked === 'Y' ? ' (Booked)' : '' }}
@@ -815,12 +813,12 @@
                                 <ErrorMessage class="notif-verror" name="time_slot" />
                             </div>
                             <div class="detail-modal-field">
-                                <label for="meeting_notes">Notes</label>
+                                <label for="meeting_notes">{{ $t("Notes") }}</label>
                                 <textarea id="meeting_notes" v-model="form_meeting.notes" rows="3"
-                                    placeholder="Type your notes"></textarea>
+                                    :placeholder="$t('Type your notes')"></textarea>
                             </div>
                             <div class="detail-modal-interests">
-                                <label class="detail-interest-heading">Choose one or more you interested</label>
+                                <label class="detail-interest-heading">{{ $t("Choose one or more you interested") }}</label>
                                 <div v-for="interest in activeInterests" :key="interest.interest_id"
                                     class="detail-interest-option">
                                     <input :id="'interest-' + interest.interest_id" type="checkbox"
@@ -831,13 +829,11 @@
                                         {{ interest.interest_options }}
                                     </label>
                                 </div>
-                                <p v-if="selectedInterests.length < 1" class="notif-verror">
-                                    Select at least one interest.
-                                </p>
+                                <p v-if="selectedInterests.length < 1" class="notif-verror">{{ $t("Select at least one interest.") }} </p>
                             </div>
                             <div class="detail-modal-actions">
                                 <button type="button" class="detail-modal-cancel" data-bs-dismiss="modal"
-                                    @click="reset_requestmeeting()">Cancel</button>
+                                    @click="reset_requestmeeting()">{{ $t("Cancel") }}</button>
                                 <button type="submit" class="detail-modal-submit"
                                     :disabled="selectedInterests.length < 1 || isLoadingAnimation">
                                     {{ isLoadingAnimation ? 'Loading...' : 'Make Appointment' }}
@@ -857,25 +853,25 @@
                             aria-label="Close message" @click="clear_chat()">
                             <i class="bx bx-left-arrow-alt"></i>
                         </button>
-                        <h2>Send Message</h2>
+                        <h2>{{ $t("Send Message") }}</h2>
                         <i class="bx bx-info-circle detail-modal-info" aria-hidden="true"></i>
                     </header>
                     <div class="detail-modal-body">
                         <Form class="detail-modal-form detail-chat-form" @submit="add_chat" v-slot="{ errors }">
                             <div class="detail-modal-intro">
-                                <h3>Message Company</h3>
-                                <p>to {{ productdetail_data.company_name }}</p>
+                                <h3>{{ $t("Message Company") }}</h3>
+                                <p>{{ $t("to") }} {{ productdetail_data.company_name }}</p>
                             </div>
                             <div class="detail-modal-field">
-                                <label for="message">Your Message</label>
+                                <label for="message">{{ $t("Your Message") }}</label>
                                 <Field as="textarea" id="message" name="message" rows="3"
-                                    v-model="form_chat.message" placeholder="Type your message here"
+                                    v-model="form_chat.message" :placeholder="$t('Type your message here')"
                                     :rules="isRequired" :class="{ errorfield: errors.message }" />
                                 <ErrorMessage class="notif-verror" name="message" />
                             </div>
                             <div class="detail-modal-actions">
                                 <button type="button" class="detail-modal-cancel" data-bs-dismiss="modal"
-                                    @click="clear_chat()">Cancel</button>
+                                    @click="clear_chat()">{{ $t("Cancel") }}</button>
                                 <button type="submit" class="detail-modal-submit" :disabled="isLoadingAnimation">
                                     {{ isLoadingAnimation ? 'Loading...' : 'Send' }}
                                 </button>

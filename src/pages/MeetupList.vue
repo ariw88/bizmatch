@@ -16,20 +16,14 @@
                         <!-- <a :href="'<?php echo $url?>/bizmatch/products'" class="closefilter" v-else>
                             <i class="bx bx-left-arrow-alt"></i>
                         </a> -->
-                        <img src="/src/assets/img/meetup-icon-active.svg" width="22" height="22" alt="Meetup">
-                        Meet Up
-                    </div>
+                        <img src="/src/assets/img/meetup-icon-active.svg" width="22" height="22" alt="Meetup">{{ $t("Meet Up") }} </div>
                     <div class="notif-hosted"
                         v-if="visitor_data.hosted_guest_toggle == 'Y' && !event_data.eligible_hosted_guest">
                         <div class="row">
                             <div class="col-md-2 col-sm-2 col-2">
                                 <i class='bx bx-info-circle'></i>
                             </div>
-                            <div class="col-md-10 col-sm-10 col-10 padding-l-0">
-                                Achieve {{ visitor_data.min_meeting_qty }} meeting with
-                                exhibitor and you are eligible to request hosted Buyer.
-                                <a class="seemore" data-bs-toggle="modal" data-bs-target="#infohosted_modal">See more
-                                    details</a>
+                            <div class="col-md-10 col-sm-10 col-10 padding-l-0">{{ $t("Achieve") }} {{ visitor_data.min_meeting_qty }} {{ $t("meeting with exhibitor and you are eligible to request hosted Buyer.") }} <a class="seemore" data-bs-toggle="modal" data-bs-target="#infohosted_modal">{{ $t("See more details") }}</a>
                             </div>
                         </div>
                     </div>
@@ -39,13 +33,7 @@
                             <div class="col-md-2 col-sm-2 col-2">
                                 <i class='bx bx-info-circle'></i>
                             </div>
-                            <div class="col-md-10 col-sm-10 col-10 padding-l-0">
-                                Congratulations! You completed achievement for
-                                {{ visitor_data.min_meeting_qty }} meeting approved status with exhibitor and you are
-                                eligible
-                                to request hosted Buyer.
-                                <a class="seemore" data-bs-toggle="modal" data-bs-target="#infohosted_modal">See more
-                                    details</a>
+                            <div class="col-md-10 col-sm-10 col-10 padding-l-0">{{ $t("Congratulations! You completed achievement for") }} {{ visitor_data.min_meeting_qty }} {{ $t("meeting approved status with exhibitor and you are eligible to request hosted Buyer.") }} <a class="seemore" data-bs-toggle="modal" data-bs-target="#infohosted_modal">{{ $t("See more details") }}</a>
                             </div>
                         </div>
                     </div>
@@ -58,25 +46,19 @@
                                 <div class="product-style text-left">
                                     <div class="row">
                                         <div class="col-md-6 col-sm-6 col-6">
-                                            <h4 class="pt-10"><b>Meet Up List</b></h4>
+                                            <h4 class="pt-10"><b>{{ $t("Meet Up List") }}</b></h4>
                                         </div>
                                         <div class="col-md-6 col-sm-6 col-6 text-right"
                                             v-if="visitor_data.hosted_guest_toggle == 'Y'">
                                             <button class="btn btn-success radius11"
                                                 v-if="event_data.eligible_hosted_guest && event_data.hosted_approval_status == 'Waiting for Approval' || event_data.eligible_hosted_guest && event_data.hosted_approval_status == null"
                                                 @click="getrequesthosted()" data-bs-toggle="modal"
-                                                data-bs-target="#requesthosted_modal">
-                                                Request Hosted
-                                            </button>
+                                                data-bs-target="#requesthosted_modal">{{ $t("Request Hosted") }} </button>
                                             <button class="navy-btn"
                                                 v-if="event_data.eligible_hosted_guest && event_data.hosted_approval_status == 'Approve' || event_data.hosted_approval_status == 'Declined'"
                                                 @click="getrequesthosted()" data-bs-toggle="modal"
-                                                data-bs-target="#requesthosted_modal">
-                                                View Request
-                                            </button>
-                                            <button class="btn disable-btn" v-if="!event_data.eligible_hosted_guest">
-                                                Request Hosted
-                                            </button>
+                                                data-bs-target="#requesthosted_modal">{{ $t("View Request") }} </button>
+                                            <button class="btn disable-btn" v-if="!event_data.eligible_hosted_guest">{{ $t("Request Hosted") }} </button>
                                         </div>
                                     </div>
                                 </div>
@@ -120,31 +102,26 @@
                                             <p v-if="meeting.meeting_title" class="meeting-card-agenda">
                                                 {{ meeting.meeting_title }}
                                             </p>
-                                            <p v-else-if="meeting.exhibitor?.[0]?.space_name" class="meeting-card-agenda">
-                                                Booth {{ meeting.exhibitor[0].space_name }}
+                                            <p v-else-if="meeting.exhibitor?.[0]?.space_name" class="meeting-card-agenda">{{ $t("Booth") }} {{ meeting.exhibitor[0].space_name }}
                                             </p>
                                         </div>
                                         <div class="meeting-card-actions"
                                             v-if="meeting.approval_status == 'Waiting for Approval' && meeting.guest_level == 'A'">
                                             <button class="meeting-action-button"
                                                 @click="show_approval_modal(meeting)" data-bs-toggle="modal"
-                                                data-bs-target="#approvalmeet_modal">
-                                                Approve
-                                            </button>
+                                                data-bs-target="#approvalmeet_modal">{{ $t("Approve") }} </button>
                                         </div>
                                         <div class="meeting-card-actions"
                                             v-else-if="meeting.guest_level !== 'A' && meeting.status !== 'CANCEL' && meeting.approval_status !== 'Declined' && meeting.approval_status !== 'Approve'">
                                             <button class="meeting-action-button cancel-action"
-                                                @click="cancel_meeting_modal(meeting)">
-                                                Cancel
-                                            </button>
+                                                @click="cancel_meeting_modal(meeting)">{{ $t("Cancel") }} </button>
                                         </div>
                                     </article>
                                 </div>
                                 <div v-else class="meeting-empty-state">
                                     <img src="/src/assets/img/nomeet.svg" alt="">
-                                    <h3>No Activity Yet</h3>
-                                    <p>Appointment activity will appear here<br>once you add an appointment.</p>
+                                    <h3>{{ $t("No Activity Yet") }}</h3>
+                                    <p>{{ $t("Appointment activity will appear here") }}<br>{{ $t("once you add an appointment.") }}</p>
                                 </div>
                             </div>
                         </div>
@@ -161,25 +138,19 @@
                     <div class="modal-content">
                         <div class="modal-header modal-header-custom">
                             <div class="header-filter text-center">
-                                <img src="/src/assets/img/meetup-icon-active.svg" width="22" height="22" alt="Meetup">
-                                Approval Meeting
-                            </div>
+                                <img src="/src/assets/img/meetup-icon-active.svg" width="22" height="22" alt="Meetup">{{ $t("Approval Meeting") }} </div>
                         </div>
                         <div class="modal-body">
                             <p>&nbsp;</p>
-                            <h4 class="text-center">Are you sure want to approve {{meeting_selected.meeting_title}}?
+                            <h4 class="text-center">{{ $t("Are you sure want to approve") }} {{meeting_selected.meeting_title}}?
                             </h4>
                             <p>&nbsp;</p>
                             <div class="modal-btn text-center">
-                                <a class="cancel" @click="decline_meeting(meeting_selected)">Decline</a>
+                                <a class="cancel" @click="decline_meeting(meeting_selected)">{{ $t("Decline") }}</a>
                                 <button class="submit" @click="approval_meeting(meeting_selected)">
                                     <span v-if="LoadingButton">
-                                        <span class="loader loading-quarter"></span>
-                                        Loading...
-                                    </span>
-                                    <span v-else>
-                                        Approve
-                                    </span>
+                                        <span class="loader loading-quarter"></span>{{ $t("Loading...") }} </span>
+                                    <span v-else>{{ $t("Approve") }} </span>
                                 </button>
                             </div>
                         </div>
@@ -193,22 +164,18 @@
                 <div class="modal-dialog margin-12rem">
                     <div class="modal-content">
                         <div class="modal-body">
-                            <h4 class="text-center titleblue">Request Hosted</h4>
-                            <p class="text-center deschosted" v-if="!hostedguest_data.url_file">To proceed with your
-                                request, please attach the {{visitor_data.var1_name}} required file. Once uploaded, you can submit your request.</p>
-                            <p class="text-center deschosted" v-else>Your file has been attached, you can see the
-                                request status at the bottom of the page.</p>
+                            <h4 class="text-center titleblue">{{ $t("Request Hosted") }}</h4>
+                            <p class="text-center deschosted" v-if="!hostedguest_data.url_file">{{ $t("To proceed with your request, please attach the") }} {{visitor_data.var1_name}} {{ $t("required file. Once uploaded, you can submit your request.") }}</p>
+                            <p class="text-center deschosted" v-else>{{ $t("Your file has been attached, you can see the request status at the bottom of the page.") }}</p>
                             <div class="fileupload text-center" v-if="!hostedguest_data.url_file">
                                 <img src="/src/assets/img/bizmatch/noimage.svg" width="44" height="37" alt="no image">
-                                <p>File max 1000 Kb (1mb)</p>
-                                <button class="navy-btn" @click="preview_upload()">
-                                    Choose File
-                                </button>
+                                <p>{{ $t("File max 1000 Kb (1mb)") }}</p>
+                                <button class="navy-btn" @click="preview_upload()">{{ $t("Choose File") }} </button>
                                 <input id="upload_file" class="upload-img img" type="file"
                                     accept="image/JPEG, image/jpg" name="upload_file" @change="upload_file()" />
                             </div>
                             <div class="uploaded" v-if="hostedguest_data.url_file">
-                                <h4 class="titleblue">Uploaded Files</h4>
+                                <h4 class="titleblue">{{ $t("Uploaded Files") }}</h4>
                                 <div class="row">
                                     <div class="col-md-3 col-sm-3 col-2">
                                         <img src="/src/assets/img/bizmatch/noimage.svg" width="44" height="37"
@@ -216,44 +183,33 @@
                                     </div>
                                     <div class="col-md-5 col-sm-5 col-6">
                                         <p class="filename">{{ getfilename(hostedguest_data.url_file) }}</p>
-                                        <p class="completed">Completed</p>
+                                        <p class="completed">{{ $t("Completed") }}</p>
                                     </div>
                                     <div class="col-md-4 col-sm-4 col-4" data-fancybox>
-                                        <a class="viewbtn" :href="hostedguest_data.url_file" data-fancybox>View File</a>
+                                        <a class="viewbtn" :href="hostedguest_data.url_file" data-fancybox>{{ $t("View File") }}</a>
                                     </div>
                                 </div>
 
                                 <button class="greybtn margin-50" @click="remove_file()"
-                                    v-if="hostedguest_data.approval_status !== 'Approve' && hostedguest_data.approval_status !== 'Declined'">
-                                    Choose another file
-                                </button>
+                                    v-if="hostedguest_data.approval_status !== 'Approve' && hostedguest_data.approval_status !== 'Declined'">{{ $t("Choose another file") }} </button>
 
                                 <div class="margin-50"
                                     v-if="hostedguest_data.approval_status == 'Approve' || hostedguest_data.approval_status == 'Declined'">
                                 </div>
 
-                                <p class="statusreq" v-if="hostedguest_data.approval_status">
-                                    Request status :
-                                    <span :class="statusClass"><b>{{ hostedguest_data.approval_status }}</b></span>
+                                <p class="statusreq" v-if="hostedguest_data.approval_status">{{ $t("Request status :") }} <span :class="statusClass"><b>{{ hostedguest_data.approval_status }}</b></span>
                                 </p>
                             </div>
-                            <p class="text-center deschosted font-10" v-if="!hostedguest_data.url_file">Request bottom
-                                enable after you attach the file</p>
+                            <p class="text-center deschosted font-10" v-if="!hostedguest_data.url_file">{{ $t("Request bottom enable after you attach the file") }}</p>
 
                             <div class="modal-btn text-center">
-                                <a class="cancelbtn" data-bs-dismiss="modal" aria-label="Close">Close</a>
-                                <button class="greybtn" v-if="!hostedguest_data.url_file">
-                                    Send Request
-                                </button>
+                                <a class="cancelbtn" data-bs-dismiss="modal" aria-label="Close">{{ $t("Close") }}</a>
+                                <button class="greybtn" v-if="!hostedguest_data.url_file">{{ $t("Send Request") }} </button>
                                 <button class="navy-btn" @click="send_request()"
                                     v-if="hostedguest_data.url_file && !hostedguest_data.approval_status">
                                     <span v-if="LoadingButton">
-                                        <span class="loader loading-quarter"></span>
-                                        Loading...
-                                    </span>
-                                    <span v-else>
-                                        Send Request
-                                    </span>
+                                        <span class="loader loading-quarter"></span>{{ $t("Loading...") }} </span>
+                                    <span v-else>{{ $t("Send Request") }} </span>
                                 </button>
                             </div>
                         </div>
@@ -267,11 +223,11 @@
                 <div class="modal-dialog margin-12rem">
                     <div class="modal-content">
                         <div class="modal-body">
-                            <h4 class="text-center titleblue">Details Info</h4>
+                            <h4 class="text-center titleblue">{{ $t("Details Info") }}</h4>
                             <p class="text-center deschosted" v-html="event_data.hosted_guest_brief"></p>
 
                             <div class="modal-btn text-center">
-                                <a class="cancelbtn" data-bs-dismiss="modal" aria-label="Close">Close</a>
+                                <a class="cancelbtn" data-bs-dismiss="modal" aria-label="Close">{{ $t("Close") }}</a>
                             </div>
                         </div>
                     </div>
@@ -407,7 +363,7 @@
                             this.event_data = res.data
 
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     html: res.data.msg,
                                 })
@@ -447,13 +403,13 @@
             },
             cancel_meeting_modal(meeting) {
                 Swal.fire({
-                        title: "Cancel Meeting",
-                        text: "Are you sure want to cancel " + meeting.meeting_title + "?",
+                        title: this.$t("Cancel Meeting"),
+                        text: this.$t("Are you sure want to cancel ") + meeting.meeting_title + "?",
                         icon: "warning",
                         showConfirmButton: true,
                         showCancelButton: true,
-                        cancelButtonText: "Cancel",
-                        confirmButtonText: "OK",
+                        cancelButtonText: this.$t("Cancel"),
+                        confirmButtonText: this.$t("OK"),
                     })
                     .then((result) => {
                         if (result.isConfirmed) {
@@ -475,14 +431,14 @@
                                     if (res.data.status == 200) {
                                         this.getMeetinglist()
                                         Swal.fire({
-                                                title: "Success",
+                                                title: this.$t("Success"),
                                                 text: res.data.msg,
                                                 icon: "success",
                                             })
                                             .then((value) => {});
                                     } else {
                                         Swal.fire({
-                                                title: "Warning",
+                                                title: this.$t("Warning"),
                                                 icon: "warning",
                                                 text: res.data.msg,
                                             })
@@ -514,14 +470,14 @@
                             location.reload()
                             this.getMeetinglist()
                             Swal.fire({
-                                    title: "Success",
+                                    title: this.$t("Success"),
                                     text: res.data.msg,
                                     icon: "success",
                                 })
                                 .then((value) => {});
                         } else {
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     text: res.data.msg,
                                 })
@@ -531,13 +487,13 @@
             },
             decline_meeting(meeting) {
                 Swal.fire({
-                        title: "Decline Meeting",
-                        text: "Are you sure want to decline " + meeting.meeting_title + "?",
+                        title: this.$t("Decline Meeting"),
+                        text: this.$t("Are you sure want to decline ") + meeting.meeting_title + "?",
                         icon: "warning",
                         showConfirmButton: true,
                         showCancelButton: true,
-                        cancelButtonText: "Cancel",
-                        confirmButtonText: "OK",
+                        cancelButtonText: this.$t("Cancel"),
+                        confirmButtonText: this.$t("OK"),
                     })
                     .then((result) => {
                         if (result.isConfirmed) {
@@ -560,14 +516,14 @@
                                         location.reload()
                                         this.getMeetinglist()
                                         Swal.fire({
-                                                title: "Success",
+                                                title: this.$t("Success"),
                                                 text: res.data.msg,
                                                 icon: "success",
                                             })
                                             .then((value) => {});
                                     } else {
                                         Swal.fire({
-                                                title: "Warning",
+                                                title: this.$t("Warning"),
                                                 icon: "warning",
                                                 text: res.data.msg,
                                             })
@@ -598,7 +554,7 @@
                             this.hostedguest_data = res.data
                         } else {
                             Swal.fire({
-                                    title: "Warning",
+                                    title: this.$t("Warning"),
                                     icon: "warning",
                                     text: res.data.msg,
                                 })
@@ -653,7 +609,7 @@
                     //     var fname = file_upload.files[0].name;
                     //     var fsize = file_upload.files[0].size;
                     //     Swal.fire({
-                    //             title: "Warning",
+                    //             title: this.$t("Warning"),
                     //             html: "Make sure file sizes, maximum allowed @ file is 1MB!",
                     //             icon: "warning",
                     //         })
@@ -674,14 +630,14 @@
                             if (res.data.status == 200) {
                                 this.getrequesthosted();
                                 Swal.fire({
-                                        title: "Success",
+                                        title: this.$t("Success"),
                                         html: res.data.msg,
                                         icon: "success",
                                     })
                                     .then((value) => {});
                             } else {
                                 Swal.fire({
-                                        title: "Warning",
+                                        title: this.$t("Warning"),
                                         html: res.data.msg,
                                         icon: "warning",
                                     })
@@ -721,14 +677,14 @@
                     if (res.data.status == 200) {
                         this.getrequesthosted();
                         Swal.fire({
-                                title: "Success",
+                                title: this.$t("Success"),
                                 html: res.data.msg,
                                 icon: "success",
                             })
                             .then((value) => {});
                     } else {
                         Swal.fire({
-                                title: "Warning",
+                                title: this.$t("Warning"),
                                 html: res.data.msg,
                                 icon: "warning",
                             })
@@ -916,8 +872,13 @@
 
     .meetup-page {
         min-height: 100vh;
-        background: #f0f2f6;
+        background: #fff;
         color: #23344e;
+    }
+
+    .meetup-page .content-limit,
+    .meetup-page .content-limit .wrap-content {
+        background: #fff;
     }
 
     .meetup-page .poster-undangan {
@@ -957,10 +918,6 @@
         margin: 12px 14px 0;
         border-radius: 12px;
         font-size: 12px;
-    }
-
-    .meetup-page .content-limit {
-        background: #f0f2f6;
     }
 
     .meetup-page .welcome-wrap2 {
