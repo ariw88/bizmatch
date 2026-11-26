@@ -16,34 +16,35 @@ const app = firebase.initializeApp(firebaseConfig);
 
 const messaging = firebase.messaging();
 
-var globalurl = "https://bizmatch.undangin.com"
-
-// supaya bisa diakses di click event
-let lastUrl = null;
-
 // tangani pesan background
 messaging.onBackgroundMessage(function (payload) {
   console.log("Received background message ", payload);
 
-  const notificationTitle = payload.notification.title;
+  const notification = payload.notification || payload.data;
+  if (!notification || !notification.title) {
+    console.error("FCM background payload does not contain a notification title.", payload);
+    return;
+  }
+
+  const target = notification.click_action || notification.link || (payload.data && payload.data.link);
   const notificationOptions = {
-    body: payload.notification.body,
-    icon: payload.notification.icon,
+    body: notification.body,
+    icon: notification.icon,
+    image: notification.image,
+    data: {
+      url: target ? new URL(target, self.location.origin).href : self.location.origin,
+    },
   };
 
-  // simpan link untuk digunakan saat diklik
-  lastUrl = globalurl + payload.data.link;
-
-  self.registration.showNotification(notificationTitle, notificationOptions);
+  return self.registration.showNotification(notification.title, notificationOptions);
 });
 
 // pasang listener di luar!
 self.addEventListener('notificationclick', function (event) {
   event.notification.close();
-  console.log('Notification click:', lastUrl);
+  const target = event.notification.data && event.notification.data.url;
 
-  const urlToOpen = lastUrl || '/';
   event.waitUntil(
-    self.clients.openWindow(urlToOpen)
+    self.clients.openWindow(target || self.location.origin)
   );
 });

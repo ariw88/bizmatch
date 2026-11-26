@@ -268,7 +268,7 @@
         data() {
             return {                
                 apiUrl: localStorage.getItem('apiPointing'),
-                visitor_data: JSON.parse(localStorage.getItem("visitor_data")),
+                visitor_data: JSON.parse(localStorage.getItem("visitor_data") || 'null') || {},
                 form_getmeeting: {
                     guests_token: '',
                     apps_type: 'web',

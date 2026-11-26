@@ -233,13 +233,21 @@
                         <img class="shortcut-icon" src="/src/assets/img/schedule-icon.svg" alt="Schedule icon">
                         <span class="shortcut-text">{{ $t("Schedule") }}</span>
                     </router-link>
+                    <router-link to="/favorites" class="shortcut-card">
+                        <img class="shortcut-icon" src="/src/assets/img/favorite-icon.svg" alt="Favorites icon">
+                        <span class="shortcut-text">{{ $t("Favorites") }}</span>
+                    </router-link>
                     <router-link to="/rundown" class="shortcut-card">
                         <img class="shortcut-icon" src="/src/assets/img/rundown-icon.svg" alt="Rundown icon">
                         <span class="shortcut-text">{{ $t("Rundown") }}</span>
                     </router-link>
-                    <router-link to="/favorites" class="shortcut-card">
-                        <img class="shortcut-icon" src="/src/assets/img/favorite-icon.svg" alt="Favorites icon">
-                        <span class="shortcut-text">{{ $t("Favorites") }}</span>
+                    <router-link to="/ask-ai" class="shortcut-card">
+                        <img class="shortcut-icon" src="/src/assets/img/ai-icon.svg" alt="ai ask">
+                        <span class="shortcut-text">{{ $t("Ask AI") }}</span>
+                    </router-link>
+                    <router-link to="/facility" class="shortcut-card">
+                        <img class="shortcut-icon" src="/src/assets/img/facility-icon.svg" alt="facility icon">
+                        <span class="shortcut-text">{{ $t("Facility") }}</span>
                     </router-link>
                 </div>
 
@@ -329,7 +337,8 @@
                             <small>{{ productSpaces(product) || product.product_name }}</small>
                         </button>
                     </div>
-                    <div v-else class="empty-exhibitors">{{ $t("Exhibitors will appear here.") }} <router-link to="/products">{{ $t("Explore products") }}</router-link>
+                    <div v-else class="empty-exhibitors">
+{{ $t("Exhibitors will appear here.") }} <router-link to="/products">{{ $t("Explore products") }}</router-link>
                     </div>
                 </section>
             </section>
@@ -525,18 +534,19 @@
 
     .dashboard-shortcuts {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 7px;
     }
 
     .shortcut-card {
-        /* display: flex; */
-        min-height: 58px;
-        /* flex-direction: column; */
+        display: flex;
+        min-height: 90px;
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
         text-align: center;
         gap: 4px;
-        padding: 7px 5px;
+        padding: 8px 3px;
         border: 1px solid #e6eaf0;
         border-radius: 12px;
         background: #fff;
@@ -549,12 +559,29 @@
 
     .shortcut-icon {
         display: inline-block;
-        width: 28px;
-        height: 28px;
-        /* flex: 0 0 28px; */
-        /* place-items: center; */
+        width: 34px;
+        height: 34px;
         border-radius: 10px;
-        /* font-size: 20px; */
+    }
+
+    .shortcut-symbol {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        place-items: center;
+        border-radius: 10px;
+        font-size: 26px;
+    }
+
+    .shortcut-ai {
+        background: #e8f4ff;
+        color: #278ac3;
+    }
+
+    .shortcut-facility {
+        background: #fff3df;
+        color: #e7a738;
     }
 
     .shortcut-text {

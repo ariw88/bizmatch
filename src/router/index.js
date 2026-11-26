@@ -49,6 +49,18 @@ const router = createRouter({
       meta: { title: 'Favorites - Bizmatch Visitor' }
     },
     {
+      path: '/ask-ai',
+      name: 'ask-ai',
+      component: () => import('../pages/FeatureUnavailable.vue'),
+      meta: { title: 'Ask AI - Bizmatch Visitor' }
+    },
+    {
+      path: '/facility',
+      name: 'facility',
+      component: () => import('../pages/FeatureUnavailable.vue'),
+      meta: { title: 'Facility - Bizmatch Visitor' }
+    },
+    {
       path: '/companydetail/:companyid-:productid',
       name: 'companydetail',
       component: () => import('../pages/CompanyDetail.vue')

@@ -16,6 +16,7 @@
     import LoadingAnimation from '../components/LoadingAnimation.vue';
     import MainMenu from '../components/MainMenu.vue';
     import Swal from 'sweetalert2';
+    import { showForegroundNotification } from '../firebase/notifications';
     import '/src/assets/js/chatsjs';
     // import moment from 'moment';
 
@@ -62,6 +63,12 @@
             }
         },
         mounted() {
+            this.updateChatViewportHeight()
+            window.addEventListener('resize', this.updateChatViewportHeight)
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', this.updateChatViewportHeight)
+            }
+
             this.form_getChat.guests_token = this.getCookie('guests_token')
             this.form_sendchat.guests_token = this.getCookie('guests_token')
             this.before_create()
@@ -73,10 +80,6 @@
             // const push = usePush()
             this.db = firebase.firestore();
 
-            this.db.settings({
-                timestampInSnapshots: true,
-                merge: true
-            });
             // console.log('Firebase cloud messaging object', messaging)
             // var is = this
             messaging
@@ -98,28 +101,20 @@
                 });
 
             let enableForegroundNotification = true;
-            var myUrl = "";
             messaging.onMessage((payload) => {
-                payloaddata.value = payload.notification
+                const notification = payload.notification || payload.data;
+                if (!notification || !notification.title) {
+                    console.error('FCM payload does not contain a notification title.', payload);
+                    return;
+                }
+                const notificationUrl = notification.click_action || notification.link || (payload.data && payload.data.link);
+                payloaddata.value = notification
                 // console.log('notif', payload.notification);
 
                 if (enableForegroundNotification) {
-                    let notification = payload.notification;
-                    const notificationTitle = notification.title;
-                    const notificationOptions = {
-                        body: notification.body,
-                        icon: notification.icon
-                    };
-                    myUrl = payload.notification.link;
-                    self.addEventListener('notificationclick', function (event) {
-                        event.waitUntil(self.clients.openWindow(myUrl));
-                        event.notification.close();
+                    showForegroundNotification(payload).catch((error) => {
+                        console.error('Unable to show foreground FCM notification.', error);
                     });
-                    navigator.serviceWorker
-                        .getRegistrations()
-                        .then((registration) => {
-                            registration[0].showNotification(notificationTitle, notificationOptions);
-                        });
                     Swal.fire({
                         title: notification.title,
                         text: notification.body,
@@ -133,7 +128,7 @@
                         // timer: 2000
                     }).then((result) => {
                         if (result.isConfirmed) {
-                            window.location = notification.click_action;
+                            window.location = notificationUrl || '/';
                         }
                     });
                 }
@@ -157,7 +152,19 @@
                 copyToClipboard
             }
         },
+        beforeUnmount() {
+            window.removeEventListener('resize', this.updateChatViewportHeight)
+            if (window.visualViewport) {
+                window.visualViewport.removeEventListener('resize', this.updateChatViewportHeight)
+            }
+        },
         methods: {
+            updateChatViewportHeight() {
+                const viewportHeight = window.visualViewport
+                    ? window.visualViewport.height
+                    : window.innerHeight
+                this.$el.style.setProperty('--chat-viewport-height', `${viewportHeight}px`)
+            },
             before_create() {
                 if (this.getCookie('guests_token')) {
                     this.getChatdetail()
@@ -387,20 +394,23 @@
                                             :alt="chat.sender">
                                     </div>
                                     <div class="messArea">
-                                        <div class="textM" v-html="chat.message"></div>
+                                        <div class="textM">
+                                            <span v-html="chat.message"></span>
+                                            <time class="chat-message-time">{{ formatDate2(chat.time) }}</time>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="message mMess" v-else>
                                     <div class="messArea">
-                                        <div class="textM" v-html="chat.message"></div>
+                                        <div class="textM">
+                                            <span v-html="chat.message"></span>
+                                            <time class="chat-message-time">{{ formatDate2(chat.time) }}</time>
+                                        </div>
                                     </div>
                                     <div class="prof">
                                         <img :src="''" @error="imageUrlAlt" width="50" height="50" :alt="chat.sender">
                                     </div>
                                 </div>
-                                <p class="timeId" :class="{ 'is-mine': chat.sender != exhibitor_data.fullname }">
-                                    {{ formatDate2(chat.time) }}
-                                </p>
                             </div>
                         </div>
                     </div>
@@ -427,13 +437,17 @@
 </template>
 <style scoped>
     .chat-detail-page {
-        min-height: 100vh;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
         background: #f5f6f8;
     }
 
     .chat-detail-app {
-        height: 100vh;
-        min-height: 540px;
+        height: var(--chat-viewport-height, 100vh);
+        height: var(--chat-viewport-height, 100dvh);
+        min-height: 0;
         overflow: hidden;
         background: #f7f9fc;
     }
@@ -622,18 +636,18 @@
         color: #fff;
     }
 
-    .chat-thread .timeId {
-        width: 78%;
-        margin: 3px 0 9px;
+    .chat-thread .chat-message-time {
+        display: block;
+        margin-top: 4px;
         color: #78889d;
         font-family: 'Helvetica';
         font-size: 7px;
+        line-height: 1;
         text-align: left;
     }
 
-    .chat-thread .timeId.is-mine {
-        margin-left: auto;
-        text-align: left;
+    .chat-thread .mMess .chat-message-time {
+        color: rgb(255 255 255 / 70%);
     }
 
     .chat-thread .messageBox {
@@ -648,19 +662,24 @@
     }
 
     .chat-thread .max-600-formchat {
+        display: flex;
+        width: 100%;
         max-width: 450px;
         height: 62px;
+        align-items: center;
         gap: 7px;
         padding: 10px 17px;
     }
 
     .chat-thread .textA {
+        width: 100%;
         min-width: 0;
         flex: 1 1 auto;
     }
 
     .chat-thread #message {
         display: block;
+        width: 100%;
         height: 38px;
         min-height: 38px;
         padding: 11px 10px;
@@ -671,6 +690,7 @@
         font-family: 'Helvetica';
         font-size: 10px;
         line-height: 16px;
+        resize: none;
     }
 
     .chat-thread #message::placeholder {

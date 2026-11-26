@@ -5,6 +5,7 @@ import {
 } from 'vue'
 import App from './App.vue'
 import router from './router'
+import { locale, translate } from './i18n'
 import Swal from 'sweetalert2';
 import {
     createNotivue
@@ -17,13 +18,12 @@ import "bootstrap";
 
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker
-        .register("firebase-messaging-sw.js")
+        .register("/firebase-messaging-sw.js")
         .then((reg) => {
             // console.log(`Service Worker Registration (Scope: ${reg.scope})`);
         })
         .catch((error) => {
-            // const msg = `Service Worker Error (${error})`;
-            // console.error(msg);
+            console.error("Firebase messaging service worker registration failed.", error);
         });
 } else {
     // happens when the app isn't served over HTTPS or if the browser doesn't support service workers
@@ -37,6 +37,8 @@ axios.defaults.baseURL = "";
 const notivue = createNotivue( /* options */ )
 const app = createApp(App)
 
+document.documentElement.lang = locale.value;
+app.config.globalProperties.$t = translate;
 app.config.globalProperties.$messaging = firebaseMessaging;
 app.config.globalProperties.$globalURL = 'https://panorama.undangin.com'
 app.use(router)

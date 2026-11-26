@@ -7,6 +7,7 @@
         usePush
     } from 'notivue'
     import Swal from 'sweetalert2';
+    import { showForegroundNotification } from '../firebase/notifications';
 
     export default {
         //options api
@@ -50,28 +51,20 @@
                 });
 
             let enableForegroundNotification = true;
-            var myUrl = "";
             messaging.onMessage(function (payload) {
-                payloaddata.value = payload.notification
-                console.log('notif', payload.notification);
+                const notification = payload.notification || payload.data;
+                if (!notification || !notification.title) {
+                    console.error('FCM payload does not contain a notification title.', payload);
+                    return;
+                }
+                const notificationUrl = notification.click_action || notification.link || (payload.data && payload.data.link);
+                payloaddata.value = notification
+                console.log('notif', notification);
 
                 if (enableForegroundNotification) {
-                    let notification = payload.notification;
-                    const notificationTitle = notification.title;
-                    const notificationOptions = {
-                        body: notification.body,
-                        icon: notification.icon
-                    };
-                    myUrl = payload.notification.link;
-                    self.addEventListener('notificationclick', function (event) {
-                        event.waitUntil(self.clients.openWindow(myUrl));
-                        event.notification.close();
+                    showForegroundNotification(payload).catch((error) => {
+                        console.error('Unable to show foreground FCM notification.', error);
                     });
-                    navigator.serviceWorker
-                        .getRegistrations()
-                        .then((registration) => {
-                            registration[0].showNotification(notificationTitle, notificationOptions);
-                        });
                     Swal.fire({
                         title: notification.title,
                         text: notification.body,
@@ -85,7 +78,7 @@
                         // timer: 2000
                     }).then((result) => {
                         if (result.isConfirmed) {
-                            window.location = notification.click_action;
+                            window.location = notificationUrl || '/';
                             setTimeout(function () {
                                 location.reload();
                             }, 5000);

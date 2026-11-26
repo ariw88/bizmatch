@@ -97,7 +97,7 @@
                     })
                     .then(res => {
                         this.isLoadingAnimation = false
-                        this.setTitle("Meeting List - Bizmatch by Undangin")
+                        this.setTitle("Meeting Details - Bizmatch by Undangin")
                         localStorage.setItem("prev_action", "meetingdetails");
 
                         if (res.data.status == 200) {
@@ -315,14 +315,14 @@
                                     || meeting_detail.meeting_title
                                     || 'Appointment' }}
                             </h2>
-                            <span class="meeting-status"
+                            <!-- <span class="meeting-status"
                                 :class="{
                                     'status-approved': meeting_detail.approval_status === 'Approve',
                                     'status-pending': meeting_detail.approval_status === 'Waiting for Approval',
                                     'status-cancelled': ['Canceled', 'Deleted', 'Declined'].includes(meeting_detail.approval_status),
                                 }">
                                 {{ meeting_detail.approval_status || meeting_detail.status }}
-                            </span>
+                            </span> -->
                         </div>
                         <div class="meeting-summary-item">
                             <i class="bx bx-calendar"></i>
@@ -335,7 +335,8 @@
                             <i class="bx bx-map"></i>
                             <div>
                                 <strong>{{ meeting_detail.location_name || 'Location to be confirmed' }}</strong>
-                                <span v-if="meeting_detail.exhibitor?.[0]?.space_name">{{ $t("Booth") }} {{ meeting_detail.exhibitor[0].space_name }}
+                                <span v-if="meeting_detail.exhibitor?.[0]?.space_name">
+{{ $t("Booth") }} {{ meeting_detail.exhibitor[0].space_name }}
                                 </span>
                             </div>
                         </div>
@@ -355,7 +356,8 @@
                             </span>
                         </div>
                         <p v-if="!meeting_detail.notes && !meeting_detail.interest?.length"
-                            class="meeting-detail-description">{{ $t("No additional agenda or purpose was provided.") }} </p>
+                            class="meeting-detail-description">
+{{ $t("No additional agenda or purpose was provided.") }} </p>
                     </section>
 
                     <section class="meeting-detail-card">
@@ -375,7 +377,8 @@
                                 </span>
                             </div>
                         </div>
-                        <p v-if="!meeting_detail.exhibitor?.length" class="meeting-detail-description">{{ $t("No company or participant details are available.") }} </p>
+                        <p v-if="!meeting_detail.exhibitor?.length" class="meeting-detail-description">
+{{ $t("No company or participant details are available.") }} </p>
                     </section>
 
                     <section class="meeting-detail-card meeting-status-card">
@@ -394,12 +397,14 @@
                         v-if="meeting_detail.approval_status == 'Waiting for Approval' && meeting_detail.guest_level == 'A'">
                         <button class="meeting-detail-action approve-action"
                             @click="show_approval_modal(meeting_detail)" data-bs-toggle="modal"
-                            data-bs-target="#approvalmeet_modal">{{ $t("Approve Appointment") }} </button>
+                            data-bs-target="#approvalmeet_modal">
+{{ $t("Approve Appointment") }} </button>
                     </div>
                     <div class="meeting-detail-actions"
                         v-else-if="meeting_detail.guest_level !== 'A' && meeting_detail.status !== 'CANCEL' && meeting_detail.approval_status !== 'Declined' && meeting_detail.approval_status !== 'Approve'">
                         <button class="meeting-detail-action cancel-action"
-                            @click="cancel_meeting_modal(meeting_detail)">{{ $t("Cancel Appointment") }} </button>
+                            @click="cancel_meeting_modal(meeting_detail)">
+{{ $t("Cancel Appointment") }} </button>
                     </div>
                 </div>
             </div>
@@ -413,7 +418,8 @@
                     <div class="modal-content">
                         <div class="modal-header modal-header-custom">
                             <div class="header-filter text-center">
-                                <img src="/src/assets/img/meetup-icon-active.svg" width="22" height="22" alt="Meetup">{{ $t("Approval Meeting") }} </div>
+                                <img src="/src/assets/img/meetup-icon-active.svg" width="22" height="22" alt="Meetup">
+{{ $t("Approval Meeting") }} </div>
                         </div>
                         <div class="modal-body">
                             <p>&nbsp;</p>
@@ -424,8 +430,10 @@
                                 <a class="cancel" @click="decline_meeting(meeting_selected)">{{ $t("Decline") }}</a>
                                 <button class="submit" @click="approval_meeting(meeting_selected)">
                                     <span v-if="LoadingButton">
-                                        <span class="loader loading-quarter"></span>{{ $t("Loading...") }} </span>
-                                    <span v-else>{{ $t("Approve") }} </span>
+                                        <span class="loader loading-quarter"></span>
+{{ $t("Loading...") }} </span>
+                                    <span v-else>
+{{ $t("Approve") }} </span>
                                 </button>
                             </div>
                         </div>

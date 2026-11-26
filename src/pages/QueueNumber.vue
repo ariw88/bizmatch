@@ -16,6 +16,7 @@
     import LoadingAnimation from '../components/LoadingAnimation.vue';
     import MainMenu from '../components/MainMenu.vue';
     import Swal from 'sweetalert2';
+    import { showForegroundNotification } from '../firebase/notifications';
     // import FCM from '../components/TestFcm.vue';
     // import db from "../firebase/init"
 
@@ -118,10 +119,6 @@
             // const push = usePush()
             this.db = firebase.firestore();
 
-            this.db.settings({
-                timestampInSnapshots: true,
-                merge: true
-            });
             // console.log('Firebase cloud messaging object', messaging)
             // var is = this
             messaging
@@ -143,27 +140,19 @@
                 });
 
             let enableForegroundNotification = true;
-            var myUrl = "";
             messaging.onMessage(function (payload) {
-                payloaddata.value = payload.notification
+                const notification = payload.notification || payload.data;
+                if (!notification || !notification.title) {
+                        console.error('FCM payload does not contain a notification title.', payload);
+                        return;
+                }
+                const notificationUrl = notification.click_action || notification.link || (payload.data && payload.data.link);
+                payloaddata.value = notification
                 // console.log('notif', payload.notification);
 
                 if (enableForegroundNotification) {
-                    let notification = payload.notification;
-                    const notificationTitle = notification.title;
-                    const notificationOptions = {
-                        body: notification.body,
-                        icon: notification.icon
-                    };
-                    myUrl = payload.notification.link;
-                    self.addEventListener('notificationclick', function (event) {
-                        event.waitUntil(self.clients.openWindow(myUrl));
-                        event.notification.close();
-                    });
-                    navigator.serviceWorker
-                        .getRegistrations()
-                        .then((registration) => {
-                            registration[0].showNotification(notificationTitle, notificationOptions);
+                        showForegroundNotification(payload).catch((error) => {
+                            console.error('Unable to show foreground FCM notification.', error);
                         });
                         // console.log('notif', notification);
                     Swal.fire({
@@ -179,7 +168,7 @@
                         // timer: 2000
                     }).then((result) => {
                         if (result.isConfirmed) {
-                            window.location = notification.click_action;
+                            window.location = notificationUrl || '/';
                             setTimeout(function () {
                                 location.reload();
                             }, 5000);
