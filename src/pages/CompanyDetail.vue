@@ -467,9 +467,11 @@ export default {
 
                 <nav class="company-tabs" role="tablist" aria-label="Company information">
                     <button type="button" role="tab" :aria-selected="activeTab === 'overview'"
-                        :class="{ active: activeTab === 'overview' }" @click="activeTab = 'overview'">{{ $t("Overview") }} </button>
+                        :class="{ active: activeTab === 'overview' }" @click="activeTab = 'overview'">
+{{ $t("Overview") }} </button>
                     <button type="button" role="tab" :aria-selected="activeTab === 'products'"
-                        :class="{ active: activeTab === 'products' }" @click="activeTab = 'products'">{{ $t("Products") }} </button>
+                        :class="{ active: activeTab === 'products' }" @click="activeTab = 'products'">
+{{ $t("Products") }} </button>
                 </nav>
 
                 <section v-if="activeTab === 'overview'" class="company-overview">
@@ -507,8 +509,10 @@ export default {
                             </span>
                         </button>
                     </div>
-                    <p v-if="productsLoadError" class="company-products-empty">{{ $t("Unable to load this company's products. Please try again later.") }} </p>
-                    <p v-else-if="companyProducts.length === 0" class="company-products-empty">{{ $t("No other products found for this company.") }} </p>
+                    <p v-if="productsLoadError" class="company-products-empty">
+{{ $t("Unable to load this company's products. Please try again later.") }} </p>
+                    <p v-else-if="companyProducts.length === 0" class="company-products-empty">
+{{ $t("No other products found for this company.") }} </p>
                 </section>
             </div>
         </div>
@@ -595,14 +599,16 @@ export default {
                                         {{ interest.interest_options }}
                                     </label>
                                 </div>
-                                <p v-if="selectedInterests.length < 1" class="notif-verror">{{ $t("Select at least one interest.") }} </p>
+                                <p v-if="selectedInterests.length < 1" class="notif-verror">
+{{ $t("Select at least one interest.") }} </p>
                             </div>
                             <div class="company-modal-actions">
                                 <button type="button" class="company-modal-cancel" data-bs-dismiss="modal"
-                                    @click="resetMeeting()">{{ $t("Cancel") }} </button>
+                                    @click="resetMeeting()">
+{{ $t("Cancel") }} </button>
                                 <button type="submit" class="company-modal-submit"
                                     :disabled="selectedInterests.length < 1 || isSubmitting">
-                                    {{ isSubmitting ? 'Loading...' : 'Make Appointment' }}
+                                    {{ $t("Make Appointment") }} 
                                 </button>
                             </div>
                         </Form>
@@ -639,7 +645,8 @@ export default {
                             </div>
                             <div class="company-modal-actions">
                                 <button type="button" class="company-modal-cancel" data-bs-dismiss="modal"
-                                    @click="clearChat()">{{ $t("Cancel") }} </button>
+                                    @click="clearChat()">
+{{ $t("Cancel") }} </button>
                                 <button type="submit" class="company-modal-submit" :disabled="isSubmitting">
                                     {{ isSubmitting ? 'Loading...' : 'Send' }}
                                 </button>

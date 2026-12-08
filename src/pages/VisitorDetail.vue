@@ -169,7 +169,10 @@
             skip(){                
                 this.isLoadingAnimation = true
                 this.$router.push("/home");
-            }
+            },
+            backOthers() {
+                this.$router.push("/others");
+            },
         }
     }
 </script>
@@ -178,7 +181,7 @@
         <LoadingAnimation v-if="isLoadingAnimation" />
         <div class="cover">
             <div class="profile-header">
-                <i class="bx bx-arrow-back" aria-hidden="true"></i>
+                <i class="bx bx-arrow-back" aria-hidden="true" @click="backOthers()"></i>
                 <h1>{{ $t("Edit Profile") }}</h1>
                 <i class="bx bx-edit profile-edit-icon" aria-hidden="true"></i>
             </div>
@@ -229,7 +232,8 @@
                                     :class="{ 'errorfield': errors.email_address }" />
                                 <span class="icon-form"><i class='bx bxs-envelope'></i></span>
                                 <ErrorMessage class="notif-verror" name="email_address" />
-                                <div class="notif-verror" v-if="notif_email">{{ $t("invalid email address / email tidak valid (format: xxx@xxx.xxx)") }} </div>
+                                <div class="notif-verror" v-if="notif_email">
+{{ $t("invalid email address / email tidak valid (format: xxx@xxx.xxx)") }} </div>
                             </div>
                             <div class="form-group">
                                 <label for="company">{{ $t("Company / Organization") }}</label>
@@ -241,11 +245,14 @@
                                 <ErrorMessage class="notif-verror" name="company" />
                             </div>
                             <div class="text-center">
-                                <a class="btn btn-cancel-curve" @click="skip()">{{ $t("Skip") }} </a>
+                                <a class="btn btn-cancel-curve" @click="skip()">
+{{ $t("Skip") }} </a>
                                 <button class="btn btn-main-curve" id="btn_register">
                                     <span v-if="LoadingButton">
-                                        <span class="loader loading-quarter"></span>{{ $t("Processing") }} </span>
-                                    <span v-else>{{ $t("Save Changes") }} </span>
+                                        <span class="loader loading-quarter"></span>
+{{ $t("Processing") }} </span>
+                                    <span v-else>
+{{ $t("Save Changes") }} </span>
                                 </button>
                             </div>
                         </Form>

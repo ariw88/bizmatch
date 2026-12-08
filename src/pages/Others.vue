@@ -122,7 +122,7 @@
                 window.location = "/";
             },
             editProfile() {
-                this.$router.push("/editprofile");
+                this.$router.push("/visitordetail");
             },
             changeLanguage() {
                 setLocale(this.language);
