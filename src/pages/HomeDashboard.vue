@@ -50,7 +50,15 @@
                         `${product.company_name || ''} ${product.product_name || ''}`.toLowerCase().includes(query))
                     : products;
 
-                return filteredProducts.slice(0, 8);
+                const seenCompanies = new Set();
+                const uniqueCompanyProducts = filteredProducts.filter(product => {
+                    const companyKey = product.company_id ?? product.company_name;
+                    if (seenCompanies.has(companyKey)) return false;
+                    seenCompanies.add(companyKey);
+                    return true;
+                });
+
+                return uniqueCompanyProducts.slice(0, 8);
             },
             hasMeetings() {
                 return Array.isArray(this.meetingData.meetings)
